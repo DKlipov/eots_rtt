@@ -16,10 +16,10 @@ Select a highlighted card and choose a play option button in the upper
 right taskbar. To start building an Offensive, choose an HQ and activate
 & move units from there.
 
-Some rare used actions e.g. HQ withdrawal, HQ return, discard, build CBI,
-Chinese offensive do not visible by default. To conduct that select card
-from your hand, click a small offensive card icon on top menu bar and
-select required action.
+Some rarely used actions (**HQ withdrawal**, **CBI,** and **China offensive** )
+are stashed away in a menu. To conduct these actions, first play a card from
+your hand, then choose the option you want from the card icon menu that appears
+next to the prompt.
 
 ## Offensive Unit Activation & Movement
 
