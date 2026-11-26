@@ -309,7 +309,7 @@ P.future_offensive = {
         }
     },
     end_action() {
-        log(`${(G.active === JP)?"#J":"#A"}FO card did not played`)
+        log(`${(G.active === JP)?"#J":"#A"}FO card not played`)
         end()
     },
 }
