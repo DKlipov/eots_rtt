@@ -152,11 +152,13 @@ P.choose_hq = {
     },
     inactive: "choose HQ",
     prompt() {
+        if (!L.possible_units.length) {
+            offensive_prompt(`No possible HQ to activate.`)
+            button("skip")
+            return
+        }
         offensive_prompt(`Choose HQ.`)
         L.possible_units.forEach(action_unit)
-        if (!L.possible_units.length) {
-            button("skip")
-        }
     },
     skip() {
         push_undo()
@@ -558,7 +560,7 @@ P.activate_units = {
     done() {
         push_undo()
         if (L.kwai && G.offensive.active_units[G.active].some(u => KWAI_HQ_MOD.includes(get_map_data(G.location[u]).region))) {
-            log(`${L.kwai > 0 ? "+" : ""}${L.kwai} activation (Bridge over the River Kwai).`)
+            log(`>${L.kwai > 0 ? "+" : ""}${L.kwai} activation (Bridge over the River Kwai).`)
         }
         log_units_activated()
         end()
@@ -1815,7 +1817,11 @@ function roll_intelligence_dice() {
     }
     let result = random(10)
     const success = result !== 9 && result + modifier <= card_value
-    log(`${dice_get_log_str(result, modifier, 1 - G.offensive.attacker)} <= ${Math.min(card_value, 8)} (${success ? "SUCCESS" : "FAILED"}).`)
+    if (result === 9) {
+        log(`${dice_get_log_str(result, 0, 1 - G.offensive.attacker)} (FAILED).`)
+    } else {
+        log(`${dice_get_log_str(result, modifier, 1 - G.offensive.attacker)} <= ${Math.min(card_value, 8)} (${success ? "SUCCESS" : "FAILED"}).`)
+    }
     clear_undo()
     return success
 }

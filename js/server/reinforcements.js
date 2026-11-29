@@ -163,10 +163,7 @@ P.reinforcement_segment = {
         if (G.wie <= 7 && G.active === AP && G.sid !== BURMA_SCENARIO) {
             change_asp(AP, 1)
         } else if (G.active === AP && G.wie >= 7) {
-            log(`War in Europe prevented Allies from amphibious shipping reinforcements.`)
-        }
-        if (G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
-            log(`Allied reinforcements delayed due to Panama canal attack.`)
+            log(`No Allies ASP reinforcement (WiE ${get_wie_level()}).`)
         }
         L.hq_reinforcement = []
         L.unit_reinforcement = []
@@ -207,7 +204,9 @@ P.reinforcement_segment = {
         if (L.hq_reinforcement.length) {
             L.allowed_hexes = get_hq_reinforcement_hexes()
         }
-        if (delayed_units) {
+        if (delayed_units && G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
+            log(`Allied reinforcements delayed due to Panama canal attack.`)
+        } else if (delayed_units) {
             log(`Allied reinforcements delayed.`)
         }
         update_reinf_active()

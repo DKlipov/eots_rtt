@@ -10579,10 +10579,7 @@ P.reinforcement_segment = {
         if (G.wie <= 7 && G.active === AP && G.sid !== BURMA_SCENARIO) {
             change_asp(AP, 1)
         } else if (G.active === AP && G.wie >= 7) {
-            log(`War in Europe prevented Allies from amphibious shipping reinforcements.`)
-        }
-        if (G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
-            log(`Allied reinforcements delayed due to Panama canal attack.`)
+            log(`No Allies ASP reinforcement (WiE ${get_wie_level()}).`)
         }
         L.hq_reinforcement = []
         L.unit_reinforcement = []
@@ -10623,7 +10620,9 @@ P.reinforcement_segment = {
         if (L.hq_reinforcement.length) {
             L.allowed_hexes = get_hq_reinforcement_hexes()
         }
-        if (delayed_units) {
+        if (delayed_units && G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
+            log(`Allied reinforcements delayed due to Panama canal attack.`)
+        } else if (delayed_units) {
             log(`Allied reinforcements delayed.`)
         }
         update_reinf_active()
@@ -11059,11 +11058,13 @@ P.choose_hq = {
     },
     inactive: "choose HQ",
     prompt() {
+        if (!L.possible_units.length) {
+            offensive_prompt(`No possible HQ to activate.`)
+            button("skip")
+            return
+        }
         offensive_prompt(`Choose HQ.`)
         L.possible_units.forEach(action_unit)
-        if (!L.possible_units.length) {
-            button("skip")
-        }
     },
     skip() {
         push_undo()
@@ -11465,7 +11466,7 @@ P.activate_units = {
     done() {
         push_undo()
         if (L.kwai && G.offensive.active_units[G.active].some(u => KWAI_HQ_MOD.includes(get_map_data(G.location[u]).region))) {
-            log(`${L.kwai > 0 ? "+" : ""}${L.kwai} activation (Bridge over the River Kwai).`)
+            log(`>${L.kwai > 0 ? "+" : ""}${L.kwai} activation (Bridge over the River Kwai).`)
         }
         log_units_activated()
         end()
@@ -12722,7 +12723,11 @@ function roll_intelligence_dice() {
     }
     let result = random(10)
     const success = result !== 9 && result + modifier <= card_value
-    log(`${dice_get_log_str(result, modifier, 1 - G.offensive.attacker)} <= ${Math.min(card_value, 8)} (${success ? "SUCCESS" : "FAILED"}).`)
+    if (result === 9) {
+        log(`${dice_get_log_str(result, 0, 1 - G.offensive.attacker)} (FAILED).`)
+    } else {
+        log(`${dice_get_log_str(result, modifier, 1 - G.offensive.attacker)} <= ${Math.min(card_value, 8)} (${success ? "SUCCESS" : "FAILED"}).`)
+    }
     clear_undo()
     return success
 }
