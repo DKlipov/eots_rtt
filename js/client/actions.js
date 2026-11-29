@@ -173,7 +173,7 @@ function on_update_local_actions() {
             un_supply = G.actions.unit.find(u => set_has(G.oos, u))
         })
         G.offensive.active_units[G.active] = active
-        if (un_supply || G.actions.unit.find(u => pieces[u].class === "ground" || !could_unit_stop(u))) {
+        if (G.active !== G.offensive.attacker && un_supply || G.actions.unit.find(u => pieces[u].class === "ground" || !could_unit_stop(u))) {
             delete G.actions["skip_pbm"]
         }
     }
