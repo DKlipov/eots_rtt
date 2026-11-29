@@ -54,7 +54,7 @@ function get_nation_by_id(object, id) {
 function get_nation_info(nation) {
     var id = nation.id
     var surrender = G.surrender[id]
-    return {id, control: surrender ? JP : AP}
+    return {id, control: (surrender ? JP : AP)}
 }
 
 function get_china_info() {
@@ -74,9 +74,12 @@ function get_china_info() {
             line = line.replace(/^>>?/g, "") // remove log formatting codes
             info.push(line)
         })
-
-        info.push(`Not played Japanese cards to China Government Front Status: ${format_details(count_jp.length + " cards", count_jp.map(card_get_log_str))}.`)
-        info.push(`Not played Allied cards to China Government Front Status: ${format_details(count_ap.length + " cards", count_ap.map(card_get_log_str))}.`)
+        if (count_jp.length) {
+            info.push(`Not played Japanese cards to China Government Front Status: ${format_details(count_jp.length + " cards", count_jp.map(card_get_log_str))}.`)
+        }
+        if (count_ap.length) {
+            info.push(`Not played Allied cards to China Government Front Status: ${format_details(count_ap.length + " cards", count_ap.map(card_get_log_str))}.`)
+        }
     }
     return {
         id, control: surrender ? JP : AP, info,
@@ -156,13 +159,13 @@ function update_window_pw() {
             print_nation_status(text, get_india_info())
 
             // FLOAT SURRENDER
-            print_nation_status(text, nations.PHILIPPINES)
-            print_nation_status(text, nations.MALAYA)
-            print_nation_status(text, nations.DEI)
-            print_nation_status(text, nations.BURMA)
-            print_nation_status(text, nations.AUSTRALIA)
-            print_nation_status(text, nations.NEW_GUINEA)
-            print_nation_status(text, nations.MARSHALL)
+            print_nation_status(text, get_nation_info(nations.PHILIPPINES))
+            print_nation_status(text, get_nation_info(nations.MALAYA))
+            print_nation_status(text, get_nation_info(nations.DEI))
+            print_nation_status(text, get_nation_info(nations.BURMA))
+            print_nation_status(text, get_nation_info(nations.AUSTRALIA))
+            print_nation_status(text, get_nation_info(nations.NEW_GUINEA))
+            print_nation_status(text, get_nation_info(nations.MARSHALL))
 
             print_nation_status(text, get_japan_info())
         }
@@ -203,12 +206,12 @@ function print_naval_situation(text) {
         }
     }
 
-    function print_ship_list(list, counter, label) {
+    function print_ship_list(list, counter, gray_counter, label) {
         text.push("<dt>" + "Strategic naval situation")
         if (list.length > 0)
             text.push(print_icon(counter))
         else
-            text.push(print_icon("gray " + counter))
+            text.push(print_icon(gray_counter))
         if (list.length === 0)
             text.push("<dd>" + label + " eliminated (-1 PW)")
         else {
@@ -216,18 +219,18 @@ function print_naval_situation(text) {
         }
     }
 
-    print_ship_list(counter[0], pieces[US_BB_UNIT].counter + " unit piece", "US naval units")
+    print_ship_list(counter[0], pieces[US_BB_UNIT].counter + " unit piece", counters.pw_cv, "US naval units")
     if (G.sid !== SOUTH_PACIFIC_SCENARIO)
-        print_ship_list(counter[1], pieces[US_CV_UNIT].counter + " unit piece", "US carrier units")
+        print_ship_list(counter[1], pieces[US_CV_UNIT].counter + " unit piece", counters.pw_bb, "US carrier units")
 }
 
 function print_casualties(text) {
     if (is_event_active(events.US_CASUALTIES)) {
-        text.push("<dt>US Casualties triggered (-1PW)")
-        text.push(print_icon(pieces[US_MARINE_UNIT].counter + " unit piece"))
+        text.push("<dt>US Casualties triggered (-1 PW)")
+        text.push(print_icon(counters.pw_casualties))
     } else {
         text.push("<dt>US Casualties not triggered.")
-        text.push(print_icon(pieces[US_MARINE_UNIT].counter + " unit piece gray"))
+        text.push(print_icon(pieces[US_MARINE_UNIT].counter + " unit piece"))
     }
 }
 
@@ -248,7 +251,7 @@ function print_occupation(text, response) {
 
     text.push("<dt>" + nation.name)
     if (nation.pw)
-        text.push(` (${nation.pw} PW)`)
+        text.push(` (${Math.abs(nation.pw)} PW)`)
     if (status)
         text.push(print_icon(nation.counter))
     else
@@ -270,13 +273,10 @@ function print_occupation(text, response) {
 
 function print_nation_status(text, response) {
     var nation = get_nation_by_id(nations, response.id)
-
+    console.log(response)
     text.push("<dt>" + nation.name)
     if (nation.pw) {
-        if (response.control === JP)
-            text.push(" (-" + nation.pw + " PW)")
-        else
-            text.push(" (+" + nation.pw + " PW)")
+        text.push(" (" + nation.pw + " PW)")
     }
 
     text.push(print_flag(response.control))
