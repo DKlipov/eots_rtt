@@ -30,7 +30,7 @@ function should_show_hex_control(i, all_control, vassal_control) {
     if ((cont === AP && set_has(G.capture, i) && !all_control) || !is_show_control_hex(i) || G.non_control && G.non_control.includes(i))
         return false
     var default_condition =
-        (hn >= 0 && G.surrender[HEX_BY_NATION[i]] > 0 == cont) || (hn === -1 && cont === AP) || (hn < -1 && cont === JP)
+        (hn >= 0 && G.surrender[HEX_BY_NATION[i]] > 0 == cont) || (hn === -1 && cont === AP) || (hn < -1 && cont === JP) || (cont === JP && set_has(G.capture, i))
     var vassal_condition = set_has(JP_BOUNDARY_HEX, i) + 0 === cont
     if (
         map_info.hex_check(i) &&
