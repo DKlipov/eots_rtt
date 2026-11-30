@@ -10587,7 +10587,7 @@ P.reinforcement_segment = {
         if (G.wie <= 7 && G.active === AP && G.sid !== BURMA_SCENARIO) {
             change_asp(AP, 1)
         } else if (G.active === AP && G.wie >= 7) {
-            log(`No Allies ASP reinforcement (WiE ${get_wie_level()}).`)
+            log(`No Allied ASP reinforcement (WiE ${get_wie_level()}).`)
         }
         L.hq_reinforcement = []
         L.unit_reinforcement = []
