@@ -16154,7 +16154,7 @@ P.kamikaze_attack = {
     },
     inactive: "launch kamikaze attack",
     prompt() {
-        if (L.allowed_units.length <= 0) {
+        if (L.allowed_units.length <= 0 && L.stage === 1) {
             prompt(`Kamikaze Attack: No air units.`)
             button("skip")
             return
@@ -17307,26 +17307,26 @@ cards[find_card(AP, 33)].before_activation = function () {
 P.build_road = {
     inactive: "choose hex to build CBI",
     prompt() {
-        if (!get_infrastructure_actions().length) {
+        if (L.done) {
+            button("done")
+            prompt(`Burma Road: Done.`)
+            return
+        } else if (!get_infrastructure_actions().length) {
             prompt(`Burma Road: Can not construct CBI.`)
             button("skip")
             return
         }
         prompt(`Burma Road: Construct CBI for no cost.`)
-        if (L.done) {
-            button("done")
-        } else {
-            get_infrastructure_actions().map(h => {
-                if (h === "jarhat") {
-                    return JARHAT
-                } else if (h === "imphal") {
-                    return IMPHAL
-                } else {
-                    return LEDO
-                }
-            }).forEach(action_hex)
-            button("skip")
-        }
+        get_infrastructure_actions().map(h => {
+            if (h === "jarhat") {
+                return JARHAT
+            } else if (h === "imphal") {
+                return IMPHAL
+            } else {
+                return LEDO
+            }
+        }).forEach(action_hex)
+        button("skip")
     },
     action_hex(h) {
         push_undo()
