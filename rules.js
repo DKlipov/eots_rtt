@@ -6907,7 +6907,8 @@ const nations = {
         counter: counters.malaya_surrender,
         counter_hex: 2114,
         regions: ["Malaya"],
-        keys: [2014, 2015]
+        keys: [2014, 2015],
+        flag: counters.control_br
     },
     DEI: {
         id: 2,
@@ -6925,7 +6926,8 @@ const nations = {
         counter: counters.burma_surrender,
         counter_hex: 1907,
         regions: ["Burma"],
-        keys: [2008, 2106, 2206, 2305]
+        keys: [2008, 2106, 2206, 2305],
+        flag: counters.control_br,
     },
     INDIA: {
         id: 4,
@@ -6938,6 +6940,7 @@ const nations = {
         retreat_hexes: [1005, 1307, 1308, 1208],
         keys: [1905, 2005, 2104, 2105, 2205],
         no_full_control: true,
+        flag: counters.india_status,
     },
     AUSTRALIA: {
         id: 5,
@@ -6946,7 +6949,8 @@ const nations = {
         counter: counters.australia_surrender,
         counter_hex: 3828,
         regions: ["Australia"],
-        keys: [3727, 3626, 3624, 3226, 3023, 2825, 2525, 2426]
+        keys: [3727, 3626, 3624, 3226, 3023, 2825, 2525, 2426],
+        flag: counters.control_br,
     },
     AUSTRALIAN_MANDATES: {
         id: 6,
@@ -6955,7 +6959,7 @@ const nations = {
         counter_hex: 4320,
         regions: ["AMandates"],
         keys: [4021, 4423],
-        ports: [4423, 4222, 4021, 4020, 3820]
+        ports: [4423, 4222, 4021, 4020, 3820],
     },
     NEW_GUINEA: {
         id: 7,
@@ -6971,7 +6975,8 @@ const nations = {
         counter_hex: 4515,
         counter: counters.marshall_surrender,
         regions: ["Marshall"],
-        keys: [4415, 4715]
+        keys: [4415, 4715],
+        flag: counters.control_jp
     },
     HAWAII: {
         id: 9,
@@ -6999,6 +7004,7 @@ const nations = {
         statuses: ["Stable Front", "Unstable Front", "Major Breakthrough", "Threat to Chunking", "Chunking Falls", "Government Collapsed"],
         name: "China",
         no_full_control: true,
+        flag: counters.china,
     },
 }
 

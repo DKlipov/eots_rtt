@@ -57,6 +57,12 @@ function get_nation_info(nation) {
     return {id, control: (surrender ? JP : AP)}
 }
 
+function get_marshall_info() {
+    var id = nations.MARSHALL.id
+    var surrender = G.surrender[id]
+    return {id, control: (surrender ? AP : JP)}
+}
+
 function get_china_info() {
     var id = nations.CHINA.id
     var surrender = G.events[events.CHINA_STATUS.id] >= 5
@@ -165,7 +171,7 @@ function update_window_pw() {
             print_nation_status(text, get_nation_info(nations.BURMA))
             print_nation_status(text, get_nation_info(nations.AUSTRALIA))
             print_nation_status(text, get_nation_info(nations.NEW_GUINEA))
-            print_nation_status(text, get_nation_info(nations.MARSHALL))
+            print_nation_status(text, get_marshall_info())
 
             print_nation_status(text, get_japan_info())
         }
@@ -279,7 +285,14 @@ function print_nation_status(text, response) {
         text.push(" (" + nation.pw + " PW)")
     }
 
-    text.push(print_flag(response.control))
+    if (nation.flag && response.control === AP) {
+        text.push(print_icon(nation.flag))
+    } else if (nation.counter && response.control === JP) {
+        text.push(print_icon(nation.counter))
+    } else {
+        text.push(print_flag(response.control))
+    }
+
 
     if (response.status)
         text.push("<dd>" + response.status)
@@ -298,7 +311,7 @@ function print_nation_status(text, response) {
         if (control[JP].length)
             text.push(" Japan: " + escape_text(control[JP].map(hex_get_log_str).join(", ")))
         if (control[AP].length && control[JP].length)
-            text.push(";")
+            text.push("<dd>")
         if (control[AP].length)
             text.push(" Allies: " + escape_text(control[AP].map(hex_get_log_str).join(", ")))
     }

@@ -6902,7 +6902,8 @@ const nations = {
         counter: counters.malaya_surrender,
         counter_hex: 2114,
         regions: ["Malaya"],
-        keys: [2014, 2015]
+        keys: [2014, 2015],
+        flag: counters.control_br
     },
     DEI: {
         id: 2,
@@ -6920,7 +6921,8 @@ const nations = {
         counter: counters.burma_surrender,
         counter_hex: 1907,
         regions: ["Burma"],
-        keys: [2008, 2106, 2206, 2305]
+        keys: [2008, 2106, 2206, 2305],
+        flag: counters.control_br,
     },
     INDIA: {
         id: 4,
@@ -6933,6 +6935,7 @@ const nations = {
         retreat_hexes: [1005, 1307, 1308, 1208],
         keys: [1905, 2005, 2104, 2105, 2205],
         no_full_control: true,
+        flag: counters.india_status,
     },
     AUSTRALIA: {
         id: 5,
@@ -6941,7 +6944,8 @@ const nations = {
         counter: counters.australia_surrender,
         counter_hex: 3828,
         regions: ["Australia"],
-        keys: [3727, 3626, 3624, 3226, 3023, 2825, 2525, 2426]
+        keys: [3727, 3626, 3624, 3226, 3023, 2825, 2525, 2426],
+        flag: counters.control_br,
     },
     AUSTRALIAN_MANDATES: {
         id: 6,
@@ -6950,7 +6954,7 @@ const nations = {
         counter_hex: 4320,
         regions: ["AMandates"],
         keys: [4021, 4423],
-        ports: [4423, 4222, 4021, 4020, 3820]
+        ports: [4423, 4222, 4021, 4020, 3820],
     },
     NEW_GUINEA: {
         id: 7,
@@ -6966,7 +6970,8 @@ const nations = {
         counter_hex: 4515,
         counter: counters.marshall_surrender,
         regions: ["Marshall"],
-        keys: [4415, 4715]
+        keys: [4415, 4715],
+        flag: counters.control_jp
     },
     HAWAII: {
         id: 9,
@@ -6994,6 +6999,7 @@ const nations = {
         statuses: ["Stable Front", "Unstable Front", "Major Breakthrough", "Threat to Chunking", "Chunking Falls", "Government Collapsed"],
         name: "China",
         no_full_control: true,
+        flag: counters.china,
     },
 }
 
@@ -12155,6 +12161,12 @@ function get_nation_info(nation) {
     return {id, control: (surrender ? JP : AP)}
 }
 
+function get_marshall_info() {
+    var id = nations.MARSHALL.id
+    var surrender = G.surrender[id]
+    return {id, control: (surrender ? AP : JP)}
+}
+
 function get_china_info() {
     var id = nations.CHINA.id
     var surrender = G.events[events.CHINA_STATUS.id] >= 5
@@ -12263,7 +12275,7 @@ function update_window_pw() {
             print_nation_status(text, get_nation_info(nations.BURMA))
             print_nation_status(text, get_nation_info(nations.AUSTRALIA))
             print_nation_status(text, get_nation_info(nations.NEW_GUINEA))
-            print_nation_status(text, get_nation_info(nations.MARSHALL))
+            print_nation_status(text, get_marshall_info())
 
             print_nation_status(text, get_japan_info())
         }
@@ -12377,7 +12389,14 @@ function print_nation_status(text, response) {
         text.push(" (" + nation.pw + " PW)")
     }
 
-    text.push(print_flag(response.control))
+    if (nation.flag && response.control === AP) {
+        text.push(print_icon(nation.flag))
+    } else if (nation.counter && response.control === JP) {
+        text.push(print_icon(nation.counter))
+    } else {
+        text.push(print_flag(response.control))
+    }
+
 
     if (response.status)
         text.push("<dd>" + response.status)
@@ -12396,7 +12415,7 @@ function print_nation_status(text, response) {
         if (control[JP].length)
             text.push(" Japan: " + escape_text(control[JP].map(hex_get_log_str).join(", ")))
         if (control[AP].length && control[JP].length)
-            text.push(";")
+            text.push("<dd>")
         if (control[AP].length)
             text.push(" Allies: " + escape_text(control[AP].map(hex_get_log_str).join(", ")))
     }
@@ -12627,7 +12646,7 @@ function should_show_hex_control(i, all_control, vassal_control) {
     if ((cont === AP && set_has(G.capture, i) && !all_control) || !is_show_control_hex(i) || G.non_control && G.non_control.includes(i))
         return false
     var default_condition =
-        (hn >= 0 && G.surrender[HEX_BY_NATION[i]] > 0 == cont) || (hn === -1 && cont === AP) || (hn < -1 && cont === JP)
+        (hn >= 0 && G.surrender[HEX_BY_NATION[i]] > 0 == cont) || (hn === -1 && cont === AP) || (hn < -1 && cont === JP) || (cont === JP && set_has(G.capture, i))
     var vassal_condition = set_has(JP_BOUNDARY_HEX, i) + 0 === cont
     if (
         map_info.hex_check(i) &&
