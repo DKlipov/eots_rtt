@@ -180,7 +180,8 @@ body[data-monochrome=true] {
 
 .window-body dl { margin: 0 0 10px 0; }
 .window-body dt { clear: right }
-.window-body .dt-icon { float: right; margin: 3px; }
+.window-body .dt-icon { float: right; margin: 4px; }
+.window-body .dt-icon.big { margin: 4px 0px; }
 .window-body dd { margin-left: 20px; }
 
 #window_pw dt:not(:first-child) { margin-top: 16px }
