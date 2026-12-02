@@ -279,7 +279,6 @@ function print_occupation(text, response) {
 
 function print_nation_status(text, response) {
     var nation = get_nation_by_id(nations, response.id)
-    console.log(response)
     text.push("<dt>" + nation.name)
     if (nation.pw) {
         text.push(" (" + nation.pw + " PW)")

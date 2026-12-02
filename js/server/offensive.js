@@ -1452,7 +1452,7 @@ P.retro_disengagement = {
         var active_stack = L.active
 
         if (L.P === "move_to" && !set_has(G.offensive.battle_hexes, G.location[active_stack[0]])) {
-            call("move_offensive_units")
+            end()
             set_mt(GROUND_MOVE)
             L.allowed_hexes = []
             L.spec_move = 1
@@ -1532,6 +1532,13 @@ function remove_battle_hex_without_def(loc) {
     var non_ground = JP_UNITS - JP_GROUND_UNITS
     if (set_has(G.offensive.battle_hexes, loc) && !(G.supply_cache[loc] & (non_ground << defender)) && !get_garrison(loc).length) {
         set_delete(G.offensive.battle_hexes, loc)
+        var commited = []
+        map_for_each(G.offensive.committed, (u, h) => {
+            if (h === loc) {
+                commited.push(u)
+            }
+        })
+        commited.forEach(u => map_delete(G.offensive.committed, u))
     }
     if (!is_faction_units(loc, 1 - G.offensive.attacker)) {
         capture_hex(loc, G.offensive.attacker)
@@ -1793,7 +1800,11 @@ P.end_action = {
     },
     inactive: "end action",
     prompt() {
-        prompt(`Offensives Segment: Action done.`)
+        if (G.offensive.cancelled && G.offensive.cancelled.card) {
+            prompt(`Offensives Segment: Cancelled by ${card_get_log_str(G.offensive.cancelled.card)}.`)
+        } else {
+            prompt(`Offensives Segment: Action done.`)
+        }
         button("end_action")
     },
     end_action() {
@@ -1947,11 +1958,11 @@ P.cancel_offensive = {
         offensive.weather_rollback = []
         restore_state(rollback)
         discard_card(offensive_card)
-        remove_card(L.reactions_card)
+        remove_card(reaction_card)
         clear_undo()
-        end()
         G.offensive.offensive_card = reaction_card
         G.offensive.cancelled = {}
+        G.offensive.cancelled.card = reaction_card
         G.offensive.cancelled.active_units = offensive.active_units
         G.active = JP
         log(`${card_get_log_str(offensive_card)} discarded.`)

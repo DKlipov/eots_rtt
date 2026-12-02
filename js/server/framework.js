@@ -601,6 +601,7 @@ function clear_undo() {
     }
     if (G.redo && G.redo.changed_control) {
         G.redo = null
+        G.redo_count = 0
     } else if (G.redo) {
         G.redo.changed_control = 1
     }
@@ -673,6 +674,7 @@ function restore_state(state) {
             supply = 0
         }
         G = state
+        L = G.L
         if (supply && G.supply_mode) {
             check_supplied_hexes(G.supply_mode - 1)
         } else if (supply) {

@@ -11310,7 +11310,6 @@ window.addEventListener("keydown", function (event) {
         return
     if (event.altKey || event.ctrlKey)
         return
-    console.log("key", event.key)
     switch (event.key) {
         case "i":
             toggle_preference_checkbox("show_zoi")
@@ -12383,7 +12382,6 @@ function print_occupation(text, response) {
 
 function print_nation_status(text, response) {
     var nation = get_nation_by_id(nations, response.id)
-    console.log(response)
     text.push("<dt>" + nation.name)
     if (nation.pw) {
         text.push(" (" + nation.pw + " PW)")
@@ -13389,7 +13387,6 @@ function canvas_draw_supply(supply_data) {
     canvas_clear_paths()
 
     var collisisons = check_collisions(supply_data)
-console.log(collisisons)
     supply_types.forEach((type, index) => {
         var lines = []
         var dots = []

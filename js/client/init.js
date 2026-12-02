@@ -581,7 +581,6 @@ window.addEventListener("keydown", function (event) {
         return
     if (event.altKey || event.ctrlKey)
         return
-    console.log("key", event.key)
     switch (event.key) {
         case "i":
             toggle_preference_checkbox("show_zoi")

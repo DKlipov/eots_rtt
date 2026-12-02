@@ -246,7 +246,6 @@ function canvas_draw_supply(supply_data) {
     canvas_clear_paths()
 
     var collisisons = check_collisions(supply_data)
-console.log(collisisons)
     supply_types.forEach((type, index) => {
         var lines = []
         var dots = []
