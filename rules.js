@@ -10942,7 +10942,7 @@ P.offensive_sequence = script(`
     eval {
         trigger_event("before_reaction")
     }
-    set L.todo 0
+    eval { /* TODO - remove me later */ }
 
     call special_reaction
     set G.offensive.all_bh G.offensive.battle_hexes.slice()
@@ -19994,7 +19994,7 @@ P.scenario_1941 = script(`
     call activate_units
     call move_offensive_units
     call commit_offensive
-    set L.todo 0
+    eval { /* TODO - remove me later */ }
     set G.active AP
     call conquest_of_se_asia_reaction
     set G.offensive.stage BATTLE_STAGE
@@ -20973,6 +20973,17 @@ function restore_state(state) {
         }
     }
 }
+
+/*
+    How redo works: after prepare_redo() module will prepare snapshot just after next user entry point will be found
+    G.redo_count is a flag, when it not set but G.redo present "redo" action will be able. Important - redo snapshot do
+    not hold his own undo stack, but push to undo state when redo called (to keep for user option returns to starting point).
+
+    Redo data should be erased after active user changed.
+    G.persisted_undo & G.prepared_undo need to keep original undo stack when active user changed even if some opponent actions
+    done between, like : 1JP->2JP->3JP->1AP->2AP->4JP->5JP
+    At action 5 japan will be able to undo up to JP1, + if he undo to action 1JP-3JP it will able to redo to start of 4JP.
+ */
 
 function prepare_redo() {
     if (!G.redo_count) {

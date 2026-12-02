@@ -1146,7 +1146,7 @@ P.scenario_1941 = script(`
     call activate_units
     call move_offensive_units
     call commit_offensive
-    set L.todo 0
+    eval { /* TODO - remove me later */ }
     set G.active AP
     call conquest_of_se_asia_reaction
     set G.offensive.stage BATTLE_STAGE

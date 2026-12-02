@@ -28,7 +28,7 @@ P.offensive_sequence = script(`
     eval {
         trigger_event("before_reaction")
     }
-    set L.todo 0
+    eval { /* TODO - remove me later */ }
 
     call special_reaction
     set G.offensive.all_bh G.offensive.battle_hexes.slice()
