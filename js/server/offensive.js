@@ -3182,6 +3182,7 @@ function get_emergency_retreat_hexes(unit) {
             set_add(result, h)
         }
     })
+    result = in_range_on_map(G.location[unit], range, result, piece.faction)
     return result
 }
 
