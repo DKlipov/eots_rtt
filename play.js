@@ -10798,13 +10798,13 @@ const TRACK_MARKERS = [
         tooltip: () => "Japan ASP" + ((G.events[events.BARGES.id] > 0) ? " (Barges)" : ""),
         reduced: () => (G.events[events.BARGES.id] > 0),
         gray: () => jp_gray_amp(),
-        value: () => G.asp[0][0] % 10,
+        value: () => Math.min(G.asp[0][0], 9)
     },
     {
         counter: counters.asp_jp,
         tooltip: () => "Japan ASP (allowed with ISR)",
         reduced: () => (G.events[events.BARGES.id] > 0),
-        value: () => ((jp_gray_amp()) ? Math.ceil(G.asp[0][0] / 2) : 0) % 10
+        value: () => Math.min(((jp_gray_amp()) ? Math.ceil(G.asp[0][0] / 2) : 0), 9)
     },
     {
         counter: counters.asp_ap,
@@ -10860,13 +10860,13 @@ const TRACK_MARKERS = [
         counter: counters.pow,
         tooltip: () => "Allied Progress of War Value",
         always_show: G => G.pow > 0,
-        value: () => ((G.pow > 0) ? current_pow(G) : 0) % 10
+        value: () => Math.min(((G.pow > 0) ? current_pow(G) : 0), 9)
     },
     {
         counter: counters.aspu_jp,
         tooltip: () => "Japan ASP Used",
         always_show: G => true,
-        value: () => G.asp[0][1] % 10
+        value: () => Math.min(G.asp[0][1], 9)
     },
     {
         counter: counters.aspu_ap,
