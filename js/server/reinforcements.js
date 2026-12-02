@@ -65,7 +65,7 @@ function get_unit_reinforcement_hexes(u) {
     var i = hex_to_int(1308)
     for (var i = 0; i < LAST_BOARD_HEX; i++) {
         var map_data = get_map_data(i)
-        if ((piece.class === "air" && map_data.airfield || piece.class !== "air" && map_data.port)
+        if ((piece.class === "air" && map_data.airfield && i!==AIR_FERRY || piece.class !== "air" && map_data.port)
             && is_space_controlled(i, faction)
             && check_unit_supply(i, u, piece)
             && !has_non_n_zoi(i, 1 - faction)
