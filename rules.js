@@ -10385,6 +10385,16 @@ function map_for_each(map, f) {
         f(map[i], map[i + 1])
 }
 
+function map_filter(map, pred) {
+    var i = 0
+    while (i < map.length) {
+        if (pred(map[i], map[i+1]))
+            i += 2
+        else
+            array_delete_pair(map, i)
+    }
+}
+
 /* }}} */
 
 /* {{{ js/server/utils.js */
@@ -12453,13 +12463,7 @@ function remove_battle_hex_without_def(loc) {
     var non_ground = JP_UNITS - JP_GROUND_UNITS
     if (set_has(G.offensive.battle_hexes, loc) && !(G.supply_cache[loc] & (non_ground << defender)) && !get_garrison(loc).length) {
         set_delete(G.offensive.battle_hexes, loc)
-        var commited = []
-        map_for_each(G.offensive.committed, (u, h) => {
-            if (h === loc) {
-                commited.push(u)
-            }
-        })
-        commited.forEach(u => map_delete(G.offensive.committed, u))
+        map_filter(G.offensive.committed, (u, h) => h !== loc)
     }
     if (!is_faction_units(loc, 1 - G.offensive.attacker)) {
         capture_hex(loc, G.offensive.attacker)

@@ -1539,13 +1539,7 @@ function remove_battle_hex_without_def(loc) {
     var non_ground = JP_UNITS - JP_GROUND_UNITS
     if (set_has(G.offensive.battle_hexes, loc) && !(G.supply_cache[loc] & (non_ground << defender)) && !get_garrison(loc).length) {
         set_delete(G.offensive.battle_hexes, loc)
-        var commited = []
-        map_for_each(G.offensive.committed, (u, h) => {
-            if (h === loc) {
-                commited.push(u)
-            }
-        })
-        commited.forEach(u => map_delete(G.offensive.committed, u))
+        map_filter(G.offensive.committed, (u, h) => h !== loc)
     }
     if (!is_faction_units(loc, 1 - G.offensive.attacker)) {
         capture_hex(loc, G.offensive.attacker)

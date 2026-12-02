@@ -10380,6 +10380,16 @@ function map_for_each(map, f) {
         f(map[i], map[i + 1])
 }
 
+function map_filter(map, pred) {
+    var i = 0
+    while (i < map.length) {
+        if (pred(map[i], map[i+1]))
+            i += 2
+        else
+            array_delete_pair(map, i)
+    }
+}
+
 /* }}} */
 
 /* {{{ js/client/utils.js */
