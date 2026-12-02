@@ -178,7 +178,7 @@ function on_update_local_actions() {
         }
     }
     if (G.actions && G.actions.eliminate_pbm) {
-        if (G.actions.action_hex && G.actions.action_hex.length > 0) {
+        if (G.actions.action_hex && G.actions.action_hex.length > 0  || G.actions["no_move"]) {
             delete G.actions["eliminate_pbm"]
         }
     }
