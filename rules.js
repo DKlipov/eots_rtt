@@ -9318,8 +9318,10 @@ function move_units(units, path) {
 }
 
 function zoi_crossed() {
-    log("#IIntelligence rolls -2")
-    G.offensive.zoi_intelligence_modifier = 1
+    if (!G.offensive.zoi_intelligence_modifier) {
+        log("#IIntelligence rolls -2")
+        G.offensive.zoi_intelligence_modifier = 1
+    }
 }
 
 function broken_hex_edge(move_type, from, to) {
@@ -11855,11 +11857,14 @@ P.move_offensive_units = {
         var hex = curr_path[curr_path.length - 1]
         if (L.move_type === GROUND_MOVE) {
             var log_l = G.log.length
+            var int = G.offensive.zoi_intelligence_modifier
             move_units(G.active_stack, curr_path)
-            L.log.push(...G.log.slice(log_l + 1))
             G.log.length = log_l
             if (ground_move_completed(hex, G.active)) {
                 this.stop()
+                if(!int && G.offensive.zoi_intelligence_modifier){
+                    log("#IIntelligence rolls -2")
+                }
             }
             return
         }
@@ -15014,7 +15019,7 @@ function build_road(card, event) {
 
 P.offensive_segment = {
     _begin() {
-        if (G.active === AP) {
+        if (G.active === AP && get_hand(JP).find(c => cards[c].type === CANCEL)) {
             G.offensive.weather_rollback = copy_state()
         }
         check_supply()
@@ -15209,7 +15214,7 @@ P.future_offensive = {
         }
     },
     end_action() {
-        log(`${(G.active === JP)?"#J":"#A"}FO card not played`)
+        log(`${(G.active === JP) ? "#J" : "#A"}FO card not played`)
         end()
     },
 }
@@ -18049,6 +18054,7 @@ function get_garrison_count() {
 }
 
 function on_view(sherlock) {
+    console.log(G.offensive)
     if (L.P && P[L.P] && P[L.P].on_view) {
         return P[L.P].on_view()
     }

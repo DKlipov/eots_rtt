@@ -9313,8 +9313,10 @@ function move_units(units, path) {
 }
 
 function zoi_crossed() {
-    log("#IIntelligence rolls -2")
-    G.offensive.zoi_intelligence_modifier = 1
+    if (!G.offensive.zoi_intelligence_modifier) {
+        log("#IIntelligence rolls -2")
+        G.offensive.zoi_intelligence_modifier = 1
+    }
 }
 
 function broken_hex_edge(move_type, from, to) {

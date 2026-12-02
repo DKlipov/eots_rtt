@@ -114,7 +114,7 @@ function build_road(card, event) {
 
 P.offensive_segment = {
     _begin() {
-        if (G.active === AP) {
+        if (G.active === AP && get_hand(JP).find(c => cards[c].type === CANCEL)) {
             G.offensive.weather_rollback = copy_state()
         }
         check_supply()
@@ -309,7 +309,7 @@ P.future_offensive = {
         }
     },
     end_action() {
-        log(`${(G.active === JP)?"#J":"#A"}FO card not played`)
+        log(`${(G.active === JP) ? "#J" : "#A"}FO card not played`)
         end()
     },
 }
