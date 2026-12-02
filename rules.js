@@ -12916,7 +12916,7 @@ P.define_intelligence_condition = {
                 prepared_cards.push(c)
         })
         if (!G.offensive.battle_hexes.length) {
-            offensive_prompt(msg)
+            offensive_prompt(`Review ${(G.offensive.attacker===AP?"Allied":"Japanese")} offensive. No change of intelligence condition possible.`)
             button("done")
             return
         }
