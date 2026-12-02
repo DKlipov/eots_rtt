@@ -10726,7 +10726,7 @@ const SOUTH_PAC_BOARD_INFO = {
         if (SOUTH_PAC_BORDER[x] && y < SOUTH_PAC_BORDER[x]) {
             return false
         }
-        if (i === 1188) {
+        if (i === 1188 || i === 665 || i ===  694) {
             return false
         } else if (x == 24 && y == 16) {
             return true
