@@ -1454,12 +1454,16 @@ P.retro_disengagement = {
         end()
         var active_stack = L.active
 
-        if (L.P === "move_to" && !set_has(G.offensive.battle_hexes, G.location[active_stack[0]])) {
+        if (L.P === "move_to") {
+            if(!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])){
+                active_stack.forEach(u=>set_add(L.L.movable_units,u))
+            }
             end()
-            set_mt(GROUND_MOVE)
-            L.allowed_hexes = []
-            L.spec_move = 1
-            G.active_stack = active_stack
+            if(!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])){
+                active_stack.forEach(u=>set_delete(L.movable_units,u))
+                G.active_stack = active_stack
+                set_mt(GROUND_MOVE)
+            }
         }
     },
     skip() {

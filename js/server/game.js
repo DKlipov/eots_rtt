@@ -137,7 +137,6 @@ function get_garrison_count() {
 }
 
 function on_view(sherlock) {
-    console.log(G.offensive)
     if (L.P && P[L.P] && P[L.P].on_view) {
         return P[L.P].on_view()
     }
