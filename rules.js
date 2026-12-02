@@ -10940,7 +10940,7 @@ P.offensive_sequence = script(`
     eval {
         trigger_event("before_reaction")
     }
-    log ("#GOffensive reaction")
+    set L.todo 0
 
     call special_reaction
     set G.offensive.all_bh G.offensive.battle_hexes.slice()
@@ -12796,6 +12796,10 @@ P.special_reaction = {
         end()
     },
     action_hex(hex) {
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         log(`Special reaction in ${hex_get_log_str(hex)}:`)
         const success = roll_intelligence_dice()
         set_delete(L.possible_hexes, hex)
@@ -12916,7 +12920,7 @@ P.define_intelligence_condition = {
                 prepared_cards.push(c)
         })
         if (!G.offensive.battle_hexes.length) {
-            offensive_prompt(`Review ${(G.offensive.attacker===AP?"Allied":"Japanese")} offensive. No change of intelligence condition possible.`)
+            offensive_prompt(`Review ${(G.offensive.attacker === AP ? "Allied" : "Japanese")} offensive. No change of intelligence condition possible.`)
             button("done")
             return
         }
@@ -12948,6 +12952,10 @@ P.define_intelligence_condition = {
     },
     skip() {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         if (cards[G.offensive.offensive_card].intelligence)
             log("Intelligence condition stayed at surprise.")
         if (L.cancel) {
@@ -12958,6 +12966,10 @@ P.define_intelligence_condition = {
     },
     card(c) {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         L.card = true
         if (cards[c].type === COUNTER_OFFENSIVE) {
             play_counter_offensive(c)
@@ -12967,6 +12979,10 @@ P.define_intelligence_condition = {
     },
     roll() {
         clear_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         log('Change intelligence condition:')
         var success = roll_intelligence_dice()
         if (success) {
@@ -13006,6 +13022,10 @@ P.attack_reaction_cards = {
     },
     card(c) {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         if (!L.logged) {
             L.logged = 1
         }
@@ -15486,6 +15506,10 @@ P.conquest_of_se_asia_reaction = {
         }
     },
     action_hex(h) {
+        if (!L.logged) {
+            log("#GOffensive reaction")
+            L.logged = 1
+        }
         if (G.active_stack.includes(find_piece("forcez"))) {
             set_location(find_piece("forcez"), h)
             create_battle_hex(h)
@@ -16747,7 +16771,7 @@ P.submarine_attack = {
         if (L.card === DARTER_DACE) {
             G.active = JP
         }
-        log(`>${card_get_log_str(L.card)} applied.`)
+        log(`${card_get_log_str(L.card)}:`)
         var roll = random(10)
         L.hits = 0
         if (roll <= L.success) {
@@ -16792,7 +16816,6 @@ P.submarine_attack = {
     },
     unit(u) {
         push_undo()
-        log(`Submarine attack: ${unit_get_log_str(u)}.`)
         damage_unit(u)
         if (!unit_on_board(u)) {
             set_delete(L.allowed_units, u)
@@ -19962,7 +19985,7 @@ P.scenario_1941 = script(`
     call activate_units
     call move_offensive_units
     call commit_offensive
-    log ("#GOffensive reaction")
+    set L.todo 0
     set G.active AP
     call conquest_of_se_asia_reaction
     set G.offensive.stage BATTLE_STAGE

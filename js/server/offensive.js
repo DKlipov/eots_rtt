@@ -28,7 +28,7 @@ P.offensive_sequence = script(`
     eval {
         trigger_event("before_reaction")
     }
-    log ("#GOffensive reaction")
+    set L.todo 0
 
     call special_reaction
     set G.offensive.all_bh G.offensive.battle_hexes.slice()
@@ -1884,6 +1884,10 @@ P.special_reaction = {
         end()
     },
     action_hex(hex) {
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         log(`Special reaction in ${hex_get_log_str(hex)}:`)
         const success = roll_intelligence_dice()
         set_delete(L.possible_hexes, hex)
@@ -2004,7 +2008,7 @@ P.define_intelligence_condition = {
                 prepared_cards.push(c)
         })
         if (!G.offensive.battle_hexes.length) {
-            offensive_prompt(`Review ${(G.offensive.attacker===AP?"Allied":"Japanese")} offensive. No change of intelligence condition possible.`)
+            offensive_prompt(`Review ${(G.offensive.attacker === AP ? "Allied" : "Japanese")} offensive. No change of intelligence condition possible.`)
             button("done")
             return
         }
@@ -2036,6 +2040,10 @@ P.define_intelligence_condition = {
     },
     skip() {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         if (cards[G.offensive.offensive_card].intelligence)
             log("Intelligence condition stayed at surprise.")
         if (L.cancel) {
@@ -2046,6 +2054,10 @@ P.define_intelligence_condition = {
     },
     card(c) {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         L.card = true
         if (cards[c].type === COUNTER_OFFENSIVE) {
             play_counter_offensive(c)
@@ -2055,6 +2067,10 @@ P.define_intelligence_condition = {
     },
     roll() {
         clear_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         log('Change intelligence condition:')
         var success = roll_intelligence_dice()
         if (success) {
@@ -2094,6 +2110,10 @@ P.attack_reaction_cards = {
     },
     card(c) {
         push_undo()
+        if (!G.offensive.react_log) {
+            log("#GOffensive reaction")
+            G.offensive.react_log = 1
+        }
         if (!L.logged) {
             L.logged = 1
         }

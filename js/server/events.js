@@ -198,6 +198,10 @@ P.conquest_of_se_asia_reaction = {
         }
     },
     action_hex(h) {
+        if (!L.logged) {
+            log("#GOffensive reaction")
+            L.logged = 1
+        }
         if (G.active_stack.includes(find_piece("forcez"))) {
             set_location(find_piece("forcez"), h)
             create_battle_hex(h)
@@ -1459,7 +1463,7 @@ P.submarine_attack = {
         if (L.card === DARTER_DACE) {
             G.active = JP
         }
-        log(`>${card_get_log_str(L.card)} applied.`)
+        log(`${card_get_log_str(L.card)}:`)
         var roll = random(10)
         L.hits = 0
         if (roll <= L.success) {
@@ -1504,7 +1508,6 @@ P.submarine_attack = {
     },
     unit(u) {
         push_undo()
-        log(`Submarine attack: ${unit_get_log_str(u)}.`)
         damage_unit(u)
         if (!unit_on_board(u)) {
             set_delete(L.allowed_units, u)
