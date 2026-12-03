@@ -256,7 +256,7 @@ function on_update() {
         if (count === 0)
             populate("s-loc", h, "garrison", index * 4)
         else {
-            for (var j = 1; j < 4; ++j) {
+            for (var j = 1; j <= count; ++j) {
                 populate("s-loc", h, "garrison", index * 4 + j)
             }
         }

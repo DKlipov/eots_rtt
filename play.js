@@ -12571,7 +12571,8 @@ function update_combat_window(response) {
             response.ground_cf[def],
             response.ground_rm[def],
             response.ground[def],
-            response.ground_log[def]
+            response.ground_log[def],
+            response.battle_hex
         )
     }
 
@@ -12581,7 +12582,7 @@ function update_combat_window(response) {
     show_window("window_combat")
 }
 
-function print_battle_box(text, faction, cf, rm, units, log) {
+function print_battle_box(text, faction, cf, rm, units, log, battle_hex) {
     text.push("<td>")
 
     if (cf === 0) {
@@ -12594,21 +12595,27 @@ function print_battle_box(text, faction, cf, rm, units, log) {
     if (rm > 0)
         text.push("+" + rm + " DRM")
 
-    units.sort((a, b) => G.location[a] - G.location[b])
-    var prev = null
-    for (var i of units) {
-        var loc = G.location[i]
-        if (loc !== prev) {
-            prev = loc
-            text.push("<dt>" + escape_text("H" + loc))
-            text.push(`<dd class="piece-list">`)
+    var locs = []
+    units.forEach(u => {
+        var loc = G.location[u]
+        if(pieces[u].garrison){
+            loc = battle_hex
         }
-        var piece = pieces[i]
-        var className = "piece unit " + piece.counter
-        if (set_has(G.reduced, i) && !(piece.notreplaceable && piece.start_reduced))
-            className += " reduced"
-        text.push(`<div class="${className}"></div>`)
-    }
+        var arr = map_get(locs, loc, [])
+        arr.push(u)
+        map_set(locs, loc, arr)
+    })
+    map_for_each(locs, (loc, uts) => {
+        text.push("<dt>" + escape_text("H" + loc))
+        text.push(`<dd class="piece-list">`)
+        uts.forEach(u => {
+            var piece = pieces[u]
+            var className = "piece unit " + piece.counter
+            if (set_has(G.reduced, u) && !(piece.notreplaceable && piece.start_reduced))
+                className += " reduced"
+            text.push(`<div class="${className}"></div>`)
+        })
+    })
 
     if (log.length > 0) {
         for (var line of log) {
@@ -12882,7 +12889,7 @@ function on_update() {
         if (count === 0)
             populate("s-loc", h, "garrison", index * 4)
         else {
-            for (var j = 1; j < 4; ++j) {
+            for (var j = 1; j <= count; ++j) {
                 populate("s-loc", h, "garrison", index * 4 + j)
             }
         }
