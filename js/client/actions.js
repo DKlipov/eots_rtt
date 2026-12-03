@@ -178,7 +178,7 @@ function on_update_local_actions() {
         }
     }
     if (G.actions && G.actions.eliminate_pbm) {
-        if (G.actions.action_hex && G.actions.action_hex.length > 0  || G.actions["no_move"]) {
+        if (G.actions.action_hex && G.actions.action_hex.length > 0 || G.actions["no_move"]) {
             delete G.actions["eliminate_pbm"]
         }
     }
@@ -321,6 +321,7 @@ P.measure_range = {
             focused = in_range_on_map(LOCAL_STATE.points[0], LOCAL_STATE.points.length - 1, focused, AP)
             draw_range(focused)
         }
+        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
     },
 }
 
@@ -380,6 +381,7 @@ P.measure_distance = {
             e.innerHTML = `<big>${index}</big><small>${int_to_hex(hex)}</small>`
             measure.appendChild(e)
         })
+        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
     },
 }
 

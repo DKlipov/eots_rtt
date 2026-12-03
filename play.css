@@ -275,6 +275,7 @@ body.southpac_map, body.burma_map {
 
 .action_hex.violation {  z-index: 51 }
 .action_hex.action {  z-index: 52 }
+.action_hex.top {  z-index: 52 }
 .unit.highlight { z-index: 53 }
 .action_hex.highlight {  z-index: 54 }
 
