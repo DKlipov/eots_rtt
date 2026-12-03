@@ -380,6 +380,7 @@ body.Allies #jp_hand { grid-row: 3; }
 .china_box.action, .turn_box.action {
     border: 4px solid yellow;
     box-shadow: 0 0 0 1px black, inset 0 0 0 1px black;
+    z-index: 54;
 }
 
 .china_box.highlight, .turn_box.highlight {
