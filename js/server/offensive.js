@@ -3301,7 +3301,7 @@ function capture_landing_hexes() {
         var piece = pieces[u]
         var location = G.location[u]
         if (location < LAST_BOARD_HEX &&
-            piece.class === "ground" && !set_has(G.offensive.all_bh, location) && get_map_data(location).named &&
+            piece.class === "ground" && !set_has(G.offensive.all_bh, location) && is_controllable_hex(location) &&
             !is_space_controlled(location, G.offensive.attacker)) {
             set_add(cap, location)
         }

@@ -8646,7 +8646,7 @@ function compute_air_move_hexes() {
         map_set(L.allowed_hexes, location, [0, 1, move_data.location])
     }
     // map_delete(L.allowed_hexes, location)
-    if (check_china_box_restricted()) {
+    if (location !== CHINA_BOX && check_china_box_restricted()) {
         map_delete(L.allowed_hexes, CHINA_BOX)
     }
 }
@@ -11514,7 +11514,7 @@ function could_unit_stop(u) {
     var piece = pieces[u]
     var loc = G.location[u]
     if (piece.class === "air") {
-        return is_space_controlled(loc, piece.faction) && get_map_data(loc).airfield
+        return is_space_controlled(loc, piece.faction) && get_map_data(loc).airfield || loc === CHINA_BOX
     }
     return is_space_controlled(loc, piece.faction) && get_map_data(loc).port
 }

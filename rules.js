@@ -8651,7 +8651,7 @@ function compute_air_move_hexes() {
         map_set(L.allowed_hexes, location, [0, 1, move_data.location])
     }
     // map_delete(L.allowed_hexes, location)
-    if (check_china_box_restricted()) {
+    if (location !== CHINA_BOX && check_china_box_restricted()) {
         map_delete(L.allowed_hexes, CHINA_BOX)
     }
 }
@@ -14225,7 +14225,7 @@ function capture_landing_hexes() {
         var piece = pieces[u]
         var location = G.location[u]
         if (location < LAST_BOARD_HEX &&
-            piece.class === "ground" && !set_has(G.offensive.all_bh, location) && get_map_data(location).named &&
+            piece.class === "ground" && !set_has(G.offensive.all_bh, location) && is_controllable_hex(location) &&
             !is_space_controlled(location, G.offensive.attacker)) {
             set_add(cap, location)
         }

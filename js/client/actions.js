@@ -126,7 +126,7 @@ function could_unit_stop(u) {
     var piece = pieces[u]
     var loc = G.location[u]
     if (piece.class === "air") {
-        return is_space_controlled(loc, piece.faction) && get_map_data(loc).airfield
+        return is_space_controlled(loc, piece.faction) && get_map_data(loc).airfield || loc === CHINA_BOX
     }
     return is_space_controlled(loc, piece.faction) && get_map_data(loc).port
 }
