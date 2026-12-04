@@ -10499,7 +10499,7 @@ function get_unit_reinforcement_hexes(u) {
     var i = hex_to_int(1308)
     for (var i = 0; i < LAST_BOARD_HEX; i++) {
         var map_data = get_map_data(i)
-        if ((piece.class === "air" && map_data.airfield && i!==AIR_FERRY || piece.class !== "air" && map_data.port)
+        if ((piece.class === "air" && map_data.airfield && i !== AIR_FERRY || piece.class !== "air" && map_data.port)
             && is_space_controlled(i, faction)
             && check_unit_supply(i, u, piece)
             && !has_non_n_zoi(i, 1 - faction)
@@ -10604,7 +10604,7 @@ P.reinforcement_segment = {
         L.europe = []
         L.europe1 = []
         var reinforcement_hex = G.active === AP ? AP_REINF : JP_REINF
-        var delayed_units = false
+        var delayed_units = []
         for_each_unit((u, piece, location) => {
             var fine = piece.faction === G.active
                 && (piece.reinforcement === G.turn && location === NON_PLACED_BOX
@@ -10626,7 +10626,7 @@ P.reinforcement_segment = {
                 return
             }
             if (try_delay_reinforcement(u, piece, location)) {
-                delayed_units = true
+                delayed_units.push(u)
                 return
             }
             set_location(u, reinforcement_hex)
@@ -10638,10 +10638,12 @@ P.reinforcement_segment = {
         if (L.hq_reinforcement.length) {
             L.allowed_hexes = get_hq_reinforcement_hexes()
         }
-        if (delayed_units && G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
-            log(`Allied reinforcements delayed due to Panama canal attack.`)
-        } else if (delayed_units) {
-            log(`Allied reinforcements delayed.`)
+        if (delayed_units.length && G.active === AP && (is_event_active(events.PANAMA_CANAL) === G.turn - 1) && G.wie < 3) {
+            log(`Allied reinforcements delayed due to Panama canal attack: ${units_str(delayed_units)}.`)
+        } else if (delayed_units.length && G.wie <= 2 && G.inter_service[AP]) {
+            log(`US army reinforcements delayed due to ISR: ${units_str(delayed_units)}.`)
+        } else if (delayed_units.length) {
+            log(`Allied reinforcements delayed: ${units_str(delayed_units)}.`)
         }
         update_reinf_active()
         if (L.hq_reinforcement.length === 0 && L.unit_reinforcement.length === 0 && !L.europe.length) {
