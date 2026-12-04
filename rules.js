@@ -11872,7 +11872,7 @@ P.move_offensive_units = {
             G.log.length = log_l
             if (ground_move_completed(hex, G.active)) {
                 this.stop()
-                if(!int && G.offensive.zoi_intelligence_modifier){
+                if (!int && G.offensive.zoi_intelligence_modifier) {
                     log("#IIntelligence rolls -2")
                 }
             }
@@ -12379,14 +12379,16 @@ P.retro_disengagement = {
         var active_stack = L.active
 
         if (L.P === "move_to") {
-            if(!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])){
-                active_stack.forEach(u=>set_add(L.L.movable_units,u))
+            if (!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])) {
+                active_stack.forEach(u => set_add(L.L.movable_units, u))
             }
             end()
-            if(!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])){
-                active_stack.forEach(u=>set_delete(L.movable_units,u))
+            if (!set_has(G.offensive.battle_hexes, G.location[active_stack[0]])) {
+                active_stack.forEach(u => set_delete(L.movable_units, u))
                 G.active_stack = active_stack
                 set_mt(GROUND_MOVE)
+            } else {
+                G.active_stack = []
             }
         }
     },
