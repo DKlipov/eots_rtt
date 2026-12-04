@@ -653,7 +653,7 @@ function get_move_buttons() {
         result.push("no_move")
     }
     if (G.offensive.stage === ATTACK_STAGE && L.move_data.location && get_map_data(L.move_data.location).coastal
-        && G.offensive.barges && L.move_type !== BARGES_MOVE
+        && G.offensive.barges && L.move_type === ANY_MOVE
         && G.offensive.barges > 1 && array_count(G.active_stack, u => pieces[u].class === "ground") === 1) {
         result.push("barges")
     }
