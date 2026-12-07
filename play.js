@@ -11592,7 +11592,7 @@ function on_update_local_actions() {
             && !map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
             delete G.actions["no_move"]
             if (!L.allowed_hexes.length && G.active === 1 - G.offensive.attacker && G.offensive.stage === REACTION_STAGE) {
-                G.prompt = "Selected units must, but could not participate any battle. Try to move units different way or activate another units."
+                G.prompt = "Activated units must participate in a battle, but cannot. Try to move or activate units another way."
             }
         }
         map_for_each(L.allowed_hexes, h => set_add(G.actions.action_hex, h))
