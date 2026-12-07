@@ -7489,8 +7489,52 @@ function check_supplied_hexes(faction) {
     if (G.burma_road < 2 && faction === AP) {
         mark_hexes_supplied_kunming()
     }
+    apply_hq_range_restriction(faction)
     L.supply = 0
     G.supply_mode = faction + 1
+}
+
+function apply_hq_range_restriction(faction) {
+    var hqs = HQ_LIST.filter(hq => {
+        var piece = pieces[hq]
+        if (G.location[hq] >= LAST_BOARD_HEX) {
+            return false
+        }
+        return piece.faction === faction && !set_has(G.oos, hq)
+
+    })
+    if (faction === JP) {
+        hqs.forEach(mark_activation_zone)
+        clear_supply_out_of_range(JP_SUPPLIED_HEX)
+    } else {
+        hqs.forEach(hq => {
+            if(pieces[hq].service === "joint"){
+                mark_activation_zone(hq)
+            }
+        })
+        clear_supply_out_of_range(JOINT_SUPPLIED_HEX)
+        hqs.forEach(hq => {
+            if(pieces[hq].service === "us"){
+                mark_activation_zone(hq)
+            }
+        })
+        clear_supply_out_of_range(US_SUPPLIED_HEX)
+        hqs.forEach(hq => {
+            if(pieces[hq].service === "br"){
+                mark_activation_zone(hq)
+            }
+        })
+        clear_supply_out_of_range(BR_SUPPLIED_HEX)
+    }
+}
+
+function clear_supply_out_of_range(supply) {
+    for (var i = 0; i < LAST_BOARD_HEX; i++) {
+        if ((G.supply_cache[i] & supply) && !(G.supply_cache[i] & HEX_TEMP_FLAG3)) {
+            G.supply_cache[i] &= ~supply
+        }
+    }
+    clear_supply_cache(CLEAN_ATTACK_ZONE_MASK)
 }
 
 function basic_check_supply() {
@@ -8355,7 +8399,6 @@ function check_japan_resource_trace() {
 }
 
 function mark_activation_zone(hq) {
-    clear_supply_cache(CLEAN_ATTACK_ZONE_MASK)
     const location = G.location[hq]
     G.supply_cache[location] |= HEX_TEMP_FLAG3
     const range = pieces[hq].cr
@@ -11826,6 +11869,7 @@ P.check_hq_range = {
             }
             focused = in_range_on_map(G.location[LOCAL_STATE.unit], piece.cr, focused, piece.faction)
         } else if (LOCAL_STATE.mode === "activation") {
+            clear_supply_cache(CLEAN_ATTACK_ZONE_MASK)
             mark_activation_zone(LOCAL_STATE.unit)
             for_each_hex_in_range(G.location[LOCAL_STATE.unit], pieces[LOCAL_STATE.unit].cr, hex => {
                 if (G.supply_cache[hex] & HEX_TEMP_FLAG3)

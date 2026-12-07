@@ -294,6 +294,7 @@ function get_activatable_units(hq, hq_supply_type) {
     if (reaction_movement) {
         get_reaction_able_units()
     }
+    clear_supply_cache(CLEAN_ATTACK_ZONE_MASK)
     mark_activation_zone(hq)
     L.cv_reaction_hex_map = []
     L.air_reaction_hex_map = []

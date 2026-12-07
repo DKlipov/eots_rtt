@@ -438,6 +438,7 @@ P.check_hq_range = {
             }
             focused = in_range_on_map(G.location[LOCAL_STATE.unit], piece.cr, focused, piece.faction)
         } else if (LOCAL_STATE.mode === "activation") {
+            clear_supply_cache(CLEAN_ATTACK_ZONE_MASK)
             mark_activation_zone(LOCAL_STATE.unit)
             for_each_hex_in_range(G.location[LOCAL_STATE.unit], pieces[LOCAL_STATE.unit].cr, hex => {
                 if (G.supply_cache[hex] & HEX_TEMP_FLAG3)
