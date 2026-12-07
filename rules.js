@@ -10526,8 +10526,8 @@ function sent_to_europe(u) {
 
 function get_unit_reinforcement_hexes(u) {
     if (L.oos) {
-        G.oos = L.oos.slice()
         L.oos.forEach(u => {
+            set_add(G.oos, u)
             if (pieces[u].class === "hq") {
                 G.supply_cache[G.location[u]] |= pieces[u].supply
             }
@@ -10562,7 +10562,7 @@ function get_unit_reinforcement_hexes(u) {
 
 function get_hq_reinforcement_hexes() {
     if (L.oos) {
-        G.oos = L.oos.slice()
+        L.oos.forEach(u => set_add(G.oos, u))
     }
     var result = []
     const faction = G.active
@@ -10636,7 +10636,7 @@ P.reinforcement_segment = {
     _begin() {
         L.logged = 0
         check_supplied_hexes(G.active)
-        L.oos = G.oos.slice()
+        L.oos = []
         if (G.wie <= 7 && G.active === AP && G.sid !== BURMA_SCENARIO) {
             change_asp(AP, 1)
         } else if (G.active === AP && G.wie >= 7) {
@@ -10815,7 +10815,7 @@ P.replacement_segment = {
             G.reinforcements[AIR_REP] += L.replacement_points[AIR_REP]
         }
         check_supplied_hexes(G.active)
-        L.oos = G.oos.slice()
+        L.oos = []
         if (L.scheduled_points) {
             scenario_data().replacement_points()
         }
