@@ -311,3 +311,7 @@ function freeze_all() {
     Object.freeze(pieces)
     pieces.forEach(x => Object.freeze(x))
 }
+
+function is_cv_unit(piece) {
+    return piece.br && piece.class === "naval"
+}

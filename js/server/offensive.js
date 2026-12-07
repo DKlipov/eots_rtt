@@ -891,6 +891,9 @@ P.move_offensive_units = {
             } else {
                 L.move_data = {}
             }
+            if (G.active_stack.length === 0) {
+                G.undo.pop()
+            }
             return
         }
         if (G.active_stack.length === 0) {
@@ -1885,7 +1888,7 @@ P.special_reaction = {
     },
     skip() {
         push_undo()
-        if(L.possible_hexes.length){
+        if (L.possible_hexes.length) {
             if (!G.offensive.react_log) {
                 log("#GOffensive reaction")
                 G.offensive.react_log = 1
@@ -2749,10 +2752,6 @@ P.assign_crit = {
         push_undo()
         end()
     }
-}
-
-function is_cv_unit(piece) {
-    return piece.br && piece.class === "naval"
 }
 
 function apply_loss() {

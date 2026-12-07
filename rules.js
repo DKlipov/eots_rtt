@@ -7484,6 +7484,10 @@ function freeze_all() {
     Object.freeze(pieces)
     pieces.forEach(x => Object.freeze(x))
 }
+
+function is_cv_unit(piece) {
+    return piece.br && piece.class === "naval"
+}
 /* }}} */
 /* {{{ js/common/supply.js */
 function check_supplied_hexes(faction) {
@@ -8882,7 +8886,7 @@ function mark_participate_attack_hex() {
     if (!L.move_data.is_ground_present) {
         map_for_each(G.offensive.paths, (u, path) => {
             var piece = pieces[u]
-            if (piece.faction === G.active && piece.class === "naval" && piece.br && !set_has(G.active_stack, u)) {
+            if (piece.faction === G.active && is_cv_unit(piece) && !set_has(G.active_stack, u) && map_has(G.offensive.committed, u)) {
                 var location = G.location[u]
                 G.supply_cache[location] = G.supply_cache[location] | HEX_TEMP_FLAG1
             }
@@ -11860,6 +11864,9 @@ P.move_offensive_units = {
             } else {
                 L.move_data = {}
             }
+            if (G.active_stack.length === 0) {
+                G.undo.pop()
+            }
             return
         }
         if (G.active_stack.length === 0) {
@@ -12854,7 +12861,7 @@ P.special_reaction = {
     },
     skip() {
         push_undo()
-        if(L.possible_hexes.length){
+        if (L.possible_hexes.length) {
             if (!G.offensive.react_log) {
                 log("#GOffensive reaction")
                 G.offensive.react_log = 1
@@ -13718,10 +13725,6 @@ P.assign_crit = {
         push_undo()
         end()
     }
-}
-
-function is_cv_unit(piece) {
-    return piece.br && piece.class === "naval"
 }
 
 function apply_loss() {

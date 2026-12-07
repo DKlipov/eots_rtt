@@ -434,7 +434,7 @@ function mark_participate_attack_hex() {
     if (!L.move_data.is_ground_present) {
         map_for_each(G.offensive.paths, (u, path) => {
             var piece = pieces[u]
-            if (piece.faction === G.active && piece.class === "naval" && piece.br && !set_has(G.active_stack, u)) {
+            if (piece.faction === G.active && is_cv_unit(piece) && !set_has(G.active_stack, u) && map_has(G.offensive.committed, u)) {
                 var location = G.location[u]
                 G.supply_cache[location] = G.supply_cache[location] | HEX_TEMP_FLAG1
             }

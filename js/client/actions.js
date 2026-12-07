@@ -156,11 +156,9 @@ function on_update_local_actions() {
             && G.actions["no_move"]
             && !map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
             delete G.actions["no_move"]
-        } else if (G.active_stack.length
-            && G.actions
-            && map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
-            map_delete(L.allowed_hexes, G.location[G.active_stack[0]])
-            // G.actions["no_move"] = 1
+            if (!L.allowed_hexes.length && G.active === 1 - G.offensive.attacker && G.offensive.stage === REACTION_STAGE) {
+                G.prompt = "Selected units must, but could not participate any battle. Try to move units different way or activate another units."
+            }
         }
         map_for_each(L.allowed_hexes, h => set_add(G.actions.action_hex, h))
     }
@@ -321,7 +319,7 @@ P.measure_range = {
             focused = in_range_on_map(LOCAL_STATE.points[0], LOCAL_STATE.points.length - 1, focused, AP)
             draw_range(focused)
         }
-        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
+        ALL_BOARD_HEXES.forEach(h => update_keyword("action_hex", h, "top", true))
     },
 }
 
@@ -381,7 +379,7 @@ P.measure_distance = {
             e.innerHTML = `<big>${index}</big><small>${int_to_hex(hex)}</small>`
             measure.appendChild(e)
         })
-        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
+        ALL_BOARD_HEXES.forEach(h => update_keyword("action_hex", h, "top", true))
     },
 }
 

@@ -217,6 +217,8 @@ function on_prompt(text) {
     if (LOCAL_STATUS) {
         P[LOCAL_STATUS].prompt()
         return escape_text(LOCAL_STATE.prompt)
+    } else if (G.prompt) {
+        return escape_text(G.prompt)
     } else {
         return escape_text(text)
     }

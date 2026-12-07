@@ -7479,6 +7479,10 @@ function freeze_all() {
     Object.freeze(pieces)
     pieces.forEach(x => Object.freeze(x))
 }
+
+function is_cv_unit(piece) {
+    return piece.br && piece.class === "naval"
+}
 /* }}} */
 /* {{{ js/common/supply.js */
 function check_supplied_hexes(faction) {
@@ -8877,7 +8881,7 @@ function mark_participate_attack_hex() {
     if (!L.move_data.is_ground_present) {
         map_for_each(G.offensive.paths, (u, path) => {
             var piece = pieces[u]
-            if (piece.faction === G.active && piece.class === "naval" && piece.br && !set_has(G.active_stack, u)) {
+            if (piece.faction === G.active && is_cv_unit(piece) && !set_has(G.active_stack, u) && map_has(G.offensive.committed, u)) {
                 var location = G.location[u]
                 G.supply_cache[location] = G.supply_cache[location] | HEX_TEMP_FLAG1
             }
@@ -11587,11 +11591,9 @@ function on_update_local_actions() {
             && G.actions["no_move"]
             && !map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
             delete G.actions["no_move"]
-        } else if (G.active_stack.length
-            && G.actions
-            && map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
-            map_delete(L.allowed_hexes, G.location[G.active_stack[0]])
-            // G.actions["no_move"] = 1
+            if (!L.allowed_hexes.length && G.active === 1 - G.offensive.attacker && G.offensive.stage === REACTION_STAGE) {
+                G.prompt = "Selected units must, but could not participate any battle. Try to move units different way or activate another units."
+            }
         }
         map_for_each(L.allowed_hexes, h => set_add(G.actions.action_hex, h))
     }
@@ -11752,7 +11754,7 @@ P.measure_range = {
             focused = in_range_on_map(LOCAL_STATE.points[0], LOCAL_STATE.points.length - 1, focused, AP)
             draw_range(focused)
         }
-        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
+        ALL_BOARD_HEXES.forEach(h => update_keyword("action_hex", h, "top", true))
     },
 }
 
@@ -11812,7 +11814,7 @@ P.measure_distance = {
             e.innerHTML = `<big>${index}</big><small>${int_to_hex(hex)}</small>`
             measure.appendChild(e)
         })
-        ALL_BOARD_HEXES.forEach(h=>update_keyword("action_hex", h, "top", true))
+        ALL_BOARD_HEXES.forEach(h => update_keyword("action_hex", h, "top", true))
     },
 }
 
@@ -13765,6 +13767,8 @@ function on_prompt(text) {
     if (LOCAL_STATUS) {
         P[LOCAL_STATUS].prompt()
         return escape_text(LOCAL_STATE.prompt)
+    } else if (G.prompt) {
+        return escape_text(G.prompt)
     } else {
         return escape_text(text)
     }
