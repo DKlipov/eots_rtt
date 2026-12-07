@@ -12854,6 +12854,13 @@ P.special_reaction = {
     },
     skip() {
         push_undo()
+        if(L.possible_hexes.length){
+            if (!G.offensive.react_log) {
+                log("#GOffensive reaction")
+                G.offensive.react_log = 1
+            }
+            log(`Special reaction roll skipped: ${hexes_str(L.possible_hexes)}`)
+        }
         end()
     },
     action_hex(hex) {
