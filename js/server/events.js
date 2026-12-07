@@ -493,7 +493,7 @@ cards[find_card(JP, 25)].before_battle_roll = function (faction) {
             return
         }
         var piece = pieces[u]
-        if (piece.type === "cv" && is_us_unit(piece)) {
+        if (is_cv_unit(piece) && is_us_unit(piece)) {
             G.offensive.battle.strength[faction] -= 2
             modifier -= 2
         }
