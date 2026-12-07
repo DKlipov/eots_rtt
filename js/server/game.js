@@ -575,6 +575,7 @@ function unit_on_board(unit) {
 function into_turn_draw(faction) {
     if (G.draw_counter[faction] >= 3) {
         log(`${side_get_log_str(faction)} has already drawn 3 cards; draw skipped.`)
+        call("draw_limit")
         return
     }
     G.draw_counter[faction]++
@@ -596,6 +597,17 @@ function resolve_into_turn_draw(faction) {
     }
     clear_undo()
     call("review_drew", {cards})
+}
+
+P.draw_limit = {
+    inactive: "check limits",
+    prompt() {
+        prompt(`You already drew 3 cards at turn ${G.turn}. No additional draw possible.`)
+        button("confirm")
+    },
+    confirm() {
+        end()
+    },
 }
 
 P.review_drew = {
