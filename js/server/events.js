@@ -2116,7 +2116,7 @@ cards[find_card(AP, 36)].before_battle_roll = function (faction) {
     var modifier = 0
     G.offensive.battle.air_naval[AP].forEach(u => {
         var piece = pieces[u]
-        if (unit_on_board(u) && piece.type === "ca" && piece.service === "navy") {
+        if (unit_on_board(u) && piece.type === "ca" && is_us_unit(piece)) {
             G.offensive.battle.strength[faction] += 2
             modifier += 2
         }

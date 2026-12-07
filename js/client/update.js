@@ -308,6 +308,12 @@ function on_update() {
             update_unit(u, location)
         }
     }
+    if (G.offensive.offensive_card > 0 && G.offensive.type === EC && cards[G.offensive.offensive_card].on_update) {
+        cards[G.offensive.offensive_card].on_update()
+    }
+    if (G.offensive.counter_offensive_card > 0 && cards[G.offensive.counter_offensive_card].on_update) {
+        cards[G.offensive.counter_offensive_card].on_update()
+    }
     populate_unit_box(eliminated, "eliminated", 4)
     populate_unit_box(delayed, "delayed", BOARD_ID === SOUTH_PACIFIC_SCENARIO ? 2 : 3)
 

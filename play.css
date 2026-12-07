@@ -508,6 +508,11 @@ body[data-flat=true] {
     background-size: 20px 20px;
 }
 
+.unit > .mod {
+    top: unset;
+    bottom: -6px;
+}
+
 .unit > .marker.conflict {
     font-size: 15px;
     line-height: 20px;

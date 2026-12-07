@@ -23,3 +23,4 @@ function side_get_log_str(side) {}
 /** import client/update.js */
 /** import client/canvas.js */
 /** import client/text.js */
+/** import client/events.js */
