@@ -7040,7 +7040,7 @@ const events = {
     },
     JAPAN_LACK_OF_RESOURCES: {
         id: 4,
-        cause: "Japan controls fewer than 3 resource hexes",
+        cause: "Japan controls 3 or fewer resource hexes",
         pw: 3,
     },
     STRAT_BOMBING: {
