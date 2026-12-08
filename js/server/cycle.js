@@ -394,8 +394,8 @@ P.end_of_turn_phase = script(`
     log ("@Turn " + G.turn + " -- End of Turn Phase")
     eval {
         victory_check()
-        reset_events()
     }
+    eval { reset_events() }
     incr G.turn
     set G.asp[JP][1] 0
     set G.asp[AP][1] 0

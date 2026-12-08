@@ -9935,8 +9935,8 @@ function victory_1944() {
 
 function victory_1945() {
     var japan_surrenders = array_equals(G.events[events.STRAT_BOMBING.id], [9, 10, 11, 12])
-        && get_jp_resources() <= 1 && (get_distance(G.location[B_29_1], TOKYO) <= 6 || G.location[B_29_1] === CHINA_BOX
-            || get_distance(G.location[B_29_2], TOKYO) <= 6 || G.location[B_29_2] === CHINA_BOX)
+        && get_jp_resources() <= 1 && (get_distance(G.location[B_29_1], TOKYO) <= 8 || G.location[B_29_1] === CHINA_BOX
+            || get_distance(G.location[B_29_2], TOKYO) <= 8 || G.location[B_29_2] === CHINA_BOX)
     var result = {
         vp: 0,
         text: [],
@@ -10170,6 +10170,7 @@ function before_victory_check() {
 function victory_check() {
     if (G.political_will <= 0) {
         finish(JP, "Japanese Victory by Treaty Negotiations.")
+        return
     }
     if (G.sid == BURMA_SCENARIO && scenario_data().last_turn <= G.turn) {
         before_victory_check()
@@ -10182,6 +10183,7 @@ function victory_check() {
     }
     if (scenario_data().last_turn <= G.turn) {
         finish(vp.won_side, vp.won_text)
+        return
     }
 }
 
@@ -14886,8 +14888,8 @@ P.end_of_turn_phase = script(`
     log ("@Turn " + G.turn + " -- End of Turn Phase")
     eval {
         victory_check()
-        reset_events()
     }
+    eval { reset_events() }
     incr G.turn
     set G.asp[JP][1] 0
     set G.asp[AP][1] 0
