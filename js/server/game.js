@@ -305,7 +305,7 @@ function eliminate_permanently(unit) {
     if (G.location[unit] === PERM_ELIMINATED || G.location[unit] === NOT_USED) {
         return
     }
-    log(`${unit_get_log_str(unit)} removed from game.`)
+    log(`>${unit_get_log_str(unit)} removed from the game.`)
     set_location(unit, PERM_ELIMINATED)
     set_delete(G.reduced, unit)
     set_delete(G.oos, unit)

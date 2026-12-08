@@ -26,9 +26,7 @@ P.india_surrender = {
         L.unit_to_retreat = []
         for_each_unit((u, piece, location) => {
             var in_india = unit_on_board(u) && nations.INDIA.regions.includes(get_map_data(location).region)
-            if (in_india && piece.class === "hq" && piece.service === "br") {
-                eliminate(u)
-            } else if (piece.service === "ind" && location <= LAST_BOARD_HEX || in_india) {
+            if ((piece.service === "ind" && location <= LAST_BOARD_HEX || in_india) && piece.class !== "hq") {
                 set_add(L.unit_to_retreat, u)
             } else if (piece.service === "ind") {
                 eliminate_permanently(u)
@@ -46,6 +44,7 @@ P.india_surrender = {
             finish(JP, "Japanese Victory - India Surrender.")
             return
         }
+        check_supplied_hexes(AP)
     },
     inactive: "execute India surrender sequence",
     prompt() {
@@ -97,6 +96,13 @@ P.india_surrender = {
         G.active_stack = []
     },
     update_control() {
+        var regions = ["India", "NIndia", "Ceylon"]
+        HQ_LIST.forEach(hq => {
+            var loc = G.location[hq]
+            if (loc < LAST_BOARD_HEX && pieces[hq].service === "br" && regions.includes(get_map_data(loc).region)) {
+                eliminate(hq)
+            }
+        })
         G.non_control = []
         if (!is_faction_units(MADRAS, AP)) {
             set_add(G.non_control, MADRAS)
