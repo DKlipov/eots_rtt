@@ -1447,9 +1447,9 @@ P.retro_disengagement = {
         if (L.conflicted) {
             var move_log = L.move_log
             this.reset_state()
-            for (var i = 0; i < move_log.length - 1; i++) {
+            for (var i = 0; i < move_log.length - 1; i+=2) {
                 remove_battle_hex_without_def(G.location[move_log[i][0]])
-                move_units(move_log[0], move_log[1])
+                move_units(move_log[i], move_log[i+1])
             }
             log("Offensive interrupted due to disengagement.")
         }
