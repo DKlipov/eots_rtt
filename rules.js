@@ -7685,7 +7685,7 @@ function check_infrastructure() {
 
 function check_hump() {
     if (is_event_active(events.HUMP)
-        && ((G.supply_cache[JARHAT] & AP_SUPPLY_AIRFIELD) || (G.supply_cache[DACCA] & AP_SUPPLY_AIRFIELD))) {
+        && ((G.supply_cache[JARHAT] & AP_SUPPLY_AIRFIELD) || (G.supply_cache[DACCA] & AP_SUPPLY_AIRFIELD) || (G.supply_cache[LEDO] & AP_SUPPLY_AIRFIELD))) {
         G.burma_road = Math.min(1, G.burma_road)
         return true
     }
