@@ -638,7 +638,7 @@ function commit_into_turn_draw() {
 
 function capture_hex(hex, side = G.active, no_log = false) {
     if (side === AP && is_event_active(events.TOKYO_EXPRESS) === hex) {
-        log(`Tokyo express marker removed.`)
+        log(`>Tokyo express marker removed.`)
         G.events[events.TOKYO_EXPRESS.id] = 0
     }
     if (hex > LAST_BOARD_HEX) {
@@ -653,7 +653,7 @@ function capture_hex(hex, side = G.active, no_log = false) {
     if (G.non_control && G.non_control.includes(hex)) {
         set_delete(G.non_control, hex)
         if (!no_log) {
-            log(`Allies captured ${int_to_hex(hex)}.`)
+            log(`>Allies captured ${int_to_hex(hex)}.`)
         }
         return
     }
@@ -662,7 +662,7 @@ function capture_hex(hex, side = G.active, no_log = false) {
     if (side === AP && control === JP) {
         bit_set(G.control, md.control_bit, AP)
         if (!no_log) {
-            log(`Allies captured ${hex_get_log_str(hex)}.`)
+            log(`>Allies captured ${hex_get_log_str(hex)}.`)
         }
         if (md.region === "NIndia") {
             india_stable()
@@ -675,7 +675,7 @@ function capture_hex(hex, side = G.active, no_log = false) {
     } else if (side === JP && control === AP) {
         bit_set(G.control, md.control_bit, JP)
         if (!no_log) {
-            log(`Japan captured ${hex_get_log_str(hex)}.`)
+            log(`>Japan captured ${hex_get_log_str(hex)}.`)
         }
     } else {
         return

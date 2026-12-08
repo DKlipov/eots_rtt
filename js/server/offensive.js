@@ -669,14 +669,14 @@ function after_unit_move() {
     var curr_path = map_get(G.offensive.paths, G.active_stack[0], [0, 0, 0])
     var hex = curr_path[curr_path.length - 1]
     if (set_has(G.offensive.battle_hexes, hex) && G.offensive.stage === REACTION_STAGE) {
-        var turnd= []
+        var turnd = []
         G.offensive.active_units[G.offensive.attacker].forEach(u => {
             if (map_has(G.offensive.committed, u) && G.location[u] === hex) {
                 map_delete(G.offensive.committed, u)
                 turnd.push(u)
             }
         })
-        if(turnd.length){
+        if (turnd.length) {
             log(`>>${units_str(turnd)} turned back to battle hex ${get_bh_str(hex)}.`)
         }
     }
@@ -1447,9 +1447,10 @@ P.retro_disengagement = {
         if (L.conflicted) {
             var move_log = L.move_log
             this.reset_state()
-            for (var i = 0; i < move_log.length - 1; i+=2) {
-                remove_battle_hex_without_def(G.location[move_log[i][0]])
-                move_units(move_log[i], move_log[i+1])
+            for (var i = 0; i < move_log.length - 1; i += 2) {
+                var loc = G.location[move_log[i][0]]
+                move_units(move_log[i], move_log[i + 1])
+                remove_battle_hex_without_def(loc)
             }
             log("Offensive interrupted due to disengagement.")
         }
@@ -1515,10 +1516,10 @@ P.retro_disengagement = {
                 }
             }
         })
-        remove_battle_hex_without_def(G.location[L.allowed_units[0]])
-
         L.move_log.push(L.allowed_units, path)
+        var loc = G.location[L.allowed_units[0]]
         move_units(L.allowed_units, path)
+        remove_battle_hex_without_def(loc)
         if (!L.conflicted) {
             this.next_disengagement()
         }
@@ -1551,7 +1552,7 @@ function remove_battle_hex_without_def(loc) {
         set_delete(G.offensive.battle_hexes, loc)
         map_filter(G.offensive.committed, (u, h) => h !== loc)
     }
-    if (!is_faction_units(loc, 1 - G.offensive.attacker)) {
+    if (!(G.supply_cache[loc] & (non_ground << defender))) {
         capture_hex(loc, G.offensive.attacker)
     }
 }
