@@ -111,7 +111,6 @@ P.india_surrender = {
     done() {
         push_undo()
         check_units()
-        change_political_will(-2, `India Revolts!`)
         this.update_control()
         end()
     }
