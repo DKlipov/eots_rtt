@@ -14911,25 +14911,21 @@ P.attrition_phase = script(`
     goto end_of_turn_phase
 `)
 
-P.end_of_turn_phase = script(`
-    log ("@Turn " + G.turn + " -- End of Turn Phase")
-    eval {
-        victory_check()
-    }
-    eval { reset_events() }
-    incr G.turn
-    set G.asp[JP][1] 0
-    set G.asp[AP][1] 0
-    set G.capture []
-    set G.b29u 0
-    set G.draw_counter [0,0]
-    set G.strategic_warfare 0
-    set G.passes [0,0]
-    eval {
-        reshuffle()
-    }
-    goto strategic_phase
-`)
+P.end_of_turn_phase = function () {
+    log("@Turn " + G.turn + " -- End of Turn Phase")
+    victory_check()
+    reset_events()
+    G.turn++
+    G.asp[JP][1] = 0
+    G.asp[AP][1] = 0
+    G.capture = []
+    G.b29u = 0
+    G.draw_counter = [0, 0]
+    G.strategic_warfare = 0
+    G.passes = [0, 0]
+    reshuffle()
+    goto("strategic_phase")
+}
 
 
 P.attrition = {
