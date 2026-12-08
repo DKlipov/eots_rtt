@@ -589,6 +589,15 @@ function ground_move_denied(hex) {
     }
 }
 
+
+function armor_unit_restricted(from, to) {
+    var md = get_map_data(to)
+    var direction = get_direction(from, to)
+    return md.terrain === MOUNTAIN && G.active_stack.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
+        && !(G.supply_cache[to] & (TRANSPORT_ROUTE_DISABLED))
+        && !(G.supply_cache[from] & TRANSPORT_ROUTE_DISABLED))
+}
+
 function get_ground_move() {
     const location = L.move_data.location
     const move_data = L.move_data
@@ -611,7 +620,7 @@ function get_ground_move() {
             }
             var distance = base_distance[0] + get_ground_move_cost(item, nh, G.active)
             if (distance > max_distance || distance >= map_get(distance_map, nh, [100])[0]
-                || ground_move_denied(nh)) {
+                || ground_move_denied(nh) || armor_unit_restricted(item, nh)) {
                 continue
             }
             const stop_move = should_ground_move_stop(nh, G.active)
@@ -628,7 +637,7 @@ function get_ground_move() {
     }
     for (var nh of get_map_data(location).nh) {
         var move_cost = get_ground_move_cost(location, nh, G.active)
-        if (move_cost <= max_distance - spent_distance && !ground_move_denied(nh)) {
+        if (move_cost <= max_distance - spent_distance && !ground_move_denied(nh) && !armor_unit_restricted(location, nh)) {
             map_set(distance_map, nh, [spent_distance + move_cost, location, nh])
         }
     }

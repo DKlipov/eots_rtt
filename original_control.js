@@ -1,5 +1,5 @@
 var original_control = {}
-original_control["South Pacific"] = [602187,-4]
+original_control["South Pacific"] = [34156619,-4]
 original_control["1941-1945 (The Full Campaign)"] = [-134217729,-822240804,-1005557309,1794604769,-286]
 original_control["1942 One Year Scenario"] = [-503349633,216895964,-1005557309,1794473185,-286]
 original_control["1942-1943 Two Year Scenario"] = [-503349633,216895964,-1005557309,1794473185,-286]

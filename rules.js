@@ -9041,6 +9041,15 @@ function ground_move_denied(hex) {
     }
 }
 
+
+function armor_unit_restricted(from, to) {
+    var md = get_map_data(to)
+    var direction = get_direction(from, to)
+    return md.terrain === MOUNTAIN && G.active_stack.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
+        && !(G.supply_cache[to] & (TRANSPORT_ROUTE_DISABLED))
+        && !(G.supply_cache[from] & TRANSPORT_ROUTE_DISABLED))
+}
+
 function get_ground_move() {
     const location = L.move_data.location
     const move_data = L.move_data
@@ -9063,7 +9072,7 @@ function get_ground_move() {
             }
             var distance = base_distance[0] + get_ground_move_cost(item, nh, G.active)
             if (distance > max_distance || distance >= map_get(distance_map, nh, [100])[0]
-                || ground_move_denied(nh)) {
+                || ground_move_denied(nh) || armor_unit_restricted(item, nh)) {
                 continue
             }
             const stop_move = should_ground_move_stop(nh, G.active)
@@ -9080,7 +9089,7 @@ function get_ground_move() {
     }
     for (var nh of get_map_data(location).nh) {
         var move_cost = get_ground_move_cost(location, nh, G.active)
-        if (move_cost <= max_distance - spent_distance && !ground_move_denied(nh)) {
+        if (move_cost <= max_distance - spent_distance && !ground_move_denied(nh) && !armor_unit_restricted(location, nh)) {
             map_set(distance_map, nh, [spent_distance + move_cost, location, nh])
         }
     }
@@ -13833,7 +13842,7 @@ P.broken_aa = {
         })
         log(">Amphibious assault failed due to lack of naval escort.")
         if (G.async) {
-            L.allowed_units.forEach(u => this.unit(u))
+            L.allowed_units.slice().forEach(u => this.unit(u))
             this.done()
         }
     },
@@ -13907,9 +13916,6 @@ function get_hits_count(d) {
 }
 
 P.apply_ground_winner = function () {
-    if (get_map_data(G.offensive.battle.battle_hex).city > CITY) {
-        reset_garrison()
-    }
     var battle = G.offensive.battle
     battle.amph_ground.forEach(u => map_get(G.offensive.paths, u, [0])[0] -= AMPH_MOVE)
     if (battle.ground[G.offensive.attacker].length === 0) {
@@ -13925,6 +13931,9 @@ P.apply_ground_winner = function () {
     battle.winner = (attacker_win == G.offensive.attacker) + 0
     if (attacker_win) {
         capture_hex(battle.battle_hex, G.offensive.attacker)
+    }
+    if (get_map_data(G.offensive.battle.battle_hex).city > CITY) {
+        reset_garrison()
     }
     battle.ground[attacker_win ? (1 - G.offensive.attacker) : G.offensive.attacker].forEach(u => {
         if (!unit_on_board(u)) {
@@ -13948,7 +13957,7 @@ function check_us_casualties() {
     var survived_attacker_ground = battle.ground[AP].find(u => G.location[u] <= LAST_BOARD_HEX)
     var div_corp_size_unit = !survived_attacker_ground && battle.ground[AP].find(u => {
         var piece = pieces[u]
-        return piece.faction === AP && piece.class === "ground" && (piece.service === "army" || piece.service === "navy") && piece.size > 1
+        return piece.faction === AP && piece.class === "ground" && (piece.service === "army" || piece.service === "navy") && piece.size > 1 && !piece.notreplaceable
     })
     if (!survived_attacker_ground && div_corp_size_unit) {
         if (G.sid === SOUTH_PACIFIC_SCENARIO && is_event_active(events.US_CASUALTIES) && Array.isArray(G.events[events.US_CASUALTIES.id])) {
@@ -14113,7 +14122,7 @@ P.retreat = {
         G.active_stack = []
     },
     action_hex(hex) {
-        if (ground_move_denied(hex)) {
+        if (ground_move_denied(hex) || armor_unit_restricted(G.location[G.active_stack[0]], hex)) {
             log(`${pieces[G.active_stack[0]]} retreat to restricted area.`)
             eliminate(G.active_stack[0])
         } else {
@@ -14165,7 +14174,7 @@ function select_retreat_hex() {
         var h = nh[i]
         if (h < 0 || h > LAST_BOARD_HEX || set_has(just_entered, h) || is_overstack(h, G.active_stack[0])
             || is_faction_units(h, G.offensive.attacker) || get_ground_move_cost(location, h, JP) >= 100
-            || ground_move_denied(h)) {
+            || ground_move_denied(h) || armor_unit_restricted(location, h)) {
             continue
         } else {
             set_add(able, h)
@@ -14704,7 +14713,7 @@ P.national_status_segment = function () {
         //shift for India surrender, else do not move the India marker and
         //score any VP based on its location during the last Political Phase.
         var ind_control = check_nation_controlled(nations.INDIA, JP)
-        if (ind_control && G.turn < 9 || G.events[events.INDIA_STATUS.id] === 3) {
+        if (ind_control && (G.turn < 9 || G.events[events.INDIA_STATUS.id] === 3)) {
             degrade_india(true)
         } else if (!ind_control && G.turn < 9) {
             //17.11.27.
