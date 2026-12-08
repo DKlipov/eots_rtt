@@ -558,7 +558,7 @@ function on_init(scenario, game_options, static_view) {
     TURN_MARKERS.forEach(function (m, i) {
         define_marker("turn-marker", i, m.counter).tooltip(m.tooltip)
         if (m.multiple) {
-            for (var j = 0; j <= 12; j++) {
+            for (var j = 1; j <= 12; j++) {
                 define_marker("turn-marker-multiple", j + i * 12, m.counter).tooltip(m.tooltip)
             }
         }
@@ -604,7 +604,9 @@ window.addEventListener("keydown", function (event) {
             event.preventDefault()
             break
         case "v":
-            toggle_window('window_vp')
+            if(!CAMPAIGN_SCENARIOS.includes(SID)) {
+                toggle_window('window_vp')
+            }
             event.preventDefault()
             break
         case "e":

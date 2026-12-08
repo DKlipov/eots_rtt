@@ -242,7 +242,7 @@ function print_casualties(text) {
 
 function print_resources(text) {
     if (G.events[events.JAPAN_LACK_OF_RESOURCES.id]) {
-        text.push("<dt>Japan controls 3 or fewer resource hexes -- completed (-3 PW)")
+        text.push("<dt>Japan controls 3 or fewer resource hexes -- completed (3 PW)")
         text.push(print_icon(counters.resource_jp))
     } else {
         var value = array_count(RESOURCE_HEX, h => is_space_controlled(h, JP))

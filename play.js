@@ -11367,7 +11367,7 @@ function on_init(scenario, game_options, static_view) {
     TURN_MARKERS.forEach(function (m, i) {
         define_marker("turn-marker", i, m.counter).tooltip(m.tooltip)
         if (m.multiple) {
-            for (var j = 0; j <= 12; j++) {
+            for (var j = 1; j <= 12; j++) {
                 define_marker("turn-marker-multiple", j + i * 12, m.counter).tooltip(m.tooltip)
             }
         }
@@ -11413,7 +11413,9 @@ window.addEventListener("keydown", function (event) {
             event.preventDefault()
             break
         case "v":
-            toggle_window('window_vp')
+            if(!CAMPAIGN_SCENARIOS.includes(SID)) {
+                toggle_window('window_vp')
+            }
             event.preventDefault()
             break
         case "e":
@@ -11676,7 +11678,9 @@ P.check_unit_supply = {
             } else {
                 LOCAL_STATE.supply = 0
             }
-            if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
+            if(G.location[LOCAL_STATE.unit] === CHINA_BOX){
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supplied according to the Burma Road Status.`
+            } else if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply.`
             } else if (LOCAL_STATE.supply && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `Showing P${LOCAL_STATE.unit} supply lines.`
@@ -12426,7 +12430,7 @@ function print_casualties(text) {
 
 function print_resources(text) {
     if (G.events[events.JAPAN_LACK_OF_RESOURCES.id]) {
-        text.push("<dt>Japan controls 3 or fewer resource hexes -- completed (-3 PW)")
+        text.push("<dt>Japan controls 3 or fewer resource hexes -- completed (3 PW)")
         text.push(print_icon(counters.resource_jp))
     } else {
         var value = array_count(RESOURCE_HEX, h => is_space_controlled(h, JP))

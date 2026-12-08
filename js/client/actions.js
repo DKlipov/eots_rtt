@@ -220,7 +220,9 @@ P.check_unit_supply = {
             } else {
                 LOCAL_STATE.supply = 0
             }
-            if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
+            if(G.location[LOCAL_STATE.unit] === CHINA_BOX){
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supplied according to the Burma Road Status.`
+            } else if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply.`
             } else if (LOCAL_STATE.supply && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `Showing P${LOCAL_STATE.unit} supply lines.`
