@@ -882,7 +882,7 @@ function deal_cards() {
         G.passes[AP]++
         ap.push(`Allied draw reduced by 1 due to India's surrender.`)
     }
-    if (G.surrender[nations.AUSTRALIA.id]) {
+    if (G.events[events.AUSTRALIA_SURRENDER.id]) {
         ap_cards -= 1
         G.passes[AP]++
         ap.push(`Allied draw reduced by 1 due to Australia's surrender.`)
