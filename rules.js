@@ -11663,12 +11663,16 @@ function after_unit_move() {
     var curr_path = map_get(G.offensive.paths, G.active_stack[0], [0, 0, 0])
     var hex = curr_path[curr_path.length - 1]
     if (set_has(G.offensive.battle_hexes, hex) && G.offensive.stage === REACTION_STAGE) {
+        var turnd= []
         G.offensive.active_units[G.offensive.attacker].forEach(u => {
             if (map_has(G.offensive.committed, u) && G.location[u] === hex) {
                 map_delete(G.offensive.committed, u)
-                log(`${unit_get_log_str(u)} turned back to battle hex ${get_bh_str(hex)}.`)
+                turnd.push(u)
             }
         })
+        if(turnd.length){
+            log(`>>${units_str(turnd)} turned back to battle hex ${get_bh_str(hex)}.`)
+        }
     }
     if (is_faction_units(hex, 1 - G.active) && G.active === G.offensive.attacker && G.offensive.stage === ATTACK_STAGE) {
         create_battle_hex(hex)
@@ -12686,7 +12690,8 @@ P.assign_escort = {
         G.offensive.active_units[G.active].forEach(u => {
             var piece = pieces[u]
             var location = G.location[u]
-            if (piece.class === "naval" && !piece.br && set_has(cv_hexes, location) && !map_has(G.offensive.committed, u)) {
+            if (piece.class === "naval" && !piece.br && set_has(cv_hexes, location) && !map_has(G.offensive.committed, u)
+                && !set_has(G.offensive.battle_hexes, location) && !set_has(G.offensive.landing_hexes, location)) {
                 set_add(L.possible_units, u)
             }
         })
