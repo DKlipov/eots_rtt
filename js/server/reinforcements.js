@@ -282,7 +282,7 @@ P.reinforcement_segment = {
                 // 17.11.18. Turn 9 Allied reinforcements: US B29. If China has not
                 // surrendered and the Allies have an eligible airbase in Northern
                 // India the B29 arrives in the Air Units in China Box.
-                L.allowed_hexes = L.allowed_hexes.filter(hex => hex === RANGOON || hex === CHINA_BOX)
+                L.allowed_hexes = L.allowed_hexes.filter(hex => hex === RANGOON && u === jp_army(29) || hex === CHINA_BOX && u === B_29_1)
             }
         } else {
             L.allowed_hexes = get_hq_reinforcement_hexes()
