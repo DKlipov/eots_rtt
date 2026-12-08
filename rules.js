@@ -14913,6 +14913,9 @@ P.attrition_phase = script(`
 P.end_of_turn_phase = function () {
     log("@Turn " + G.turn + " -- End of Turn Phase")
     victory_check()
+    if (G.active < 0) {
+        return
+    }
     reset_events()
     G.turn++
     G.asp[JP][1] = 0
