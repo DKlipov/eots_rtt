@@ -6,7 +6,7 @@ function china_surrender() {
     })
     for_each_unit((u, piece, location) => {
         if (location === CHINA_BOX) {
-            displace_to_turn(u, 1, true)
+            displace_to_turn(u, 1, false)
         }
     })
     if (!events.ALLIED_NATIONS_SURRENDERS.nations.some(n => !G.surrender[n])) {
@@ -173,7 +173,7 @@ function degrade_india(could_revolt = false) {
     if (G.events[events.INDIA_STATUS.id] < (could_revolt ? 4 : 3)) {
         G.events[events.INDIA_STATUS.id] += 1
         log(`India status changed to ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`)
-        if (G.events[events.CHINA_STATUS.id] === 4) {
+        if (G.events[events.INDIA_STATUS.id] === 4) {
             L.pw -= nations.INDIA.pw
         }
     }

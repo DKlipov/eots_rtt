@@ -348,7 +348,10 @@ function check_progress_of_war() {
 function check_naval_situation() {
     var us_ship_count = 0
     var us_cv_count = 0
-    for_each_unit_on_map((u, piece) => {
+    for_each_unit_on_map((u, piece, location) => {
+        if (G.sid === SOUTH_PACIFIC_SCENARIO && location === OAHU) {
+            return//Oahu out map box
+        }
         if (piece.faction === AP && piece.service === "navy" && piece.class === "naval") {
             us_ship_count++
             if (piece.br) {

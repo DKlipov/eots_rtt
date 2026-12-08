@@ -1068,7 +1068,9 @@ function get_B_F_W_replacement_points() {
     L.divisions = undefined
     result[AIR_REP] = 1
     result[GROUND_REP] = 1
-    if (G.turn === 9) {
+    if (G.turn === 7) {
+        result[CHINESE_REP] = 1
+    } else if (G.turn === 9) {
         result[COMMONWEALTH_REP] = 1
         result[CHINESE_REP] = 1
     }

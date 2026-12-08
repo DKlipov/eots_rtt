@@ -104,10 +104,12 @@ function victory_burma() {
     // Breakthrough Box. If China Surrenders, receive a bonus +3
     // victory points for a total of +5 VP and the China track can no
     // longer be altered for the rest of the game.
-    adjust_vp(result, G.events[events.CHINA_STATUS.id] - 2, "China government status")
-    if (G.events[events.CHINA_STATUS.id] > 5) {
-        result.vp += 3
-        result.text.push(`+3 VP - China surrendered.`)
+
+    if (G.events[events.CHINA_STATUS.id] === 5) {
+        result.vp += 5
+        result.text.push(`+5 VP - China surrendered.`)
+    } else {
+        adjust_vp(result, Math.min(G.events[events.CHINA_STATUS.id] - 2, 3), "China government status")
     }
     if (G.burma_road >= 1) {
         //B. Burma Road is closed: +3 VP
@@ -196,10 +198,12 @@ function victory_1942() {
         won_side: -1,
         won_text: "",
     }
-    adjust_vp(result, G.events[events.CHINA_STATUS.id], "China Government Front Status")
-    if (G.events[events.CHINA_STATUS.id] > 5) {
-        result.vp += 5
-        result.text.push(`+5 VP - China surrendered`)
+
+    if (G.events[events.CHINA_STATUS.id] === 5) {
+        result.vp += 9
+        result.text.push(`+9 VP - China surrendered`)
+    } else {
+        adjust_vp(result, Math.min(G.events[events.CHINA_STATUS.id], 4), "China Government Front Status")
     }
     binary_vp(result, G.burma_road >= 1, 1, "The Burma Road is closed", `The Burma Road is open`)
     binary_vp(result, !check_supply_line(hex_to_int(3727), OAHU, AP), 5, "Townsville isolated from Oahu",
@@ -249,7 +253,7 @@ function victory_1942() {
     binary_vp(result, is_space_controlled(ATTU, JP), 1,
         `Attu/Kiska was captured`,
         "Attu/Kiska was not captured", [ATTU])
-    binary_vp(result, is_space_controlled(hex_to_int(5100), JP), 1,
+    binary_vp(result, is_space_controlled(hex_to_int(5100), JP), 2,
         `Dutch Harbor was captured`,
         "Dutch Harbor was not captured", [hex_to_int(5100)])
     binary_vp(result, get_jp_resources() <= 12, -3,
@@ -671,13 +675,18 @@ function set_supply_control() {
 }
 
 function restore_original_control() {
+    if (!G.original_control) {
+        return
+    }
     G.control = G.original_control
     delete G.original_control
 }
 
 function get_victory() {
     var data = scenario_data()
-    set_supply_control()
+    if (!CAMPAIGN_SCENARIOS.includes(G.sid)) {
+        set_supply_control()
+    }
     var vp = data.victory()
     if (vp.won_side < 0 && vp.vp <= 2) {
         vp.won_side = AP

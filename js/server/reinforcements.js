@@ -311,7 +311,7 @@ P.reinforcement_segment = {
             L.logged = 1
         }
         if (G.sid === BURMA_SCENARIO) {
-            displace_to_turn(G.active_stack[0], 1, false)
+            eliminate_permanently(G.active_stack[0])
         } else {
             set_location(G.active_stack[0], DELAYED_BOX)
             log(`${unit_get_log_str(G.active_stack[0])} voluntarily delayed to next turn.`)
