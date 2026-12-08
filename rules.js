@@ -10187,12 +10187,12 @@ function before_victory_check() {
 }
 
 function victory_check() {
+    if (G.sid == BURMA_SCENARIO && scenario_data().last_turn <= G.turn) {
+        before_victory_check()
+    }
     if (G.political_will <= 0) {
         finish(JP, "Japanese Victory by Treaty Negotiations.")
         return
-    }
-    if (G.sid == BURMA_SCENARIO && scenario_data().last_turn <= G.turn) {
-        before_victory_check()
     }
     var vp = get_victory()
     if (scenario_data().last_turn <= G.turn && G.turn < 12) {
