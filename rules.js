@@ -3760,6 +3760,7 @@ const cards = [
         "oc": 2,
         "ec": 4,
         "logistic": 4,
+        "remove": true,
         "name": "Operation Sandcrab-Cottage",
     },
     {
@@ -5099,7 +5100,7 @@ const cards = [
         "ops": 1,
         "type": REACTION,
         "stage": BEFORE_COMBAT,
-        "oc": 1,
+        "oc": 3,
         "draw": true,
         "name": "Submarine Attack",
     },
@@ -7517,19 +7518,19 @@ function apply_hq_range_restriction(faction) {
         clear_supply_out_of_range(JP_SUPPLIED_HEX)
     } else {
         hqs.forEach(hq => {
-            if(pieces[hq].service === "joint"){
+            if (pieces[hq].service === "joint") {
                 mark_activation_zone(hq)
             }
         })
         clear_supply_out_of_range(JOINT_SUPPLIED_HEX)
         hqs.forEach(hq => {
-            if(pieces[hq].service === "us"){
+            if (pieces[hq].service === "us") {
                 mark_activation_zone(hq)
             }
         })
         clear_supply_out_of_range(US_SUPPLIED_HEX)
         hqs.forEach(hq => {
-            if(pieces[hq].service === "br"){
+            if (pieces[hq].service === "br") {
                 mark_activation_zone(hq)
             }
         })
@@ -7760,7 +7761,7 @@ function check_burma_road() {
 
 function is_supply_source(hex, supply, faction) {
     var md = get_map_data(hex)
-    return md.supply_source & supply && (md.region === "Japan" || !has_non_n_zoi(hex, 1 - faction) && md.region !== "Australia"
+    return md.supply_source & supply && (md.region === "Japan" && is_space_controlled(hex, JP) || !has_non_n_zoi(hex, 1 - faction) && md.region !== "Australia"
         || md.region === "Australia" && (md.port && is_space_controlled(hex, faction) || !md.coastal))
 }
 
@@ -15342,9 +15343,10 @@ function get_allowed_actions(num) {
     var card = cards[num]
     var result = []
 
-    result.push("discard")
     if (num === TOJO_RESIGNS && G.turn >= 8 || num === SOVIET_INVADE && card.can_play()) {
         return ["event"]
+    } else if (num !== TOJO_RESIGNS && num !== SOVIET_INVADE) {
+        result.push("discard")
     }
 
     if (!(card.pw && scenario_data().one_year)
@@ -17258,7 +17260,7 @@ P.skip_bombing = {
         if (L.done) {
             button("done")
         } else {
-            map_for_each(G.offensive.skip_bomb_able, action_unit)
+            G.offensive.skip_bomb_able.forEach(action_unit)
         }
     },
     unit(u) {
@@ -18782,7 +18784,6 @@ function activate_card(c) {
 function bombing(u, close_air_base) {
     var result = random(10)
     var success_rate = 9 - (set_has(G.reduced, u) ? 4 : 0)
-    var success = result < success_rate
     var damaged = result >= 9 && !close_air_base
     var modifier = 0
     log(`${unit_get_log_str(u)} strategic bombing (${close_air_base ? "Air" : "No air"} base within range of Tokyo):`)
@@ -18790,6 +18791,7 @@ function bombing(u, close_air_base) {
         log(`+1 High altitude interceptors.`)
         modifier++
     }
+    var success = result + modifier < success_rate
     log(`${dice_get_log_str(result, modifier, AP)} < ${success_rate} (${success ? "SUCCESS" : "FAILED"}).`)
     if (damaged) {
         damage_unit(u)

@@ -788,7 +788,6 @@ function activate_card(c) {
 function bombing(u, close_air_base) {
     var result = random(10)
     var success_rate = 9 - (set_has(G.reduced, u) ? 4 : 0)
-    var success = result < success_rate
     var damaged = result >= 9 && !close_air_base
     var modifier = 0
     log(`${unit_get_log_str(u)} strategic bombing (${close_air_base ? "Air" : "No air"} base within range of Tokyo):`)
@@ -796,6 +795,7 @@ function bombing(u, close_air_base) {
         log(`+1 High altitude interceptors.`)
         modifier++
     }
+    var success = result + modifier < success_rate
     log(`${dice_get_log_str(result, modifier, AP)} < ${success_rate} (${success ? "SUCCESS" : "FAILED"}).`)
     if (damaged) {
         damage_unit(u)

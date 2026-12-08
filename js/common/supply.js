@@ -25,19 +25,19 @@ function apply_hq_range_restriction(faction) {
         clear_supply_out_of_range(JP_SUPPLIED_HEX)
     } else {
         hqs.forEach(hq => {
-            if(pieces[hq].service === "joint"){
+            if (pieces[hq].service === "joint") {
                 mark_activation_zone(hq)
             }
         })
         clear_supply_out_of_range(JOINT_SUPPLIED_HEX)
         hqs.forEach(hq => {
-            if(pieces[hq].service === "us"){
+            if (pieces[hq].service === "us") {
                 mark_activation_zone(hq)
             }
         })
         clear_supply_out_of_range(US_SUPPLIED_HEX)
         hqs.forEach(hq => {
-            if(pieces[hq].service === "br"){
+            if (pieces[hq].service === "br") {
                 mark_activation_zone(hq)
             }
         })
@@ -268,7 +268,7 @@ function check_burma_road() {
 
 function is_supply_source(hex, supply, faction) {
     var md = get_map_data(hex)
-    return md.supply_source & supply && (md.region === "Japan" || !has_non_n_zoi(hex, 1 - faction) && md.region !== "Australia"
+    return md.supply_source & supply && (md.region === "Japan" && is_space_controlled(hex, JP) || !has_non_n_zoi(hex, 1 - faction) && md.region !== "Australia"
         || md.region === "Australia" && (md.port && is_space_controlled(hex, faction) || !md.coastal))
 }
 

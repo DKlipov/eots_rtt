@@ -301,6 +301,7 @@ const cards = [
         "oc": 2,
         "ec": 4,
         "logistic": 4,
+        "remove": true,
         "name": "Operation Sandcrab-Cottage",
     },
     {
@@ -1640,7 +1641,7 @@ const cards = [
         "ops": 1,
         "type": REACTION,
         "stage": BEFORE_COMBAT,
-        "oc": 1,
+        "oc": 3,
         "draw": true,
         "name": "Submarine Attack",
     },

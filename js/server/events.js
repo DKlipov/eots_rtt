@@ -1868,7 +1868,7 @@ P.skip_bombing = {
         if (L.done) {
             button("done")
         } else {
-            map_for_each(G.offensive.skip_bomb_able, action_unit)
+            G.offensive.skip_bomb_able.forEach(action_unit)
         }
     },
     unit(u) {

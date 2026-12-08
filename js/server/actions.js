@@ -360,9 +360,10 @@ function get_allowed_actions(num) {
     var card = cards[num]
     var result = []
 
-    result.push("discard")
     if (num === TOJO_RESIGNS && G.turn >= 8 || num === SOVIET_INVADE && card.can_play()) {
         return ["event"]
+    } else if (num !== TOJO_RESIGNS && num !== SOVIET_INVADE) {
+        result.push("discard")
     }
 
     if (!(card.pw && scenario_data().one_year)
