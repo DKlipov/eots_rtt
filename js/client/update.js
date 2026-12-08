@@ -388,7 +388,7 @@ function on_update() {
     populate("track-china", Math.min(5, G.events[events.CHINA_STATUS.id]), "marker-china", 0)
     if (G.sid !== SOUTH_PACIFIC_SCENARIO) {
         populate("track-india", Math.max(0, 4 - G.events[events.INDIA_STATUS.id]), "marker-india", 0)
-        update_keyword("marker-india", 0, "reduced", G.events[events.INDIA_STATUS.id] >= 5)
+        update_keyword("marker-india", 0, "reduced", G.surrender[nations.INDIA.id])
         populate("track-burma", 2 - G.burma_road, "marker-burma", 0)
         update_keyword("marker-burma", 0, "reduced", G.events[events.HUMP.id])
         populate("track-divisions", G.china_divisions + 1, "marker-divisions", 0)

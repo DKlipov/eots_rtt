@@ -97,10 +97,10 @@ function get_india_info() {
     var nation = nations.INDIA
     var id = nation.id
     var name = nation.name
-    var surrender = G.events[events.INDIA_STATUS.id] >= 5
+    var surrender = G.surrender[nations.INDIA.id]
     return {
         id, control: surrender ? JP : AP,
-        status: `(${Math.min(G.events[events.INDIA_STATUS.id] + 1, 5)}/5) ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`
+        status: `(${Math.min(G.events[events.INDIA_STATUS.id] + 1, 4)}/4) ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`
     }
 }
 

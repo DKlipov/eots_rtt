@@ -12441,9 +12441,9 @@ P.retro_disengagement = {
         if (L.conflicted) {
             var move_log = L.move_log
             this.reset_state()
-            for (var i = 0; i < move_log.length - 1; i++) {
+            for (var i = 0; i < move_log.length - 1; i+=2) {
                 remove_battle_hex_without_def(G.location[move_log[i][0]])
-                move_units(move_log[0], move_log[1])
+                move_units(move_log[i], move_log[i+1])
             }
             log("Offensive interrupted due to disengagement.")
         }
@@ -14346,7 +14346,7 @@ function china_surrender() {
 
 P.india_surrender = {
     _begin() {
-        if (G.events[events.INDIA_STATUS.id] !== 4) {
+        if (G.events[events.INDIA_STATUS.id] !== 4 || G.surrender[nations.INDIA.id]) {
             end()//stable or already executed
             return
         }
@@ -14363,7 +14363,6 @@ P.india_surrender = {
                 eliminate_permanently(u)
             }
         })
-        G.events[events.INDIA_STATUS.id] = 5
         G.surrender[nations.INDIA.id] = G.turn
         if (!L.unit_to_retreat.length) {
             this.update_control()
@@ -14498,10 +14497,10 @@ function update_china_status(diff, to_stable = false) {
 }
 
 function degrade_india(could_revolt = false) {
-    if (G.events[events.INDIA_STATUS.id] < (could_revolt ? 4 : 3)) {
+    if (G.events[events.INDIA_STATUS.id] < 4) {
         G.events[events.INDIA_STATUS.id] += 1
         log(`India status changed to ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`)
-        if (G.events[events.INDIA_STATUS.id] === 4) {
+        if (G.events[events.INDIA_STATUS.id] === 4 && could_revolt) {
             L.pw -= nations.INDIA.pw
         }
     }
