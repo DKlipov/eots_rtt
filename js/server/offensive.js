@@ -2876,7 +2876,6 @@ P.broken_aa = {
         }
     },
     unit(unit) {
-        push_undo()
         damage_unit(unit)
         set_delete(L.allowed_units, unit)
     },
