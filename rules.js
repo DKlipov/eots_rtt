@@ -8552,14 +8552,16 @@ function get_move_data() {
     if (result.sm_possible && (result.is_air_present || get_map_data(result.location).coastal)) {
         result.move_type |= STRAT_MOVE
     }
-    if (G.offensive.counter_offensive_card === MATADOR) {
-        result.asp_points = 0
-    }
     if (result.is_ground_present && asp_move && result.asp_points <= asp_total && get_map_data(result.location).coastal) {
         result.move_type |= AMPH_MOVE
         if (organic_only_ships) {
             result.move_type |= ORGANIC_ONLY
         }
+    }
+    if (G.offensive.counter_offensive_card === MATADOR && result.is_ground_present) {
+        result.asp_points = 0
+        result.move_type &= ~NAVAL_MOVE
+        result.move_type &= ~AMPH_MOVE
     }
     if (L.move_type & BARGES_MOVE) {
         result.naval_move_distance = 1
