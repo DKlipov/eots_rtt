@@ -364,20 +364,20 @@ P.play_default_event = script(`
         play_event(L.c)
     }
     eval {
-        if (cards[G.offensive.offensive_card].isr_rivalry) {
-            set_inter_service(1 - cards[G.offensive.offensive_card].faction, 1)
+        if (cards[L.c].isr_rivalry) {
+            set_inter_service(1 - cards[L.c].faction, 1)
         }
-        if (cards[G.offensive.offensive_card].isr_agreement) {
-            set_inter_service(cards[G.offensive.offensive_card].faction, 0)
+        if (cards[L.c].isr_agreement) {
+            set_inter_service(cards[L.c].faction, 0)
         }
-        if (cards[G.offensive.offensive_card].pw) {
-            change_political_will(cards[G.offensive.offensive_card].pw, cards[G.offensive.offensive_card].name)
+        if (cards[L.c].pw) {
+            change_political_will(cards[L.c].pw, cards[L.c].name)
         }
-        if (cards[G.offensive.offensive_card].wie) {
-            change_wie(cards[G.offensive.offensive_card].wie[get_year() - 1942], cards[G.offensive.offensive_card].cause)
+        if (cards[L.c].wie) {
+            change_wie(cards[L.c].wie[get_year() - 1942], cards[L.c].cause)
         }
-        if (cards[G.offensive.offensive_card].china) {
-            update_china_status(cards[G.offensive.offensive_card].china)
+        if (cards[L.c].china) {
+            update_china_status(cards[L.c].china)
         }
     }
     goto end_action

@@ -2379,7 +2379,7 @@ function discard_random_card(faction) {
     discard_card(i)
     log(`>${card_get_log_str(i)} discarded.`)
     if (i === TOJO_RESIGNS && G.turn >= 8) {
-        cards[i].event()
+        goto("play_default_event", {c: TOJO_RESIGNS})
     }
     clear_undo()
 }
