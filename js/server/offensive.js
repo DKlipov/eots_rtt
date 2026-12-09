@@ -2949,6 +2949,7 @@ P.apply_ground_winner = function () {
     var battle = G.offensive.battle
     battle.amph_ground.forEach(u => map_get(G.offensive.paths, u, [0])[0] -= AMPH_MOVE)
     if (battle.ground[G.offensive.attacker].length === 0) {
+        reset_garrison()
         end()
         return
     }
