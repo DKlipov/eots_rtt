@@ -16541,7 +16541,7 @@ P.halsey_typhoon = {
 }
 
 cards[find_card(JP, 65)].before_unit_activation = function () {
-    G.offensive.logistic = cards[G.offensive.offensive_card].oc + 1
+    G.offensive.logistic = cards[G.offensive.offensive_card].ops + 1
     filter_activation_units((u, piece) => piece.class !== "ground", JP)
 }
 
@@ -16871,7 +16871,7 @@ cards[find_card(JP, 83)].before_battle_roll = function (faction) {
 }
 
 cards[find_card(JP, 85)].before_unit_activation = function () {
-    G.offensive.logistic = cards[G.offensive.offensive_card].oc
+    G.offensive.logistic = cards[G.offensive.offensive_card].ops
     filter_activation_units((u, piece) => piece.class === "naval", JP)
 }
 
