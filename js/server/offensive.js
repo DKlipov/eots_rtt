@@ -3185,7 +3185,7 @@ function select_retreat_hex() {
     if (pieces[u].faction === G.offensive.attacker) {
         var path = map_get(G.offensive.paths, u)
         L.hex_to_retreat = [path[path.length - 2]]
-        if (is_faction_units(L.hex_to_retreat, 1 - G.offensive.attacker)) {
+        if (is_faction_units(L.hex_to_retreat, 1 - G.offensive.attacker) || armor_unit_restricted(location, L.hex_to_retreat, G.active_stack)) {
             L.hex_to_retreat = []
         }
         return
