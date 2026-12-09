@@ -1095,14 +1095,19 @@ P.halsey_typhoon = {
         }
         if (L.allowed_units.length === 0) {
             prompt(`Halsey's Typhoon: No active CA or DD naval units.`)
-            button("skip")
-            return
+        } else {
+            prompt(`Halsey's Typhoon: Reduce one activated full strength Allied CA or DD naval unit.`)
         }
-        prompt(`Halsey's Typhoon: Reduce one activated full strength Allied CA or DD naval unit.`)
         L.allowed_units.forEach(action_unit)
+        button("skip")
     },
     skip() {
-        end()
+        if (L.allowed_units.length === 0) {
+            end()
+        } else {
+            push_undo()
+            L.allowed_units = []
+        }
     },
     unit(u) {
         push_undo()
