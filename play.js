@@ -11680,12 +11680,15 @@ P.check_unit_supply = {
             } else {
                 LOCAL_STATE.supply = 0
             }
-            if(G.location[LOCAL_STATE.unit] === CHINA_BOX){
+            if (G.location[LOCAL_STATE.unit] === CHINA_BOX) {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supplied according to the Burma Road Status.`
             } else if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
-                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply.`
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply, possible supply lines shown.`
             } else if (LOCAL_STATE.supply && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `Showing P${LOCAL_STATE.unit} supply lines.`
+            } else if (LOCAL_STATE.supply.oos && (G.offensive.active_units[pieces[LOCAL_STATE.unit].faction].includes(LOCAL_STATE.unit)||
+            G.offensive.active_hq.includes(LOCAL_STATE.unit))) {
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supply line could not be traced, but active units always supplied.`
             } else {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} can not be supplied.`
             }
@@ -12023,18 +12026,25 @@ function with_unmodified_supply(R) {
     var cache = object_copy(G.supply_cache)
     var control = object_copy(G.control)
     var oos = object_copy(G.oos)
+    var active = object_copy(G.offensive.active_units)
+    var active_hq = object_copy(G.offensive.active_hq)
     var result = R()
     G.supply_cache = cache
     G.control = control
     G.oos = oos
+    G.offensive.active_units = active
+    G.offensive.active_hq = active_hq
     return result
 }
 
 function supply_query(unit) {
-    L = {supply: {}}
 
     var result = {unit, path: {}}
     var piece = pieces[unit]
+    G.offensive.active_units[piece.faction] = []
+    G.offensive.active_hq = G.offensive.active_hq.filter(hq => hq > 0 && pieces[hq].faction !== piece.faction)
+    check_supply()
+    L = {supply: {}}
     var location = G.location[unit]
     result.oos = set_has(G.oos, unit)
     if (unit === CHINA_BOX) {
