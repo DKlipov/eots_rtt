@@ -8697,7 +8697,7 @@ function compute_air_move_hexes() {
             fields_queue = []
         }
     }
-    if (is_space_controlled(location, G.active)) {
+    if (is_space_controlled(location, G.active) && G.offensive.stage !== REACTION_STAGE) {
         map_set(L.allowed_hexes, location, [0, 1, move_data.location])
     }
     // map_delete(L.allowed_hexes, location)
