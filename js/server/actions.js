@@ -297,6 +297,10 @@ P.future_offensive = {
             log(`#J${card_get_log_str(G.future_offensive[G.active])} (FO)`)
         else
             log(`#A${card_get_log_str(G.future_offensive[G.active])} (FO)`)
+        if (G.active === AP && get_hand(JP).find(c => cards[c].type === CANCEL)) {
+            G.offensive.weather_rollback = copy_state()
+        }
+        check_supply()
         goto("event_then_offensive_sequence", {c: G.future_offensive[G.active]})
     },
     skip() {
