@@ -13049,7 +13049,8 @@ P.define_intelligence_condition = {
         if (G.offensive.offensive_card === CARRIER_RAID && G.offensive.type === EC) {
             return
         }
-        if (!L.rolled) {
+        var played_cards = array_count(G.offensive.active_cards, (c => cards[c].faction === G.active))
+        if (!L.rolled && played_cards < 3) {
             prepared_cards.forEach(action_card)
         } else if (get_hand(R).includes(JN_25_SPECIAL)) {
             action_card(JN_25_SPECIAL)
