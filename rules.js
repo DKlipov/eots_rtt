@@ -20504,6 +20504,10 @@ exports.roles ??= ROLES
 
 exports.scenarios ??= (typeof SCENARIOS !== "undefined") ? SCENARIOS : ["Standard"]
 
+exports.dont_snap = function (state) {
+    return state.redo_count || state.persisted_undo && state.persisted_undo.length
+}
+
 exports.setup = function (seed, scenario, options) {
     G = {
         active: null,
