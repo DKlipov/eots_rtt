@@ -15380,7 +15380,7 @@ function get_allowed_actions(num) {
 
     if (num === TOJO_RESIGNS && G.turn >= 8 || num === SOVIET_INVADE && card.can_play()) {
         return ["event"]
-    } else if (num !== TOJO_RESIGNS && num !== SOVIET_INVADE) {
+    } else if (num !== SOVIET_INVADE) {
         result.push("discard")
     }
 
