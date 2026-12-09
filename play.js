@@ -9008,19 +9008,19 @@ function should_ground_move_stop(hex, faction) {
     return G.supply_cache[hex] & JP_GAH_UNITS << (1 - faction) || set_has(G.offensive.battle_hexes, hex)
 }
 
-function ground_move_denied(hex) {
+function ground_move_denied(hex, units = G.active_stack) {
     var region = get_map_data(hex).region
-    var faction = pieces[G.active_stack[0]].faction
+    var faction = pieces[units[0]].faction
     if (region === "Manchuria") {
         return true
     }
     if (region === "IChina") {
-        return array_count(G.active_stack, u => pieces[u].service !== "ch")
+        return array_count(units, u => pieces[u].service !== "ch")
     }
     if (faction === JP && region === "India") {
-        return array_count(G.active_stack, u => pieces[u].class === "ground")
+        return array_count(units, u => pieces[u].class === "ground")
     }
-    if (G.active_stack.some(u => pieces[u].service === "ch")) {
+    if (units.some(u => pieces[u].service === "ch")) {
         return !(region === "IChina" || region === "NIndia" || region === "Burma")
     }
     if (G.sid === SOUTH_PACIFIC_SCENARIO && faction === AP && hex === TRUK && G.turn === 3) {
@@ -9038,10 +9038,10 @@ function ground_move_denied(hex) {
 }
 
 
-function armor_unit_restricted(from, to) {
+function armor_unit_restricted(from, to, units = G.active_stack) {
     var md = get_map_data(to)
     var direction = get_direction(from, to)
-    return md.terrain === MOUNTAIN && G.active_stack.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
+    return md.terrain === MOUNTAIN && units.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
         && !(G.supply_cache[to] & (TRANSPORT_ROUTE_DISABLED))
         && !(G.supply_cache[from] & TRANSPORT_ROUTE_DISABLED))
 }

@@ -9013,19 +9013,19 @@ function should_ground_move_stop(hex, faction) {
     return G.supply_cache[hex] & JP_GAH_UNITS << (1 - faction) || set_has(G.offensive.battle_hexes, hex)
 }
 
-function ground_move_denied(hex) {
+function ground_move_denied(hex, units = G.active_stack) {
     var region = get_map_data(hex).region
-    var faction = pieces[G.active_stack[0]].faction
+    var faction = pieces[units[0]].faction
     if (region === "Manchuria") {
         return true
     }
     if (region === "IChina") {
-        return array_count(G.active_stack, u => pieces[u].service !== "ch")
+        return array_count(units, u => pieces[u].service !== "ch")
     }
     if (faction === JP && region === "India") {
-        return array_count(G.active_stack, u => pieces[u].class === "ground")
+        return array_count(units, u => pieces[u].class === "ground")
     }
-    if (G.active_stack.some(u => pieces[u].service === "ch")) {
+    if (units.some(u => pieces[u].service === "ch")) {
         return !(region === "IChina" || region === "NIndia" || region === "Burma")
     }
     if (G.sid === SOUTH_PACIFIC_SCENARIO && faction === AP && hex === TRUK && G.turn === 3) {
@@ -9043,10 +9043,10 @@ function ground_move_denied(hex) {
 }
 
 
-function armor_unit_restricted(from, to) {
+function armor_unit_restricted(from, to, units = G.active_stack) {
     var md = get_map_data(to)
     var direction = get_direction(from, to)
-    return md.terrain === MOUNTAIN && G.active_stack.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
+    return md.terrain === MOUNTAIN && units.includes(ARMOR_BRIGADE) && !((get_map_data(from).edges_int & ROAD << (5 * direction))
         && !(G.supply_cache[to] & (TRANSPORT_ROUTE_DISABLED))
         && !(G.supply_cache[from] & TRANSPORT_ROUTE_DISABLED))
 }
@@ -12324,13 +12324,13 @@ function compute_air_commit_hexes() {
 }
 
 
-function get_just_entered() {
+function get_just_entered(loc) {
     var just_enetered = []
     map_for_each(G.offensive.paths, (u, path) => {
         var piece = pieces[u]
         var location = G.location[u]
         if (piece.faction === G.offensive.attacker && piece.class === "ground" && path[0] & GROUND_MOVE
-            && set_has(G.offensive.battle_hexes, location)) {
+            && location === loc) {
             set_add(just_enetered, path[path.length - 2])
         }
     })
@@ -12343,12 +12343,14 @@ function get_disengagement_units(units) {
     }
     var hex = G.location[units[0]]
     var cf_sum = [0, 0]
-    var just_entered = get_just_entered()
+    var dis_units = []
+    var just_entered = get_just_entered(hex)
     var result = []
     for_each_unit_on_map((u, piece, location) => {
         if (piece.class === "ground" && location === hex) {
             cf_sum[piece.faction] += set_has(G.reduced, u) ? piece.rcf : piece.cf
-            if (piece.faction !== G.offensive.attacker && get_disengagement_hexes(location, just_entered).length) {
+            set_add(dis_units, u)
+            if (piece.faction !== G.offensive.attacker && get_disengagement_hexes(location, just_entered, dis_units).length) {
                 set_add(result, u)
             }
         }
@@ -12551,13 +12553,13 @@ function remove_battle_hex_without_def(loc) {
     }
 }
 
-function get_disengagement_hexes(hex, just_entered) {
+function get_disengagement_hexes(hex, just_entered, dis_units) {
     var result = []
     var nh_array = get_near_hexes(hex)
     for (var i = 0; i < nh_array.length; i++) {
         var nh = nh_array[i]
         var distance = get_ground_move_cost(hex, nh, G.active)
-        if (nh > 0 && !set_has(just_entered, nh) && !is_faction_units(nh, G.offensive.attacker) && distance < 10) {
+        if (nh > 0 && !set_has(just_entered, nh) && !is_faction_units(nh, G.offensive.attacker) && distance < 10 && !ground_move_denied(nh, dis_units) && !armor_unit_restricted(hex, nh, dis_units)) {
             set_add(result, nh)
         }
     }
@@ -12567,8 +12569,14 @@ function get_disengagement_hexes(hex, just_entered) {
 function compute_ground_disengagement(unit) {
     let location = G.location[unit]
     var allowed_hexes = []
-    var just_entered = get_just_entered()
-    let nh_list = get_disengagement_hexes(location, just_entered)
+    var just_entered = get_just_entered(location)
+    var dis_units = []
+    for_each_unit_on_map((u, piece, location) => {
+        if (piece.class === "ground" && location === location) {
+            set_add(dis_units, u)
+        }
+    })
+    let nh_list = get_disengagement_hexes(location, just_entered, dis_units)
     for (let j = 0; j < nh_list.length; j++) {
         let nh = nh_list[j]
         if (nh <= 0) {
