@@ -661,14 +661,14 @@ function capture_hex(hex, side = G.active, no_log = false) {
 
     var control = bit_get(G.control, md.control_bit)
     if (side === AP && control === JP) {
-        bit_set(G.control, md.control_bit, AP)
-        if (!no_log) {
-            log(`>Allies captured ${hex_get_log_str(hex)}.`)
-        }
-        if (md.region === "NIndia") {
+        if (md.region === "NIndia" && check_nation_controlled(nations.INDIA, JP)) {
             india_stable()
         } else if (md.city === JAPANESE_CITY) {
             set_add(G.garr_elim, hex)
+        }
+        bit_set(G.control, md.control_bit, AP)
+        if (!no_log) {
+            log(`>Allies captured ${hex_get_log_str(hex)}.`)
         }
         if (md.resource) {
             check_jp_resources_event()
