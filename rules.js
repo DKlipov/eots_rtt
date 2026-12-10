@@ -18432,7 +18432,7 @@ P.play_default_event = script(`
         if (cards[L.c].wie) {
             change_wie(cards[L.c].wie[get_year() - 1942], cards[L.c].cause)
         }
-        if (cards[L.c].china) {
+        if (cards[L.c].china && L.c !== SOVIET_INVADE) {
             update_china_status(cards[L.c].china)
         }
     }
