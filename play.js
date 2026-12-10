@@ -10171,7 +10171,7 @@ function before_victory_check() {
         // only hex 2006 begins with allied control
         // we only check for burma as this is the only region the AP player can potentially take hexes from the JP player
         // due to 17.11.1
-        if (!nations.BURMA.regions.includes(hex_data.region) || hex_data.id === 2006) {
+        if (!nations.BURMA.regions.includes(hex_data.region) && hex_data.id !== 1809 || hex_data.id === 2006) {
             continue
         }
         if (is_space_controlled(hex_to_int(hex_data.id), AP)) {
