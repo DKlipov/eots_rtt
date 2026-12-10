@@ -479,8 +479,11 @@ function print_battle_box(text, faction, cf, rm, units, log, battle_hex) {
 
     text.push("<dl>")
     text.push("<dt>CF: " + cf)
-    if (rm > 0)
+    if (rm > 0) {
         text.push("+" + rm + " DRM")
+    } else if (rm < 0) {
+        text.push(rm + " DRM")
+    }
 
     var locs = []
     units.forEach(u => {
