@@ -17905,9 +17905,7 @@ P.airborne_landing = {
     },
     inactive: "apply card effect",
     prompt() {
-        if (L.allowed_hexes.length <= 0) {
-            button("skip")
-        }
+        button("skip")
         prompt(`Invasion of Luzon: Place ${unit_get_log_str(ap_army("11_d"))}.`)
         L.allowed_hexes.forEach(action_hex)
     },
