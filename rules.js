@@ -12582,8 +12582,8 @@ function compute_ground_disengagement(unit) {
     var allowed_hexes = []
     var just_entered = get_just_entered(location)
     var dis_units = []
-    for_each_unit_on_map((u, piece, location) => {
-        if (piece.class === "ground" && location === location) {
+    for_each_unit_on_map((u, piece, loc) => {
+        if (piece.class === "ground" && loc === location) {
             set_add(dis_units, u)
         }
     })
