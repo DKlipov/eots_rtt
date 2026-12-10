@@ -152,8 +152,9 @@ P.strategic_bombing = {
         end()
     },
     roll() {
-        var close_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP) && (G.supply_cache[h] & AP_SUPPLY_AIRFIELD))
-        G.active_stack.map(u => bombing(u, close_air_base))
+        var supplied_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP) && (G.supply_cache[h] & AP_SUPPLY_AIRFIELD))
+        var close_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP))
+        G.active_stack.map(u => bombing(u, supplied_air_base, close_air_base))
         G.active_stack = []
         clear_undo()
         end()

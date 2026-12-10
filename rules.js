@@ -14698,8 +14698,9 @@ P.strategic_bombing = {
         end()
     },
     roll() {
-        var close_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP) && (G.supply_cache[h] & AP_SUPPLY_AIRFIELD))
-        G.active_stack.map(u => bombing(u, close_air_base))
+        var supplied_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP) && (G.supply_cache[h] & AP_SUPPLY_AIRFIELD))
+        var close_air_base = TOKYO_AIR_BASES.some(h => is_space_controlled(h, AP))
+        G.active_stack.map(u => bombing(u, supplied_air_base, close_air_base))
         G.active_stack = []
         clear_undo()
         end()
@@ -18842,13 +18843,13 @@ function activate_card(c) {
     G.offensive.logistic = cards[c].ops
 }
 
-function bombing(u, close_air_base) {
+function bombing(u,supplied_air_base, close_air_base) {
     var result = random(10)
     var success_rate = 9 - (set_has(G.reduced, u) ? 4 : 0)
     var damaged = result >= 9 && !close_air_base
     var modifier = 0
     log(`${unit_get_log_str(u)} strategic bombing (${close_air_base ? "Air" : "No air"} base within range of Tokyo):`)
-    if (is_event_active(events.INTERCEPTORS) && !close_air_base) {
+    if (is_event_active(events.INTERCEPTORS) && !supplied_air_base) {
         log(`+1 High altitude interceptors.`)
         modifier++
     }
