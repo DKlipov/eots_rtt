@@ -138,6 +138,9 @@ function set_control_over_nation(nation, only_ground = true) {
     clear_supply_cache(CLEAN_UNITS_MASK)
     for_each_unit_on_map(mark_unit)
     var faction = G.surrender[nation.id] ? JP : AP
+    if (faction === AP) {
+        only_ground = false
+    }
     var captured = []
     for (var i = 1; i < LAST_BOARD_HEX; i++) {
         var hex_data = get_map_data(i)
