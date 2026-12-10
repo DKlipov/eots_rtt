@@ -156,7 +156,8 @@ function on_update_local_actions() {
             && G.actions["no_move"]
             && !map_has(L.allowed_hexes, G.location[G.active_stack[0]])) {
             delete G.actions["no_move"]
-            if (!L.allowed_hexes.length && G.active === 1 - G.offensive.attacker && G.offensive.stage === REACTION_STAGE) {
+            if (!L.allowed_hexes.length && G.active === 1 - G.offensive.attacker && G.offensive.stage === REACTION_STAGE
+                && (!G.actions || !G.actions.action_hex || G.actions.action_hex.length === 0)) {
                 G.prompt = "Activated units must participate in a battle, but cannot. Try to move or activate units another way."
             }
         }
@@ -226,8 +227,8 @@ P.check_unit_supply = {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply, possible supply lines shown.`
             } else if (LOCAL_STATE.supply && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `Showing P${LOCAL_STATE.unit} supply lines.`
-            } else if (LOCAL_STATE.supply.oos && (G.offensive.active_units[pieces[LOCAL_STATE.unit].faction].includes(LOCAL_STATE.unit)||
-            G.offensive.active_hq.includes(LOCAL_STATE.unit))) {
+            } else if (LOCAL_STATE.supply.oos && (G.offensive.active_units[pieces[LOCAL_STATE.unit].faction].includes(LOCAL_STATE.unit) ||
+                G.offensive.active_hq.includes(LOCAL_STATE.unit))) {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supply line could not be traced, but active units always supplied.`
             } else {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} can not be supplied.`
