@@ -9966,7 +9966,6 @@ function victory_1945() {
     if (japan_surrenders) {
         result.won_side = AP
         result.won_text = `Japan surrenders by strategic bombing campaign`
-        finish(AP, "Japan surrenders by strategic bombing campaign.")
     } else {
         result.won_side = JP
         result.won_text = `Japan did not surrender`
