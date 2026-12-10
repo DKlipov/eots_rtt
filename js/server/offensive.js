@@ -3139,7 +3139,7 @@ P.retreat = {
                 button("eliminate")
             }
         } else if (L.unit_to_retreat.length) {
-            offensive_prompt(`Retreat: Move retreating units.`)
+            offensive_prompt(`Retreat: Move retreating ${units_str(L.unit_to_retreat)}.`)
             L.unit_to_retreat.forEach(action_unit)
         } else {
             offensive_prompt(`Retreat: Done.`)
