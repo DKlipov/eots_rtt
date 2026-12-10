@@ -166,7 +166,7 @@ P.choose_hq = {
     },
     choose(u) {
         G.offensive.active_hq[G.active] = u
-        if (G.offensive.type === EC && L.card > 0 && cards[L.card].logistic_alt && cards[L.card].logistic_alt[0].includes(u)) {
+        if ((G.offensive.type === EC || pieces[u].faction !== G.offensive.attacker) && L.card > 0 && cards[L.card].logistic_alt && cards[L.card].logistic_alt[0].includes(u)) {
             G.offensive.logistic = cards[L.card].logistic_alt[1]
         }
         log(`${unit_get_log_str(u)} activated.`)
