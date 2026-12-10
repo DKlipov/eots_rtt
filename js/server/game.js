@@ -176,6 +176,7 @@ function create_view(sherlock) {
     V.burma_road = G.burma_road
     V.china_divisions = G.china_divisions
     V.offensive = object_copy(G.offensive)
+    V.offensive.weather_rollback = {}
     V.move_type = L.move_type
     if (G.offensive.battle.battle_hex) {
         set_add(V.offensive.battle_hexes, G.offensive.battle.battle_hex)
