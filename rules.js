@@ -15200,7 +15200,9 @@ P.offensive_segment_card_action = {
     event() {
         push_undo()
         log_offensive_card()
-        if (cards[L.c].type === MILITARY) {
+        if (cards[L.c].pw && scenario_data().one_year) {
+            goto("could_not_play_pw", {c: L.c})
+        } else if (cards[L.c].type === MILITARY) {
             goto("event_then_offensive_sequence", {c: L.c})
         } else {
             G.offensive.offensive_card = L.c
@@ -15289,6 +15291,14 @@ P.initiative_segment = script(`
         goto future_offensive
     }
 `)
+
+
+P.could_not_play_pw = {
+    inactive: "undo illegal action",
+    prompt() {
+        prompt("During yearly scenarios all events that modify PW can only be played as OC.")
+    }
+}
 
 P.future_offensive = {
     _begin() {
@@ -15398,8 +15408,7 @@ function get_allowed_actions(num) {
         result.push("discard")
     }
 
-    if (!(card.pw && scenario_data().one_year)
-        && (card.type === MILITARY || card.type === POLITICAL || card.type === RESOURCE) && card.can_play()) {
+    if ((card.type === MILITARY || card.type === POLITICAL || card.type === RESOURCE) && card.can_play()) {
         result.push("event")
     }
     if (num === SANDCRAB && result.includes("event")) {
