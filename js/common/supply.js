@@ -339,18 +339,21 @@ function check_hq_in_supply(hq, piece, supply, enforced_trace = false) {
                 continue
             }
             var reachable = false
-            const friendly_port = friendly_port_s || supply_port(nh, faction)
+            const friendly_port = supply_port(nh, faction)
             const occupied_land = occupied_land_s || G.supply_cache[nh] & JP_GAH_UNITS << (1 - faction) && !(G.supply_cache[nh] & JP_GAH_UNITS << faction)
-            if (!(overland_set[nh] & 1) && (overland || friendly_port) && MD.edges_int & GROUND << 5 * j && !occupied_land) {
+            if (!(overland_set[nh] & 1) && (overland) && MD.edges_int & GROUND << 5 * j && !occupied_land) {
                 reachable = true
                 overland_set[nh] |= 1
             }
             const non_neutral_zoi = non_neutral_zoi_s || G.supply_cache[nh] & JP_ZOI << (1 - faction) && !(G.supply_cache[nh] & JP_ZOI_NTRL << (1 - faction))
-            if (!(overland_set[nh] & 2) && (oversea || friendly_port) && MD.edges_int & WATER << 5 * j && !non_neutral_zoi) {
+            if (!(overland_set[nh] & 2) && (oversea) && MD.edges_int & WATER << 5 * j && !non_neutral_zoi) {
                 reachable = true
                 overland_set[nh] |= 2
             }
             if (reachable) {
+                if(friendly_port){
+                    overland_set[nh] |= 3
+                }
                 L.supply.queue.push(nh)
                 L.supply.retracing.push(item)
                 if (is_supply_source(nh, supply, faction)) {
@@ -895,18 +898,22 @@ function check_japan_resource_trace() {
                 continue
             }
             var reachable = false
-            const friendly_port = friendly_port_s || supply_port(nh, faction)
+            const friendly_port = supply_port(nh, faction)
             const occupied_land = occupied_land_s || G.supply_cache[nh] & JP_GAH_UNITS << (1 - faction) && !(G.supply_cache[nh] & JP_GAH_UNITS << faction)
-            if (!set_has(overland_set, nh) && (overland || friendly_port) && MD.edges_int & GROUND << 5 * j && !occupied_land) {
+            if (!set_has(overland_set, nh) && (overland) && MD.edges_int & GROUND << 5 * j && !occupied_land) {
                 reachable = true
                 set_add(overland_set, nh)
             }
             const non_neutral_zoi = non_neutral_zoi_s || G.supply_cache[nh] & JP_ZOI << (1 - faction) && !(G.supply_cache[nh] & JP_ZOI_NTRL << (1 - faction))
-            if (!set_has(oversea_set, nh) && (oversea || friendly_port) && MD.edges_int & WATER << 5 * j && !non_neutral_zoi) {
+            if (!set_has(oversea_set, nh) && (oversea) && MD.edges_int & WATER << 5 * j && !non_neutral_zoi) {
                 reachable = true
                 set_add(oversea_set, nh)
             }
             if (reachable) {
+                if(friendly_port){
+                    set_add(overland_set, nh)
+                    set_add(oversea_set, nh)
+                }
                 if (get_map_data(nh).resource && is_space_controlled(nh, JP)) {
                     return true
                 }
