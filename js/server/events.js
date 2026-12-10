@@ -1799,16 +1799,25 @@ P.wingate = {
         set_delete(G.offensive.active_units[JP], u)
         map_delete(G.offensive.paths, u)
         log(`${unit_get_log_str(u)} deactivated.`)
+        var ground = []
         var committed = []
         map_for_each(G.offensive.committed, (u, h) => {
             if (h === loc) {
                 committed.push(u)
             }
         })
-        if (!is_faction_units(loc, JP) && !committed.length) {
+        G.offensive.active_units[G.offensive.attacker].forEach(u => {
+            if (G.location[u] === loc) {
+                committed.push(u)
+                if (pieces[u].class === "ground") {
+                    ground.push(u)
+                }
+            }
+        })
+        if (!ground.length && !committed.length) {
             set_delete(G.offensive.battle_hexes, loc)
         }
-        if (!is_faction_ground_units(loc, JP)) {
+        if (!ground.length) {
             set_delete(G.offensive.landing_hexes, loc)
         }
         end()
