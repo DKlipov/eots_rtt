@@ -14542,7 +14542,7 @@ function degrade_india(could_revolt = false) {
 function india_stable() {
     if (G.events[events.INDIA_STATUS.id] === 0) {
         return
-    } else if (G.events[events.INDIA_STATUS.id] < 4) {
+    } else if (!G.surrender[nations.INDIA.id]) {
         log(`India returned to stable.`)
         G.events[events.INDIA_STATUS.id] = 0
     }
