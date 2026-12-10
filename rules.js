@@ -19517,6 +19517,8 @@ function setup_scenario_1944() {
             G.location[u] = NOT_USED
         }
     })
+    G.location[find_piece("wasp")] = ELIMINATED_BOX
+    G.location[find_piece("northampton")] = ELIMINATED_BOX
     G.location[find_piece("indomitable")] = hex_to_int(1005)
     G.location[find_piece("warspite")] = hex_to_int(1005)
     G.location[find_piece("london")] = hex_to_int(1005)
