@@ -1355,7 +1355,9 @@ function get_disengagement_units(units) {
     for_each_unit_on_map((u, piece, location) => {
         if (piece.class === "ground" && location === hex) {
             cf_sum[piece.faction] += set_has(G.reduced, u) ? piece.rcf : piece.cf
-            set_add(dis_units, u)
+            if (piece.faction !== G.offensive.attacker) {
+                set_add(dis_units, u)
+            }
             if (piece.faction !== G.offensive.attacker && get_disengagement_hexes(location, just_entered, dis_units).length) {
                 set_add(result, u)
             }
@@ -1578,7 +1580,7 @@ function compute_ground_disengagement(unit) {
     var just_entered = get_just_entered(location)
     var dis_units = []
     for_each_unit_on_map((u, piece, loc) => {
-        if (piece.class === "ground" && loc === location) {
+        if (piece.class === "ground" && loc === location && piece.faction !== G.offensive.attacker) {
             set_add(dis_units, u)
         }
     })
