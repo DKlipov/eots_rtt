@@ -1931,7 +1931,7 @@ P.special_reaction = {
 
 P.cancel_offensive = {
     _begin() {
-        if (G.offensive.offensive_card === CARRIER_RAID && G.offensive.type === EC) {
+        if (G.offensive.offensive_card === CARRIER_RAID && G.offensive.type === EC || G.offensive.active_units[G.offensive.attacker].length === 0) {
             end()
             return
         }
