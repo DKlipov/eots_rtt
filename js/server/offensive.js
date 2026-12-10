@@ -2552,8 +2552,9 @@ P.apply_hits = {
         }
         R = faction
         var hits = G.offensive.battle.hits[R]
-        var could_eliminate_all = hits >= G.offensive.battle.total_lf[R]
         var battle = G.offensive.battle
+        var could_eliminate_all = hits >= G.offensive.battle.total_lf[R] &&
+            array_count(G.offensive.battle.air_naval[1 - R], u => G.location[u] !== G.offensive.battle.battle_hex && pieces[u].br) <= battle.distant_hits[R]
         while (battle.hit_able_units[R].length && (could_eliminate_all || battle.hit_able_units[R].length === 2)) {
             this.unit(battle.hit_able_units[R][0])
         }
