@@ -14521,9 +14521,9 @@ function degrade_india(could_revolt = false) {
     if (G.events[events.INDIA_STATUS.id] < 4) {
         G.events[events.INDIA_STATUS.id] += 1
         log(`India status changed to ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`)
-        if (G.events[events.INDIA_STATUS.id] === 4 && could_revolt) {
-            L.pw -= nations.INDIA.pw
-        }
+    }
+    if (!G.surrender[nations.INDIA.id] && G.events[events.INDIA_STATUS.id] === 4 && could_revolt) {
+        L.pw -= nations.INDIA.pw
     }
 }
 
@@ -14746,7 +14746,7 @@ P.national_status_segment = function () {
         //shift for India surrender, else do not move the India marker and
         //score any VP based on its location during the last Political Phase.
         var ind_control = check_nation_controlled(nations.INDIA, JP)
-        if (ind_control && (G.turn < 9 || G.events[events.INDIA_STATUS.id] === 3)) {
+        if (ind_control && (G.turn < 9 || G.events[events.INDIA_STATUS.id] >= 3)) {
             degrade_india(true)
         } else if (!ind_control && G.turn < 9) {
             //17.11.27.
