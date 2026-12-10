@@ -12415,7 +12415,8 @@ function print_naval_situation(text) {
     var counter = [[], []]
     for (var i = 1; i < pieces.length; i++) {
         var piece = pieces[i]
-        if (piece.faction === AP && piece.service === "navy" && piece.class === "naval" && G.location[i] < LAST_BOARD_HEX) {
+        if (piece.faction === AP && piece.service === "navy" && piece.class === "naval" && G.location[i] < LAST_BOARD_HEX &&
+            (SID !== SOUTH_PACIFIC_SCENARIO || G.location[i] !== OAHU)) {
             counter[0].push(i)
             if (piece.br)
                 counter[1].push(i)
