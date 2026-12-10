@@ -85,7 +85,7 @@ function S_P_deck() {
 
 function B_F_W_deck() {
     var ap_draw = [2, 7, 18, 19, 22, 26, 33, 34, 38, 39, 41, 42, 48, 49, 52, 57, 58, 59, 60, 77, 78, 81, 82, 83]
-    var jp_draw = [3, 4, 5, 6, 7, 8, 15, 16, 21, 22, 26, 33, 39, 40, 41, 42, 48, 49, 25, 50, 53, 54, 67, 82, 86]
+    var jp_draw = [3, 4, 5, 6, 7, 8, 15, 16, 21, 22, 26, 33, 39, 40, 41, 42, 48, 49, 50, 53, 54, 67, 82, 86]
     var deck = []
     jp_draw.map(c => find_card(0, c)).forEach(c => set_add(deck, c))
     ap_draw.map(c => find_card(1, c)).forEach(c => set_add(deck, c))
