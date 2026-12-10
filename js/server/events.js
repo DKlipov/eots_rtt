@@ -2388,7 +2388,8 @@ function discard_random_card(faction) {
     discard_card(i)
     log(`>${card_get_log_str(i)} discarded.`)
     if (i === TOJO_RESIGNS && G.turn >= 8 && !scenario_data().one_year) {
-        goto("play_default_event", {c: TOJO_RESIGNS})
+        play_event(TOJO_RESIGNS)
+        change_political_will(cards[TOJO_RESIGNS].pw, cards[TOJO_RESIGNS].name)
     }
     clear_undo()
 }
