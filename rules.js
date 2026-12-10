@@ -13061,7 +13061,7 @@ P.define_intelligence_condition = {
         var played_cards = array_count(G.offensive.active_cards, (c => cards[c].faction === G.active))
         if (!L.rolled && played_cards < 3) {
             prepared_cards.forEach(action_card)
-        } else if (get_hand(R).includes(JN_25_SPECIAL)) {
+        } else if (played_cards < 3 && get_hand(R).includes(JN_25_SPECIAL)) {
             action_card(JN_25_SPECIAL)
         }
         if (L.rolled || L.card) {
