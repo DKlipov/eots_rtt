@@ -8364,9 +8364,11 @@ function check_japan_resource_trace() {
     const oversea_set = []
     events.JAPAN_TRACE_RESOURCES.keys.forEach(hh => {
         var h = hex_to_int(hh)
-        set_add(queue, h)
-        set_add(overland_set, h)
-        set_add(oversea_set, h)
+        if (is_space_controlled(h, JP)) {
+            set_add(queue, h)
+            set_add(overland_set, h)
+            set_add(oversea_set, h)
+        }
     })
     for (var i = 0; i < queue.length; i++) {
         let item = queue[i]
