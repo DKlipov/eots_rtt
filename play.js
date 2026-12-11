@@ -12624,9 +12624,13 @@ function update_combat_window(response) {
 
     var atk = G.offensive.attacker
     var def = 1 - G.offensive.attacker
+    var brit_air = response.air_naval[AP].find(u => !is_us_unit(pieces[u]))
+    var brit_ground = response.ground[AP].find(u => !is_us_unit(pieces[u]))
+    var us_units = response.air_naval[AP].find(u => is_us_unit(pieces[u]) && pieces[u].class !== "air") || response.ground[AP].find(u => is_us_unit(pieces[u]))
+    var allied_flag = (brit_ground || brit_air && !us_units) ? counters.control_br : counters.control_us
 
-    var atk_flag = (atk === JP ? counters.control_jp : counters.control_us)
-    var def_flag = (def === JP ? counters.control_jp : counters.control_us)
+    var atk_flag = (atk === JP ? counters.control_jp : allied_flag)
+    var def_flag = (def === JP ? counters.control_jp : allied_flag)
 
     text.push("<table><thead><tr><th>Attacker<th>Defender")
     text.push("<tr>")
