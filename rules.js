@@ -16570,7 +16570,7 @@ P.halsey_typhoon = {
             end()
         } else {
             push_undo()
-            L.allowed_units = []
+            L.done = 1
         }
     },
     unit(u) {

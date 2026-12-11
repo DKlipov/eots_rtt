@@ -31,19 +31,18 @@ p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
 <br/>
 <h2>PARAMETERS</h2>
 <p>Description: Campaign Scenarios</p>
-<p>Minimum Elo: 1515</p>
+<p>Minimum Elo: 1550</p>
 <p>Base Dataset: 723 Ranked Games (filtered by above)</p>
-<p>Filtered Dataset: 28 Ranked Games</p>
-<p>Total unique players: 28</p>
-<p>Total Win Ratio Japan/Allies 50% / 50%</p>
+<p>Filtered Dataset: 5 Ranked Games</p>
+<p>Total unique players: 8</p>
+<p>Total Win Ratio Japan/Allies 60% / 40%</p>
 <br/>
 <h2>VICTORY</h2>
 <br/>
 <p>Japanese:</p>
 <p>	100% Allies resigned (Japan)</p>
 <p>Allied:</p>
-<p>	93% Japan resigned (Allies)</p>
-<p>	7% Capture mainland (Allies)</p>
+<p>	100% Japan resigned (Allies)</p>
 <h2>Victory by turn:</h2>
 
 <div class="chart-container">
@@ -58,9 +57,9 @@ p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
 function drawChartvictory_by_turn() {
     const canvas = document.getElementById("chartvictory_by_turn");
     const ctx = canvas.getContext("2d");
-    const labels = ["Turn 2","Turn 3","Turn 4","Turn 5","Turn 6","Turn 7","Turn 8","Turn 9","Turn 10","Turn 11","Turn 12"]
+    const labels = ["Turn 2","Turn 3","Turn 4","Turn 5","Turn 6"]
 
-    const datasets = [{"name":"Japan","color":"#E53935","values":[1,2,4,3,2,1,1,0,0,0,0]},{"name":"Allies","color":" #2196F3","values":[1,4,3,1,3,0,0,0,1,0,1]}]
+    const datasets = [{"name":"Japan","color":"#E53935","values":[1,0,1,0,1]},{"name":"Allies","color":" #2196F3","values":[1,1,0,0,0]}]
     const dpr = window.devicePixelRatio || 1;
     const width = canvas.clientWidth;
     const height = 450;
@@ -79,7 +78,7 @@ function drawChartvictory_by_turn() {
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
 
-    const maxValue = 4;
+    const maxValue = 1;
     const groupWidth = chartWidth / labels.length;
     const barWidth = groupWidth * 0.22;
     const gap = 3;
@@ -178,19 +177,68 @@ window.addEventListener("resize", drawChartvictory_by_turn);
 
 <h2>NATIONS SURRENDER</h2>
 <br/>
-<p>	 Philippines surrender: 64%</p>
-<p>	 Malaya surrender: 50%</p>
-<p>	 Burma surrender: 29%</p>
-<p>	 Australia surrender: 4%</p>
+<p>	 Philippines surrender: 40%</p>
+<p>	 Malaya surrender: 40%</p>
+<p>	 Burma surrender: 40%</p>
 <h2>CARDS BIAS</h2>
 <br/>
-<p>	 Card Olympic and Coronet(AP) favor Allies at 21%.</p>
-<p>	 Card Australian Coast Watchers(AP) favor Allies at 18%.</p>
-<p>	 Card Operation Lilliput(AP) favor Allies at 18%.</p>
-<p>	 Card US Army Breaks Japanese Army Codes(AP) favor Allies at 18%.</p>
-<p>	 Card Operation Vengeance(AP) favor Allies at 18%.</p>
-<p>	 Card Operation Sandcrab-Cottage(AP) favor Allies at 18%.</p>
-<p>	 Card Operation Reno II(AP) favor Allies at 18%.</p>
-<p>	 Card China Offensive(AP) favor Allies at 18%.</p>
-<p>	 Card War in Europe(JP) favor Allies at 18%.</p>
+<p>	 Card War in Europe(AP) favor Allies at 60%.</p>
+<p>	 Card Operation Cartwheel(AP) favor Allies at 40%.</p>
+<p>	 Card PT Boats(AP) favor Allies at 40%.</p>
+<p>	 Card Skip Bombing Attack(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Lilliput(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Vengeance(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Chronicle(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Toenails(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Sandcrab-Cottage(AP) favor Allies at 40%.</p>
+<p>	 Card Black Day(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Reno II(AP) favor Allies at 40%.</p>
+<p>	 Card Quadrant Conference(AP) favor Allies at 40%.</p>
+<p>	 Card Operation Ash(AP) favor Allies at 40%.</p>
+<p>	 Card Sextant Conference(AP) favor Allies at 40%.</p>
+<p>	 Card undefined(JP) favor Allies at 20%.</p>
+<p>	 Card Imperial HQ Debate(AP) favor Allies at 20%.</p>
+<p>	 Card Prime Minister Curtin(AP) favor Allies at 20%.</p>
+<p>	 Card Doolittle Raid(AP) favor Allies at 20%.</p>
+<p>	 Card `Vinegar` Joe Stilwell(AP) favor Allies at 20%.</p>
+<p>	 Card Australian Coast Watchers(AP) favor Allies at 20%.</p>
+<p>	 Card Olympic and Coronet(AP) favor Allies at 20%.</p>
+<p>	 Card General Douglas MacArthur(AP) favor Allies at 20%.</p>
+<p>	 Card Commander Rochefort(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Watchtower(AP) favor Allies at 20%.</p>
+<p>	 Card Heroic Repair(AP) favor Allies at 20%.</p>
+<p>	 Card Makin Is. Raid(AP) favor Allies at 20%.</p>
+<p>	 Card China Airlift(AP) favor Allies at 20%.</p>
+<p>	 Card Edwin Booz(AP) favor Allies at 20%.</p>
+<p>	 Card Anakim Operation(AP) favor Allies at 20%.</p>
+<p>	 Card Halsey Replaces Ghormley(AP) favor Allies at 20%.</p>
+<p>	 Card Orde Wingate(AP) favor Allies at 20%.</p>
+<p>	 Card US Army Breaks Japanese Army Codes(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Culevrin(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Cherry Blossom(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Galvanic(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Tarzan(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Dexterity(AP) favor Allies at 20%.</p>
+<p>	 Card Japanese Army/Navy Dispute(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Squarepeg(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Flintlock(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Brewer(AP) favor Allies at 20%.</p>
+<p>	 Card New China Army(AP) favor Allies at 20%.</p>
+<p>	 Card Roosevelt Threatens Chungking(AP) favor Allies at 20%.</p>
+<p>	 Card Tornado Taskforce(AP) favor Allies at 20%.</p>
+<p>	 Card Chenault(AP) favor Allies at 20%.</p>
+<p>	 Card Roosevelt-Nimitz-MacArthur(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Forager II(AP) favor Allies at 20%.</p>
+<p>	 Card Hurricane Taskforce(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Forager(AP) favor Allies at 20%.</p>
+<p>	 Card Typhoon Taskforce(AP) favor Allies at 20%.</p>
+<p>	 Card Axiom(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Romulus(AP) favor Allies at 20%.</p>
+<p>	 Card Ultra Information(AP) favor Allies at 20%.</p>
+<p>	 Card 20th Bomber Command(AP) favor Allies at 20%.</p>
+<p>	 Card Operation King II(AP) favor Allies at 20%.</p>
+<p>	 Card Operation Stalemate(AP) favor Allies at 20%.</p>
+<p>	 Card Tradewind Taskforce(AP) favor Allies at 20%.</p>
+<p>	 Card MacArthur `moral obligation`(AP) favor Allies at 20%.</p>
+<p>	 Card Submarine Attack(AP) favor Allies at 20%.</p>
 </body>
