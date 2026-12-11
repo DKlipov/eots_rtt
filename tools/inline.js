@@ -44,3 +44,4 @@ function compile(output, input) {
 
 compile("play.js", "js/play.js")
 compile("rules.js", "js/rules.js")
+compile("tools/mining.js", "js/mining.js")

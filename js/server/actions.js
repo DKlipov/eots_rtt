@@ -62,7 +62,7 @@ P.displace_hq = {
 P.return_hq = {
     inactive: "return an HQ",
     _begin() {
-        check_supplied_hexes()
+        check_supplied_hexes(G.active)
     },
     prompt() {
         if (!G.active_stack.length) {
@@ -84,7 +84,7 @@ P.return_hq = {
         push_undo()
         G.active_stack = [u]
         var allied_regions = ["Australia", "AMandates", "India", "NIndia", "Ceylon", "Hawaii"]
-        G.allowed_hexes = get_unit_reinforcement_hexes(u).filter(h => {
+        G.allowed_hexes = get_hq_reinforcement_hexes(u).filter(h => {
             var piece = pieces[u]
             var region = get_map_data(h).region
             if (piece.faction === JP) {
