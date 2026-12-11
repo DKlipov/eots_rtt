@@ -15416,7 +15416,7 @@ function get_allowed_actions(num) {
     var card = cards[num]
     var result = []
 
-    if (num === TOJO_RESIGNS && G.turn >= 8 && !scenario_data().one_year || num === SOVIET_INVADE && card.can_play()) {
+    if ((num === TOJO_RESIGNS && G.turn >= 8 && !scenario_data().one_year) || (num === SOVIET_INVADE && card.can_play())) {
         return ["event"]
     } else if (num !== SOVIET_INVADE) {
         result.push("discard")
@@ -16559,19 +16559,16 @@ P.halsey_typhoon = {
         }
         if (L.allowed_units.length === 0) {
             prompt(`Halsey's Typhoon: No active CA or DD naval units.`)
-        } else {
-            prompt(`Halsey's Typhoon: Reduce one activated full strength Allied CA or DD naval unit.`)
+            button("done")
+            return
         }
+        prompt(`Halsey's Typhoon: Reduce one activated full strength Allied CA or DD naval unit.`)
         L.allowed_units.forEach(action_unit)
         button("skip")
     },
     skip() {
-        if (L.allowed_units.length === 0) {
-            end()
-        } else {
-            push_undo()
-            L.allowed_units = []
-        }
+        push_undo()
+        L.done = 1
     },
     unit(u) {
         push_undo()
