@@ -1992,7 +1992,7 @@ P.cancel_offensive = {
         var reaction_card = L.reactions_card
         var offensive = G.offensive
         var rollback = G.offensive.weather_rollback
-        offensive.weather_rollback = []
+        delete offensive.weather_rollback
         restore_state(rollback)
         discard_card(offensive_card)
         remove_card(reaction_card)

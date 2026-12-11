@@ -13005,7 +13005,7 @@ P.cancel_offensive = {
         var reaction_card = L.reactions_card
         var offensive = G.offensive
         var rollback = G.offensive.weather_rollback
-        offensive.weather_rollback = []
+        delete offensive.weather_rollback
         restore_state(rollback)
         discard_card(offensive_card)
         remove_card(reaction_card)
@@ -15416,7 +15416,7 @@ function get_allowed_actions(num) {
     var card = cards[num]
     var result = []
 
-    if ((num === TOJO_RESIGNS && G.turn >= 8 && !scenario_data().one_year) || (num === SOVIET_INVADE && card.can_play())) {
+    if (num === TOJO_RESIGNS && G.turn >= 8 && !scenario_data().one_year || num === SOVIET_INVADE && card.can_play()) {
         return ["event"]
     } else if (num !== SOVIET_INVADE) {
         result.push("discard")
@@ -16570,7 +16570,7 @@ P.halsey_typhoon = {
             end()
         } else {
             push_undo()
-            L.done = 1
+            L.allowed_units = []
         }
     },
     unit(u) {
@@ -18256,8 +18256,7 @@ function create_view(sherlock) {
     V.reinforcements = G.reinforcements
     V.burma_road = G.burma_road
     V.china_divisions = G.china_divisions
-    V.offensive = object_copy(G.offensive)
-    delete V.offensive.weather_rollback
+    V.offensive = copy_offensive(G.offensive)
     V.move_type = L.move_type
     if (G.offensive.battle.battle_hex) {
         set_add(V.offensive.battle_hexes, G.offensive.battle.battle_hex)
@@ -21083,6 +21082,20 @@ function push_undo() {
     if (G.undo) {
         G.undo.push(copy_state())
     }
+}
+
+function copy_offensive(original) {
+    var copy, k, v
+    copy = {}
+    for (k in original) {
+        v = original[k]
+        if (k === "weather_rollback")
+            continue
+        if (typeof v === "object" && v !== null)
+            v = object_copy(v)
+        copy[k] = v
+    }
+    return copy
 }
 
 function copy_state() {

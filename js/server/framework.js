@@ -617,6 +617,20 @@ function push_undo() {
     }
 }
 
+function copy_offensive(original) {
+    var copy, k, v
+    copy = {}
+    for (k in original) {
+        v = original[k]
+        if (k === "weather_rollback")
+            continue
+        if (typeof v === "object" && v !== null)
+            v = object_copy(v)
+        copy[k] = v
+    }
+    return copy
+}
+
 function copy_state() {
     var copy, k, v
     copy = {}
