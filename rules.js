@@ -12567,6 +12567,9 @@ function remove_battle_hex_without_def(loc) {
 
 function get_disengagement_hexes(hex, just_entered, dis_units) {
     var result = []
+    if(dis_units.find(u=>pieces[u].garrison)){
+        return result
+    }
     var nh_array = get_near_hexes(hex)
     for (var i = 0; i < nh_array.length; i++) {
         var nh = nh_array[i]
