@@ -1,0 +1,196 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        padding: 20px;
+    }
+
+    .chart-container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px #0001;
+    }
+
+    canvas {
+        width: 100%;
+        height: 450px;
+    }
+</style>
+    
+<body>
+<br/>
+<br/>
+<p><h1>EMPIRE OF THE SUN - STATS</h1></p>
+<br/>
+<h2>PARAMETERS</h2>
+<p>Description: Campaign Scenarios</p>
+<p>Minimum Elo: 1515</p>
+<p>Base Dataset: 723 Ranked Games (filtered by above)</p>
+<p>Filtered Dataset: 28 Ranked Games</p>
+<p>Total unique players: 28</p>
+<p>Total Win Ratio Japan/Allies 50% / 50%</p>
+<br/>
+<h2>VICTORY</h2>
+<br/>
+<p>Japanese:</p>
+<p>	100% Allies resigned (Japan)</p>
+<p>Allied:</p>
+<p>	93% Japan resigned (Allies)</p>
+<p>	7% Capture mainland (Allies)</p>
+<h2>Victory by turn:</h2>
+
+<div class="chart-container">
+    <canvas id="chartvictory_by_turn"></canvas>
+</div>
+
+<script>
+
+
+
+
+function drawChartvictory_by_turn() {
+    const canvas = document.getElementById("chartvictory_by_turn");
+    const ctx = canvas.getContext("2d");
+    const labels = ["Turn 2","Turn 3","Turn 4","Turn 5","Turn 6","Turn 7","Turn 8","Turn 9","Turn 10","Turn 11","Turn 12"]
+
+    const datasets = [{"name":"Japan","color":"#E53935","values":[1,2,4,3,2,1,1,0,0,0,0]},{"name":"Allies","color":" #2196F3","values":[1,4,3,1,3,0,0,0,1,0,1]}]
+    const dpr = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth;
+    const height = 450;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const margin = {
+        top: 40,
+        right: 20,
+        bottom: 65,
+        left: 50
+    };
+
+    const chartWidth = width - margin.left - margin.right;
+    const chartHeight = height - margin.top - margin.bottom;
+
+    const maxValue = 4;
+    const groupWidth = chartWidth / labels.length;
+    const barWidth = groupWidth * 0.22;
+    const gap = 3;
+
+    ctx.clearRect(0, 0, width, height);
+    
+    ctx.strokeStyle = "#e5e7eb";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#555";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 6; i++) {
+        const value = i * 20;
+        const y = margin.top + chartHeight -
+                  (value / maxValue) * chartHeight;
+
+        ctx.beginPath();
+        ctx.moveTo(margin.left, y);
+        ctx.lineTo(width - margin.right, y);
+        ctx.stroke();
+
+        ctx.fillText(value, margin.left - 10, y + 4);
+    }
+    
+    datasets.forEach((dataset, seriesIndex) => {
+        labels.forEach((label, index) => {
+            const x = margin.left +
+                index * groupWidth +
+                groupWidth / 2 +
+                (seriesIndex - 1) * (barWidth + gap) -
+                barWidth / 2;
+
+            const barHeight =
+                dataset.values[index] / maxValue * chartHeight;
+
+            const y = margin.top + chartHeight - barHeight;
+
+            ctx.fillStyle = dataset.color;
+
+            ctx.fillRect(
+                x,
+                y,
+                barWidth,
+                barHeight
+            );
+            
+            ctx.fillStyle = "#333";
+            ctx.font = "10px Arial";
+            ctx.textAlign = "center";
+
+            ctx.fillText(
+                dataset.values[index],
+                x + barWidth / 2,
+                y - 5
+            );
+        });
+    });
+    
+    ctx.fillStyle = "#333";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "center";
+
+    labels.forEach((label, index) => {
+        const x = margin.left +
+            index * groupWidth +
+            groupWidth / 2;
+
+        ctx.fillText(
+            label,
+            x,
+            height - margin.bottom + 22
+        );
+    });
+    
+    let legendX = margin.left;
+
+    datasets.forEach(dataset => {
+        ctx.fillStyle = dataset.color;
+        ctx.fillRect(legendX, height - 20, 12, 12);
+
+        ctx.fillStyle = "#333";
+        ctx.textAlign = "left";
+        ctx.font = "12px Arial";
+        ctx.fillText(dataset.name, legendX + 17, height - 10);
+
+        legendX += 110;
+    });
+}
+
+drawChartvictory_by_turn();
+
+window.addEventListener("resize", drawChartvictory_by_turn);
+</script>
+
+
+<h2>NATIONS SURRENDER</h2>
+<br/>
+<p>	 Philippines surrender: 64%</p>
+<p>	 Malaya surrender: 50%</p>
+<p>	 Burma surrender: 29%</p>
+<p>	 Australia surrender: 4%</p>
+<h2>CARDS BIAS</h2>
+<br/>
+<p>	 Card Olympic and Coronet(AP) favor Allies at 21%.</p>
+<p>	 Card Australian Coast Watchers(AP) favor Allies at 18%.</p>
+<p>	 Card Operation Lilliput(AP) favor Allies at 18%.</p>
+<p>	 Card US Army Breaks Japanese Army Codes(AP) favor Allies at 18%.</p>
+<p>	 Card Operation Vengeance(AP) favor Allies at 18%.</p>
+<p>	 Card Operation Sandcrab-Cottage(AP) favor Allies at 18%.</p>
+<p>	 Card Operation Reno II(AP) favor Allies at 18%.</p>
+<p>	 Card China Offensive(AP) favor Allies at 18%.</p>
+<p>	 Card War in Europe(JP) favor Allies at 18%.</p>
+</body>

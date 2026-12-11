@@ -9461,61 +9461,70 @@ const SCENARIO_DATA = [
         name: "South Pacific",
         victory: victory_south_pacific,
         has_card: c => set_has(S_P_DECK, c),
-        last_turn: 6
+        last_turn: 6,
+        first_turn: 3,
     },
     {
         id: FULL_CAMPAIGN_SCENARIO,
         name: "1941-1945 (The Full Campaign)",
         victory: victory_1945,
-        last_turn: 12
+        last_turn: 12,
+        first_turn: 1,
     },
     {
         id: SHORT_CAMPAIGN_SCENARIO,
         name: "1942-1945 (The Shortened Campaign)",
         victory: victory_1945,
-        last_turn: 12
+        last_turn: 12,
+        first_turn: 2,
     },
     {
         id: EVEN_SHORT_CAMPAIGN_SCENARIO,
         name: "1943-1945 (The Even Shorter Campaign)",
         victory: victory_1945,
-        last_turn: 12
+        last_turn: 12,
+        first_turn: 5,
     },
     {
         id: YEAR_1942_SCENARIO,
         name: "1942 One Year Scenario",
         victory: victory_1942,
         one_year: true,
-        last_turn: 4
+        last_turn: 4,
+        first_turn: 2,
     },
     {
         id: YEAR_1943_SCENARIO,
         name: "1943 One Year Scenario",
         victory: victory_1943,
         one_year: true,
-        last_turn: 7
+        last_turn: 7,
+        first_turn: 5,
     },
     {
         id: 9,
         name: "1944 One Year Scenario",
         victory: victory_1944,
         one_year: true,
-        last_turn: 10
+        last_turn: 10,
+        first_turn: 8,
     },
     {
         id: YEAR_1942_1943_SCENARIO,
         name: "1942-1943 Two Year Scenario",
         victory: victory_1943,
-        last_turn: 7
+        last_turn: 7,
+        first_turn: 2,
     },
-    {id: 7, name: "1943-1944 Two Year Scenario", victory: victory_1944, last_turn: 10},
-    {id: 4, name: "1942-1944 Three Year Scenario", victory: victory_1944, last_turn: 10},
+    {id: 7, name: "1943-1944 Two Year Scenario", victory: victory_1944, last_turn: 10, first_turn: 5,},
+    {id: 4, name: "1942-1944 Three Year Scenario", victory: victory_1944, last_turn: 10,first_turn: 2},
     {
         id: BURMA_SCENARIO,
         name: "Burma: The Forgotten War, 1943-1944",
         has_card: c => set_has(B_F_W_DECK, c),
         victory: victory_burma,
-        last_turn: 9
+        last_turn: 9,
+        first_turn: 6,
     },
 ]
 
