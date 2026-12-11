@@ -11701,12 +11701,12 @@ P.check_unit_supply = {
             if (G.location[LOCAL_STATE.unit] === CHINA_BOX) {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supplied according to the Burma Road Status.`
             } else if (LOCAL_STATE.supply && LOCAL_STATE.supply.oos && Object.keys(LOCAL_STATE.supply.path).length > 0) {
-                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply, possible supply lines shown.`
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} is out of supply. Showing potential supply lines.`
             } else if (LOCAL_STATE.supply && Object.keys(LOCAL_STATE.supply.path).length > 0) {
                 LOCAL_STATE.prompt = `Showing P${LOCAL_STATE.unit} supply lines.`
             } else if (LOCAL_STATE.supply.oos && (G.offensive.active_units[pieces[LOCAL_STATE.unit].faction].includes(LOCAL_STATE.unit) ||
                 G.offensive.active_hq.includes(LOCAL_STATE.unit))) {
-                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} supply line could not be traced, but active units always supplied.`
+                LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} has no supply line, but active units are always supplied.`
             } else {
                 LOCAL_STATE.prompt = `P${LOCAL_STATE.unit} can not be supplied.`
             }
