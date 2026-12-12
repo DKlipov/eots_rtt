@@ -1,4 +1,6 @@
 HIRES
 *.js.map
 info/*.png
+info/stats/campaign.html
+info/stats/south_pacific.html
 *.idea

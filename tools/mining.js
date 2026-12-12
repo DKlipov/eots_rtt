@@ -9131,11 +9131,11 @@ function report_top() {
     D.report_lines.push('<meta name="viewport" content="width=device-width, initial-scale=1">')
     D.report_lines.push(`
 <style>
+body{max-width:80ch;margin:0 auto;padding:20px}
 p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
-    body {
-        font-family: Arial, sans-serif;
+    html {
+        font-family: sans-serif;
         background: #f5f6fa;
-        padding: 20px;
     }
 
     .chart-container {
@@ -9223,7 +9223,7 @@ function drawChart${chart_id}() {
     ctx.strokeStyle = "#e5e7eb";
     ctx.lineWidth = 1;
     ctx.fillStyle = "#555";
-    ctx.font = "12px Arial";
+    ctx.font = "12px sans-serif";
     ctx.textAlign = "right";
 
     for (let i = 0; i <= 6; i++) {
@@ -9262,7 +9262,7 @@ function drawChart${chart_id}() {
             );
             
             ctx.fillStyle = "#333";
-            ctx.font = "10px Arial";
+            ctx.font = "10px sans-serif";
             ctx.textAlign = "center";
 
             ctx.fillText(
@@ -9274,7 +9274,7 @@ function drawChart${chart_id}() {
     });
     
     ctx.fillStyle = "#333";
-    ctx.font = "12px Arial";
+    ctx.font = "12px sans-serif";
     ctx.textAlign = "center";
 
     labels.forEach((label, index) => {
@@ -9297,7 +9297,7 @@ function drawChart${chart_id}() {
 
         ctx.fillStyle = "#333";
         ctx.textAlign = "left";
-        ctx.font = "12px Arial";
+        ctx.font = "12px sans-serif";
         ctx.fillText(dataset.name, legendX + 17, height - 10);
 
         legendX += 110;
@@ -9316,9 +9316,9 @@ window.addEventListener("resize", drawChart${chart_id});
 function do_data_mining(select_games_of_title, select_players_of_game) {
     var elo = 1515
     data_mining_run(select_games_of_title, select_players_of_game, "Campaign Scenarios", elo, 9999, [FULL_CAMPAIGN_SCENARIO, SHORT_CAMPAIGN_SCENARIO])
-    fs.writeFileSync("public/empire-of-the-sun/info/campaign.html", D.report_lines.join("\n"))
+    fs.writeFileSync("public/empire-of-the-sun/info/stats/campaign.html", D.report_lines.join("\n"))
     data_mining_run(select_games_of_title, select_players_of_game, "South Pacific", elo, 9999, [SOUTH_PACIFIC_SCENARIO])
-    fs.writeFileSync("public/empire-of-the-sun/info/south_pacific.html", D.report_lines.join("\n"))
+    fs.writeFileSync("public/empire-of-the-sun/info/stats/south_pacific.html", D.report_lines.join("\n"))
 }
 
 if (process.argv.length !== 3) {
