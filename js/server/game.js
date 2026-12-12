@@ -456,6 +456,7 @@ function check_occupation_region(event, apply_pw = false, turn) {
         log(`Timer to ${event.cause} reset.`)
     } else if (apply_pw && result && map_value && occupied_for === event.turns_to_control) {
         change_political_will(event.pw, event.cause)
+        G.surrender[event.nation.id] = G.turn
     } else if (result && map_value <= 0) {
         G.events[event.id] = turn
         log(`Started ${event.cause}.`)
@@ -785,7 +786,7 @@ function activate_card(c) {
     G.offensive.logistic = cards[c].ops
 }
 
-function bombing(u,supplied_air_base, close_air_base) {
+function bombing(u, supplied_air_base, close_air_base) {
     var result = random(10)
     var success_rate = 9 - (set_has(G.reduced, u) ? 4 : 0)
     var damaged = result >= 9 && !close_air_base

@@ -31,11 +31,11 @@ p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
 <br/>
 <h2>PARAMETERS</h2>
 <p>Description: South Pacific</p>
-<p>Minimum Elo: 1550</p>
+<p>Minimum Elo: 1515</p>
 <p>Base Dataset: 723 Ranked Games (filtered by above)</p>
-<p>Filtered Dataset: 7 Ranked Games</p>
-<p>Total unique players: 7</p>
-<p>Total Win Ratio Japan/Allies 43% / 57%</p>
+<p>Filtered Dataset: 18 Ranked Games</p>
+<p>Total unique players: 21</p>
+<p>Total Win Ratio Japan/Allies 50% / 50%</p>
 <br/>
 <h2>VICTORY</h2>
 <br/>
@@ -43,8 +43,8 @@ p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
 <p>	67% Allies resigned (Japan)</p>
 <p>	33% Victory points (Japan)</p>
 <p>Allied:</p>
-<p>	25% Japan resigned (Allies)</p>
-<p>	75% Victory points (Allies)</p>
+<p>	33% Japan resigned (Allies)</p>
+<p>	67% Victory points (Allies)</p>
 <h2>Victory by turn:</h2>
 
 <div class="chart-container">
@@ -61,7 +61,7 @@ function drawChartvictory_by_turn() {
     const ctx = canvas.getContext("2d");
     const labels = ["Turn 4","Turn 5","Turn 6"]
 
-    const datasets = [{"name":"Japan","color":"#E53935","values":[2,0,1]},{"name":"Allies","color":" #2196F3","values":[0,1,3]}]
+    const datasets = [{"name":"Japan","color":"#E53935","values":[3,2,4]},{"name":"Allies","color":" #2196F3","values":[1,2,6]}]
     const dpr = window.devicePixelRatio || 1;
     const width = canvas.clientWidth;
     const height = 450;
@@ -80,7 +80,7 @@ function drawChartvictory_by_turn() {
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
 
-    const maxValue = 3;
+    const maxValue = 6;
     const groupWidth = chartWidth / labels.length;
     const barWidth = groupWidth * 0.22;
     const gap = 3;
@@ -181,22 +181,10 @@ window.addEventListener("resize", drawChartvictory_by_turn);
 <br/>
 <h2>CARDS BIAS</h2>
 <br/>
-<p>	 Card War in Europe(AP) favor Allies at 57%.</p>
-<p>	 Card Black Day(AP) favor Allies at 43%.</p>
-<p>	 Card Operation Reno II(AP) favor Allies at 43%.</p>
-<p>	 Card Australian Coast Watchers(AP) favor Allies at 29%.</p>
-<p>	 Card Commander Rochefort(AP) favor Allies at 29%.</p>
-<p>	 Card Operation Watchtower(AP) favor Allies at 29%.</p>
-<p>	 Card Heroic Repair(AP) favor Allies at 29%.</p>
-<p>	 Card Makin Is. Raid(AP) favor Allies at 29%.</p>
-<p>	 Card China Airlift(AP) favor Allies at 29%.</p>
-<p>	 Card Anakim Operation(AP) favor Allies at 29%.</p>
-<p>	 Card Halsey Replaces Ghormley(AP) favor Allies at 29%.</p>
-<p>	 Card Orde Wingate(AP) favor Allies at 29%.</p>
-<p>	 Card PT Boats(AP) favor Allies at 29%.</p>
-<p>	 Card Skip Bombing Attack(AP) favor Allies at 29%.</p>
-<p>	 Card Operation Lilliput(AP) favor Allies at 29%.</p>
-<p>	 Card US Army Breaks Japanese Army Codes(AP) favor Allies at 29%.</p>
-<p>	 Card Operation Vengeance(AP) favor Allies at 29%.</p>
-<p>	 Card Operation Sandcrab-Cottage(AP) favor Allies at 29%.</p>
+<p>	 Card Halsey Replaces Ghormley(AP) favor Allies at 22%.</p>
+<p>	 Card Black Day(AP) favor Allies at 22%.</p>
+<p>	 Card Operation Lilliput(AP) favor Allies at 17%.</p>
+<p>	 Card Operation Toenails(AP) favor Allies at 17%.</p>
+<p>	 Card Operation Sandcrab-Cottage(AP) favor Allies at 17%.</p>
+<p>	 Card Operation Reno II(AP) favor Allies at 17%.</p>
 </body>

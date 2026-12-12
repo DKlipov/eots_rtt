@@ -7022,6 +7022,7 @@ const events = {
         counter: counters.alaska,
         name: "Alaska",
         cause: "Alaska occupation",
+        nation: nations.ALASKA,
         turns_to_control: 3,
         keys: [4600, 4700, 4800, 5000, 5100]
     },
@@ -7029,6 +7030,7 @@ const events = {
         id: 3,
         pw: -1,
         counter: counters.hawaii,
+        nation: nations.HAWAII,
         name: "Hawaii",
         cause: "Hawaii occupation",
         turns_to_control: 2,
@@ -12358,8 +12360,7 @@ function update_window_pw() {
     var text = []
     text.push("<dl>")
 
-    text.push(`<dt>US Political Will: ${G.political_will}`)
-    text.push(print_icon(counters.pw))
+    print_political_will(text)
 
     if (BOARD_ID === BURMA_SCENARIO) {
         print_nation_status(text, get_nation_info(nations.BURMA))
@@ -12495,6 +12496,63 @@ function print_occupation(text, response) {
     if (response.info)
         for (var line of response.info)
             text.push("<dd>" + escape_text(line))
+}
+
+function print_political_will(text) {
+    text.push(`<dt>US Political Will: ${G.political_will}`)
+    text.push(print_icon(counters.pw))
+    var summary = []
+    var baseline = 8
+    if (G.sid === SOUTH_PACIFIC_SCENARIO) {
+        baseline = 4
+    } else if (G.sid === BURMA_SCENARIO) {
+        baseline = 6
+    }
+    var total = baseline
+    summary.push(`+${baseline} Baseline`)
+    Object.keys(nations).forEach(n => {
+        var nation = nations[n]
+        if (G.surrender[nation.id] && nation.pw) {
+            summary.push(`-${nation.pw} ${nation.name} surrender`)
+            total -= nation.pw
+        }
+    })
+    if (G.surrender[nations.ALASKA.id]) {
+        summary.push(`-1 ${events.ALASKA_OCCUPATION.cause}`)
+    }
+
+    if (G.surrender[nations.HAWAII.id]) {
+        summary.push(`-1 ${events.HAWAII.cause}`)
+    }
+    if (G.events[events.FAILED_POW.id]) {
+        summary.push(`-${G.events[events.FAILED_POW.id].length} Failed pow`)
+    }
+    if (G.events[events.LACK_US_CV.id] || G.events[events.LACK_US_BB.id]) {
+        var summ = ((G.events[events.LACK_US_CV.id]) ? G.events[events.LACK_US_CV.id].length : 0)
+            + ((G.events[events.LACK_US_BB.id]) ? G.events[events.LACK_US_BB.id].length : 0)
+        summary.push(`-${summ} Strategic naval situation`)
+    }
+    if (G.events[events.US_CASUALTIES.id]) {
+        summary.push(`-${G.events[events.US_CASUALTIES].length} US Casualties`)
+    }
+    if (G.events[events.ALLIED_NATIONS_SURRENDERS.id]) {
+        summary.push(`-3 All Allies surrendered`)
+    }
+    var pw_events = [find_card(JP, 74), TOJO_RESIGNS, DOOLITLE_RAID, find_card(AP, 1)]
+    pw_events.forEach(e => {
+        var card = cards[e]
+        if (set_has(G.removed[card.faction], e)) {
+            summary.push(`${card.faction === JP ? "" : "+"}${card.pw} ${card.name} event`)
+        }
+    })
+    if (G.events[events.STRAT_BOMBING.id]) {
+        summary.push(`+${G.events[events.STRAT_BOMBING.id].length} Strategical bombing campaign`)
+    }
+    if (G.events[events.JAPAN_LACK_OF_RESOURCES.id]) {
+        summary.push(`+3 Japan controlled 3 or less resources`)
+    }
+    for (var line of summary)
+        text.push("<dd>" + escape_text(line))
 }
 
 function print_nation_status(text, response) {

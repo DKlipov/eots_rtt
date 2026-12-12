@@ -229,6 +229,7 @@ const events = {
         counter: counters.alaska,
         name: "Alaska",
         cause: "Alaska occupation",
+        nation: nations.ALASKA,
         turns_to_control: 3,
         keys: [4600, 4700, 4800, 5000, 5100]
     },
@@ -236,6 +237,7 @@ const events = {
         id: 3,
         pw: -1,
         counter: counters.hawaii,
+        nation: nations.HAWAII,
         name: "Hawaii",
         cause: "Hawaii occupation",
         turns_to_control: 2,
