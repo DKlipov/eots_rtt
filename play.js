@@ -13391,8 +13391,8 @@ function canvas_init(scenario) {
 }
 
 function canvas_clear_paths() {
-    //set extra size, to clear paths around Oahu
-    CANVAS_CTX.clearRect(0, 0, 2600, 1700)
+    canvas_init(scenario_data().name)
+    CANVAS_CTX.clearRect(0, 0, CANVAS.width, CANVAS.height)
 }
 
 const move_stroke = ["tomato", "deepskyblue"]
