@@ -21086,7 +21086,7 @@ function copy_offensive(original) {
     copy = {}
     for (k in original) {
         v = original[k]
-        if (k === "weather_rollback")
+        if (k === "weather_rollback" || k === "draw")
             continue
         if (typeof v === "object" && v !== null)
             v = object_copy(v)
