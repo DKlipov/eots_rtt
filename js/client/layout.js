@@ -138,8 +138,8 @@ const BURMA_BOARD_INFO = {
     "track_b": 9,
     "wie_a": 7,
     "wie_b": 0,
-    "pw_a": 10,
-    "pw_b": 0,
+    "pw_a": 0,
+    "pw_b": 10,
     "TURN_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "TRACK_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "hex_check": (i) => {

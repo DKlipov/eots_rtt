@@ -18,6 +18,7 @@ const YEAR_1942_1943_SCENARIO = 3
 const YEAR_1942_1944 = 4
 const SHORT_CAMPAIGN_SCENARIO = 5
 const YEAR_1943_SCENARIO = 6
+const YEAR_1944_SCENARIO = 9
 const EVEN_SHORT_CAMPAIGN_SCENARIO = 8
 const BURMA_SCENARIO = 10
 
@@ -10759,8 +10760,8 @@ const BURMA_BOARD_INFO = {
     "track_b": 9,
     "wie_a": 7,
     "wie_b": 0,
-    "pw_a": 10,
-    "pw_b": 0,
+    "pw_a": 0,
+    "pw_b": 10,
     "TURN_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "TRACK_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "hex_check": (i) => {
@@ -12510,6 +12511,9 @@ function print_political_will(text) {
     }
     var total = baseline
     summary.push(`+${baseline} Baseline`)
+    if (G.sid===YEAR_1944_SCENARIO) {
+        summary.push(`-1 Scenario 1944`)
+    }
     Object.keys(nations).forEach(n => {
         var nation = nations[n]
         if (G.surrender[nation.id] && nation.pw) {
@@ -12522,7 +12526,7 @@ function print_political_will(text) {
     }
 
     if (G.surrender[nations.HAWAII.id]) {
-        summary.push(`-1 ${events.HAWAII.cause}`)
+        summary.push(`-1 ${events.HAWAII_OCCUPATION.cause}`)
     }
     if (G.events[events.FAILED_POW.id]) {
         summary.push(`-${G.events[events.FAILED_POW.id].length} Failed pow`)
@@ -12533,10 +12537,10 @@ function print_political_will(text) {
         summary.push(`-${summ} Strategic naval situation`)
     }
     if (G.events[events.US_CASUALTIES.id]) {
-        summary.push(`-${G.events[events.US_CASUALTIES].length} US Casualties`)
+        summary.push(`-${G.events[events.US_CASUALTIES.id].length} US Casualties`)
     }
     if (G.events[events.ALLIED_NATIONS_SURRENDERS.id]) {
-        summary.push(`-3 All Allies surrendered`)
+        summary.push(`-2 All Allies surrendered`)
     }
     var pw_events = [find_card(JP, 74), TOJO_RESIGNS, DOOLITLE_RAID, find_card(AP, 1)]
     pw_events.forEach(e => {
