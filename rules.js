@@ -14505,9 +14505,6 @@ function set_control_over_nation(nation, only_ground = true) {
     clear_supply_cache(CLEAN_UNITS_MASK)
     for_each_unit_on_map(mark_unit)
     var faction = G.surrender[nation.id] ? JP : AP
-    if (faction === AP) {
-        only_ground = false
-    }
     var captured = []
     for (var i = 1; i < LAST_BOARD_HEX; i++) {
         var hex_data = get_map_data(i)
@@ -14807,7 +14804,7 @@ P.national_status_segment = function () {
                 }
             })
         }
-        set_control_over_nation(nations.PHILIPPINES)
+        set_control_over_nation(nations.PHILIPPINES, G.surrender[nations.PHILIPPINES.id])
     }
     check_nation_surrender(nations.MALAYA)
     if (check_nation_surrender(nations.DEI)) {
@@ -14818,7 +14815,7 @@ P.national_status_segment = function () {
                 }
             })
         }
-        set_control_over_nation(nations.DEI)
+        set_control_over_nation(nations.DEI, G.surrender[nations.DEI.id])
     }
     if (check_nation_surrender(nations.BURMA) && G.surrender[nations.BURMA.id]) {
         for_each_unit((u, piece) => {
