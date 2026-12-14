@@ -12903,7 +12903,11 @@ function populate_unit_box(units, key, stacks) {
         }, 0)
     })
     for (var i = 0; i < sorted_units.length; i++) {
-        populate(key, Math.ceil((i + 1) / (sorted_units.length / stacks)) - 1, "unit", sorted_units[i])
+        var u = sorted_units[i]
+        populate(key, Math.ceil((i + 1) / (sorted_units.length / stacks)) - 1, "unit", u)
+        update_keyword("unit", u, "reduced",
+            set_has(G.reduced, u) && !(pieces[u].notreplaceable && pieces[u].start_reduced)
+        )
     }
 }
 
