@@ -9044,7 +9044,7 @@ function data_mine(G, log) {
         D.wins_by_type[winner].fill(0)
     }
 
-    if (G.L.message.toLowerCase().includes("resigned")) {
+    if (G.L.message.toLowerCase().includes("resigned") || G.L.message.toLowerCase().includes("timed out")) {
         D.turn_wins_by_type[winner][RESIGNED_WON][G.turn]++
         D.wins_by_type[winner][RESIGNED_WON]++
     } else if (G.L.message.toLowerCase().includes("treaty negotiations")) {

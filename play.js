@@ -12415,7 +12415,7 @@ function print_pow(text) {
         text.push(print_icon(counters.pow_target))
     } else {
         text.push("<dt>Progress of war (-1 PW)")
-        text.push(print_icon("gray " + counters.pow_target))
+        text.push(print_icon(counters.pw_failed_pow))
     }
 
     text.push(`<dd>(${current_pow.length}/${G.pow}) `)
@@ -12447,9 +12447,9 @@ function print_naval_situation(text) {
         }
     }
 
-    print_ship_list(counter[0], pieces[US_BB_UNIT].counter + " unit piece", counters.pw_cv, "US naval units")
+    print_ship_list(counter[0], pieces[US_BB_UNIT].counter + " unit piece", counters.pw_bb, "US naval units")
     if (G.sid !== SOUTH_PACIFIC_SCENARIO)
-        print_ship_list(counter[1], pieces[US_CV_UNIT].counter + " unit piece", counters.pw_bb, "US carrier units")
+        print_ship_list(counter[1], pieces[US_CV_UNIT].counter + " unit piece", counters.pw_cv, "US carrier units")
 }
 
 function print_casualties(text) {
