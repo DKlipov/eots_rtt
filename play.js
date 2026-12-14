@@ -13345,6 +13345,7 @@ function on_update() {
 /* {{{ js/client/canvas.js */
 const CANVAS = document.getElementById("canvas")
 const CANVAS_CTX = document.getElementById("canvas").getContext("2d")
+var CANVAS_W = 2550, CANVAS_H = 1650
 
 const dash_pattern = [6.90625]
 
@@ -13369,30 +13370,31 @@ function canvas_show() {
 function canvas_hide() {
     CANVAS.hidden = true
 }
-
 function canvas_init(scenario) {
-    let sizeX, sizeY
     switch (scenario) {
         case "South Pacific":
         case "Burma: The Forgotten War, 1943-1944":
-            sizeX = 1275
-            sizeY = 825
+            CANVAS_W = 1275
+            CANVAS_H = 825
             break
         default:
-            sizeX = 2550
-            sizeY = 1650
+            CANVAS_W = 2550
+            CANVAS_H = 1650
             break
     }
 
-    CANVAS.style.width = sizeX + "px"
-    CANVAS.style.height = sizeY + "px"
+    CANVAS.style.width = CANVAS_W + "px"
+    CANVAS.style.height = CANVAS_H + "px"
 
-    CANVAS.width = sizeX
-    CANVAS.height = sizeY
+    var scale = window.devicePixelRatio
+    CANVAS.width = CANVAS_W * scale
+    CANVAS.height = CANVAS_H * scale
+
+    CANVAS_CTX.scale(scale, scale)
 }
 
 function canvas_clear_paths() {
-    CANVAS_CTX.clearRect(0, 0, CANVAS.width, CANVAS.height)
+    CANVAS_CTX.clearRect(0, 0, CANVAS_W, CANVAS_H)
 }
 
 const move_stroke = ["tomato", "deepskyblue"]
