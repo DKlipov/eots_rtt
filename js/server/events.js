@@ -1398,7 +1398,11 @@ P.event_unit = {
     },
     inactive: "place unit",
     prompt() {
-        prompt(`Tainan Air Unit: Place ${unit_get_log_str(L.unit)} on any friendly, in supply, airfield.`)
+        if (pieces[L.unit].class === "air") {
+            prompt(`${card_get_log_str(G.offensive.active_cards[0])}: Place ${unit_get_log_str(L.unit)} on any friendly, in supply, airfield.`)
+        } else {
+            prompt(`${card_get_log_str(G.offensive.active_cards[0])}: Place ${unit_get_log_str(L.unit)} on any friendly, in supply, port.`)
+        }
         if (L.done) {
             button("done")
         } else {
