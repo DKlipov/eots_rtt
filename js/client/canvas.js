@@ -50,8 +50,8 @@ function canvas_init(scenario) {
 }
 
 function canvas_clear_paths() {
-    canvas_init(scenario_data().name)
-    CANVAS_CTX.clearRect(0, 0, CANVAS.width, CANVAS.height)
+    var scale = window.devicePixelRatio
+    CANVAS_CTX.clearRect(0, 0, CANVAS.width * scale, CANVAS.height * scale)
 }
 
 const move_stroke = ["tomato", "deepskyblue"]
