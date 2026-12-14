@@ -42,16 +42,12 @@ function canvas_init(scenario) {
     CANVAS.style.width = sizeX + "px"
     CANVAS.style.height = sizeY + "px"
 
-    var scale = window.devicePixelRatio
-    CANVAS.width = sizeX * scale
-    CANVAS.height = sizeY * scale
-
-    CANVAS_CTX.scale(scale, scale)
+    CANVAS.width = sizeX
+    CANVAS.height = sizeY
 }
 
 function canvas_clear_paths() {
-    var scale = window.devicePixelRatio
-    CANVAS_CTX.clearRect(0, 0, CANVAS.width * scale, CANVAS.height * scale)
+    CANVAS_CTX.clearRect(0, 0, CANVAS.width, CANVAS.height)
 }
 
 const move_stroke = ["tomato", "deepskyblue"]
