@@ -6,7 +6,7 @@ P.strategic_phase = script(`
     log ("@Turn " + G.turn + " -- " + get_year_season() + " " + get_year())
     log ("@Turn " + G.turn + " -- Strategic phase")
     eval {
-        check_jp_resources_event()
+        check_jp_resources_event();store_on_map_hq();
     }
     set G.active AP  
     call reinforcement_segment
@@ -31,6 +31,7 @@ P.strategic_phase = script(`
     eval {
         scenario_data().deal_cards()
         set_pow()
+        delete G.place_able_hq
     }
     goto offensive_phase
 `)

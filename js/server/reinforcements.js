@@ -1,3 +1,12 @@
+function store_on_map_hq() {
+    G.place_able_hq = []
+    HQ_LIST.forEach(hq => {
+        if (G.location[hq] < LAST_BOARD_HEX) {
+            set_add(G.place_able_hq, hq)
+        }
+    })
+}
+
 function wie_roll_result() {
     if (G.wie >= 10) {
         return 7
@@ -56,6 +65,11 @@ function get_unit_reinforcement_hexes(u) {
             }
         })
     }
+    HQ_LIST.forEach(u => {
+        if (G.location[u] < LAST_BOARD_HEX && !set_has(G.oos, u)) {
+            G.supply_cache[G.location[u]] |= pieces[u].supply
+        }
+    })
     var piece = pieces[u]
     var faction = piece.faction
     var result = []

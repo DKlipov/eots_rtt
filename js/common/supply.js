@@ -14,7 +14,7 @@ function check_supplied_hexes(faction) {
 function apply_hq_range_restriction(faction) {
     var hqs = HQ_LIST.filter(hq => {
         var piece = pieces[hq]
-        if (G.location[hq] >= LAST_BOARD_HEX) {
+        if (G.location[hq] >= LAST_BOARD_HEX || G.place_able_hq && !set_has(G.place_able_hq, hq)) {
             return false
         }
         return piece.faction === faction && !set_has(G.oos, hq)
@@ -351,7 +351,7 @@ function check_hq_in_supply(hq, piece, supply, enforced_trace = false) {
                 overland_set[nh] |= 2
             }
             if (reachable) {
-                if(friendly_port){
+                if (friendly_port) {
                     overland_set[nh] |= 3
                 }
                 L.supply.queue.push(nh)
@@ -910,7 +910,7 @@ function check_japan_resource_trace() {
                 set_add(oversea_set, nh)
             }
             if (reachable) {
-                if(friendly_port){
+                if (friendly_port) {
                     set_add(overland_set, nh)
                     set_add(oversea_set, nh)
                 }

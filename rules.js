@@ -7510,7 +7510,7 @@ function check_supplied_hexes(faction) {
 function apply_hq_range_restriction(faction) {
     var hqs = HQ_LIST.filter(hq => {
         var piece = pieces[hq]
-        if (G.location[hq] >= LAST_BOARD_HEX) {
+        if (G.location[hq] >= LAST_BOARD_HEX || G.place_able_hq && !set_has(G.place_able_hq, hq)) {
             return false
         }
         return piece.faction === faction && !set_has(G.oos, hq)
@@ -7847,7 +7847,7 @@ function check_hq_in_supply(hq, piece, supply, enforced_trace = false) {
                 overland_set[nh] |= 2
             }
             if (reachable) {
-                if(friendly_port){
+                if (friendly_port) {
                     overland_set[nh] |= 3
                 }
                 L.supply.queue.push(nh)
@@ -8406,7 +8406,7 @@ function check_japan_resource_trace() {
                 set_add(oversea_set, nh)
             }
             if (reachable) {
-                if(friendly_port){
+                if (friendly_port) {
                     set_add(overland_set, nh)
                     set_add(oversea_set, nh)
                 }
@@ -10522,6 +10522,15 @@ function is_china_coast_captured() {
 /* {{{ js/server/game.js */
 /* {{{ js/server/cycle.js */
 /* {{{ js/server/reinforcements.js */
+function store_on_map_hq() {
+    G.place_able_hq = []
+    HQ_LIST.forEach(hq => {
+        if (G.location[hq] < LAST_BOARD_HEX) {
+            set_add(G.place_able_hq, hq)
+        }
+    })
+}
+
 function wie_roll_result() {
     if (G.wie >= 10) {
         return 7
@@ -10580,6 +10589,11 @@ function get_unit_reinforcement_hexes(u) {
             }
         })
     }
+    HQ_LIST.forEach(u => {
+        if (G.location[u] < LAST_BOARD_HEX && !set_has(G.oos, u)) {
+            G.supply_cache[G.location[u]] |= pieces[u].supply
+        }
+    })
     var piece = pieces[u]
     var faction = piece.faction
     var result = []
@@ -14566,7 +14580,7 @@ P.strategic_phase = script(`
     log ("@Turn " + G.turn + " -- " + get_year_season() + " " + get_year())
     log ("@Turn " + G.turn + " -- Strategic phase")
     eval {
-        check_jp_resources_event()
+        check_jp_resources_event();store_on_map_hq();
     }
     set G.active AP  
     call reinforcement_segment
@@ -14591,6 +14605,7 @@ P.strategic_phase = script(`
     eval {
         scenario_data().deal_cards()
         set_pow()
+        delete G.place_able_hq
     }
     goto offensive_phase
 `)
