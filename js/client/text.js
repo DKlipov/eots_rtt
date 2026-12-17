@@ -90,7 +90,11 @@ function format_hex_tooltip(h) {
     if (info) {
         if (info.name) tip += " " + info.name
         var reg = REGION_MAP[info.region]
-        if (info.region) tip += " (" + (reg ? reg : info.region) + ")"
+        if (info.region) {
+            tip += " (" + (reg ? reg : info.region) + ")"
+        } else {
+            tip += " (Ocean)"
+        }
         if (is_controllable_hex(h)) tip += is_space_controlled(h, AP) ? " [Allies]" : " [Japan]"
         var props = []
         if (info.city === CITY) props.push("city")

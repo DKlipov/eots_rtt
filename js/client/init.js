@@ -395,7 +395,7 @@ function on_init(scenario, game_options, static_view) {
         if (map_info.hex_check(i)) {
             ALL_BOARD_HEXES.push(i)
             let xy = hex_center(i)
-            define_thing("zoi_hex", i).layout(center_rect(xy, 62, 62))
+            define_thing("zoi_hex", i).layout(center_rect(xy, 62, 62)).keyword(map_info.hex_keyword(i))
             define_space("action_hex", i, center_rect(xy, 68, 68))
                 .tooltip(format_hex_tooltip)
             define_s_loc(i, center_rect(xy, 45, 45))

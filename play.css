@@ -362,6 +362,11 @@ body.Allies #jp_hand { grid-row: 3; }
 .zoi_hex.range.contested { background-image: url(images/hex_zoi_range.svg)}
 .zoi_hex.range.lrb { background-image: url(images/hex_zoi_range.svg) }
 
+.hex_down { clip-path: inset(50% 0 0 0)}
+.hex_down_20 { clip-path: inset(20% 0 0 0)}
+.hex_up_23 { clip-path: inset(0 0 23% 0)}
+.hex_up { clip-path: inset(0 0 50% 0)}
+
 .action_hex {
     box-sizing: border-box;
     border-radius: 50%;
