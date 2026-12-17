@@ -14580,7 +14580,8 @@ P.strategic_phase = script(`
     log ("@Turn " + G.turn + " -- " + get_year_season() + " " + get_year())
     log ("@Turn " + G.turn + " -- Strategic phase")
     eval {
-        check_jp_resources_event();store_on_map_hq();
+        check_jp_resources_event()
+        store_on_map_hq()
     }
     set G.active AP  
     call reinforcement_segment
@@ -17679,10 +17680,14 @@ cards[find_card(AP, 38)].before_commit_offensive = function () {
     }
 }
 
+P.sextant = script(`
+    eval { set_inter_service(AP, 0) }
+    call build_road 
+    call replacement_segment { replacement_points: [undefined, 1, undefined, 3] }
+`)
+
 cards[find_card(AP, 39)].event = function () {
-    set_inter_service(AP, 0)
-    call("replacement_segment", {replacement_points: [undefined, 1, undefined, 3]})
-    call("build_road")
+    call("sextant")
 }
 
 cards[find_card(AP, 39)].before_replacement = function () {

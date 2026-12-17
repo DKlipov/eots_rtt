@@ -6,7 +6,8 @@ P.strategic_phase = script(`
     log ("@Turn " + G.turn + " -- " + get_year_season() + " " + get_year())
     log ("@Turn " + G.turn + " -- Strategic phase")
     eval {
-        check_jp_resources_event();store_on_map_hq();
+        check_jp_resources_event()
+        store_on_map_hq()
     }
     set G.active AP  
     call reinforcement_segment

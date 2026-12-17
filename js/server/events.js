@@ -2200,10 +2200,14 @@ cards[find_card(AP, 38)].before_commit_offensive = function () {
     }
 }
 
+P.sextant = script(`
+    eval { set_inter_service(AP, 0) }
+    call build_road 
+    call replacement_segment { replacement_points: [undefined, 1, undefined, 3] }
+`)
+
 cards[find_card(AP, 39)].event = function () {
-    set_inter_service(AP, 0)
-    call("replacement_segment", {replacement_points: [undefined, 1, undefined, 3]})
-    call("build_road")
+    call("sextant")
 }
 
 cards[find_card(AP, 39)].before_replacement = function () {
