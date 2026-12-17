@@ -14485,6 +14485,7 @@ P.india_surrender = {
                 eliminate(hq)
             }
         })
+        check_units()
         G.non_control = []
         if (!is_faction_units(MADRAS, AP)) {
             set_add(G.non_control, MADRAS)
@@ -14497,7 +14498,6 @@ P.india_surrender = {
     },
     done() {
         push_undo()
-        check_units()
         this.update_control()
         end()
     }
