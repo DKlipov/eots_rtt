@@ -10742,7 +10742,7 @@ const MAIN_BOARD_INFO = {
         "TRACK_STACK_PARAMS": TRACK_STACK_PARAMS,
         "hex_check": (i) => {
             return i != 472 && //Remove the hex exclusive to the burma scenario
-                i != 92 && i != 157 // Remove unplayable hex in india not catched by the standard data check (1305)
+                i != 92 && i != 157 && i!=1280 // Remove unplayable hex in india not catched by the standard data check (1305)
         },
         "hex_keyword": (i) => {
             return false

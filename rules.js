@@ -12656,6 +12656,7 @@ P.declare_battle_hexes = {
             end()
             return
         }
+        check_units()
         check_amph_mod()
         if (G.offensive.battle_hexes.length) {
             log(`Battles declared:`)
