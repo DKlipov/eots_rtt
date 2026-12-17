@@ -10808,9 +10808,6 @@ const SOUTH_PAC_BOARD_INFO = {
     "TURN_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "TRACK_STACK_PARAMS": VERTICAL_TURN_STACK_PARAMS,
     "hex_check": (i) => {
-        if (int_to_hex(i) === 4818 || int_to_hex(i) === 4918) {
-            return true
-        }
         var x = Math.floor(i / MAIN_BOARD_INFO.COLUMN_HEX_NB)
         var y = i % MAIN_BOARD_INFO.COLUMN_HEX_NB
         if (SOUTH_PAC_BORDER[x] && y < SOUTH_PAC_BORDER[x]) {
