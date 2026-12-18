@@ -8678,7 +8678,7 @@ function elo_change(a, players, s) {
 
 function elo_compute(players, G, game_id) {
     let winner = (G.result === "Japan") ? JP : AP
-    if (winner < 0) return
+    if (winner < 0 || (G.turn <= SCENARIO_DATA[G.sid].first_turn + 1) && G.L.message.toLowerCase().includes("resigned")) return
 
     let game_players = []
     for (let p of players) {
@@ -8810,51 +8810,11 @@ function data_mining_run(select_games_of_title, select_players_of_game, descript
 }
 
 
-function data_mine_length() {
-    report_break()
-    report_header("LENGTH OF GAME")
-
-    for (let tindex = 0; tindex < data.turns.length; tindex++) {
-        let turn = data.turns[tindex]
-        let t = turn.id
-        if (!turn.war) {
-            report(indent(1) + percent(D.turn_reached[t] / D.games) + " reached Turn " + t + " (" + D.turn_reached[t] + ")")
-        } else {
-            let war = 0
-            if (turn.id === "WSS") war = 1
-            if (turn.id === "WAS") war = 2
-            if (turn.id === "7YW") war = 3
-            if (turn.id === "AWI") war = 4
-            if (war > 0) {
-                report(indent(1) + percent(D.wars[war] / D.games) + " reached " + data.wars[war].name + " (" + D.wars[war] + ")")
-            }
-        }
-
-        let total = D.turn_wins[tindex][FRANCE] + D.turn_wins[tindex][BRITAIN]
-        if (total === 0) total = 1
-        for (let who = FRANCE; who <= BRITAIN; who++) {
-            report(indent(2) + percent(D.turn_wins[tindex][who] / total) + " " + data.flags[who].adj + " victories")
-        }
-    }
-
-    let total = 0
-    for (let who = FRANCE; who <= BRITAIN; who++) {
-        total += D.final_scoring_wins[who] + D.resigned_wins[who] + D.autovictory[who]
-    }
-    report(indent(1) + percent(D.final_scoring / total) + " reached Final Scoring (" + D.final_scoring + ")")
-
-    total = D.final_scoring_wins[FRANCE] + D.final_scoring_wins[BRITAIN]
-    if (total === 0) total = 1
-    for (let who = FRANCE; who <= BRITAIN; who++) {
-        report(indent(2) + percent(D.final_scoring_wins[who] / total) + " " + data.flags[who].adj + " victories")
-    }
-}
-
-
 function data_mine_victory() {
+    report_break()
     report_header("VICTORY")
 
-    report_break()
+
     const RESIGNED_WON = 0
     const ZERO_PW_WON = 1
     const BLOCKADE_WON = 2
@@ -8922,15 +8882,14 @@ function data_mine_victory() {
             }
         }
     })
-    report_header("Victory by turn:")
-    prepare_chart("victory_by_turn", turns, data_sets, max)
+    if (turns.length > 4) {
+        report_break()
+        report_header("Victory by turn:")
+        prepare_chart("victory_by_turn", turns, data_sets, max)
+    }
 }
 
 function data_mine_surrender() {
-    report_header("NATIONS SURRENDER")
-
-    report_break()
-
     var turns = []
     var first_turn = 13
     var last_turn = 1
@@ -8944,6 +8903,10 @@ function data_mine_surrender() {
             }
         })
     })
+    if (D.surrender.reduce((a, b) => a + b.reduce((a, b) => a + b, 0), 0)) {
+        report_break()
+        report_header("NATIONS SURRENDER")
+    }
     if (true) {
         D.surrender.forEach((turns, n) => {
             var count = turns.reduce((a, b) => a + b, 0)
@@ -8989,9 +8952,10 @@ function data_mine_surrender() {
 }
 
 function data_mine_cards() {
+    report_break()
     report_header("CARDS BIAS")
 
-    report_break()
+
     for (var i = 0; i < D.card_stats.length; i++) {
         for (var j = 0; j < D.card_stats.length; j++) {
             if (i !== j && cards[i].name === cards[j].name && cards[i].faction === cards[j].faction) {
@@ -9032,7 +8996,7 @@ function percent(v) {
 function data_mine(G, log) {
     let winner = (G.result === "Japan") ? JP : AP
 
-    if (G.turn <= SCENARIO_DATA[G.sid].first_turn) {
+    if (G.turn <= SCENARIO_DATA[G.sid].first_turn + 1 && G.L.message.toLowerCase().includes("resigned")) {
         return
     }
     var cards = []
@@ -9314,7 +9278,7 @@ window.addEventListener("resize", drawChart${chart_id});
 
 // THESE ARE THE RUNS THAT WILL GET DONE
 function do_data_mining(select_games_of_title, select_players_of_game) {
-    var elo = 1515
+    var elo = 1550
     data_mining_run(select_games_of_title, select_players_of_game, "Campaign Scenarios", elo, 9999, [FULL_CAMPAIGN_SCENARIO, SHORT_CAMPAIGN_SCENARIO])
     fs.writeFileSync("public/empire-of-the-sun/info/stats/campaign.html", D.report_lines.join("\n"))
     data_mining_run(select_games_of_title, select_players_of_game, "South Pacific", elo, 9999, [SOUTH_PACIFIC_SCENARIO])
