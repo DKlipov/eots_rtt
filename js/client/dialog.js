@@ -213,10 +213,10 @@ function print_naval_situation(text) {
         }
     }
 
-    function print_ship_list(list, counter, gray_counter, label) {
+    function print_ship_list(list, unit, gray_counter, label) {
         text.push("<dt>" + "Strategic naval situation")
         if (list.length > 0)
-            text.push(print_icon(counter))
+            text.push(print_icon(pieces[unit].counter + " unit piece"))
         else
             text.push(print_icon(gray_counter))
         if (list.length === 0)
@@ -226,9 +226,9 @@ function print_naval_situation(text) {
         }
     }
 
-    print_ship_list(counter[0], pieces[US_BB_UNIT].counter + " unit piece", counters.pw_bb, "US naval units")
     if (G.sid !== SOUTH_PACIFIC_SCENARIO)
-        print_ship_list(counter[1], pieces[US_CV_UNIT].counter + " unit piece", counters.pw_cv, "US carrier units")
+        print_ship_list(counter[1], counter[1][0], counters.pw_cv, "US carrier units")
+    print_ship_list(counter[0], counter[0].find(u => counter[1].length === 0 || u !== counter[1][0] || counter[0].length === 1), counters.pw_bb, "US naval units")
 }
 
 function print_casualties(text) {
@@ -290,7 +290,7 @@ function print_political_will(text) {
     }
     var total = baseline
     summary.push(`+${baseline} Baseline`)
-    if (G.sid===YEAR_1944_SCENARIO) {
+    if (G.sid === YEAR_1944_SCENARIO) {
         summary.push(`-1 Scenario 1944`)
     }
     Object.keys(nations).forEach(n => {
