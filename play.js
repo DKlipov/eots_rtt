@@ -12538,14 +12538,19 @@ function print_political_will(text) {
     text.push(`<dt>US Political Will: ${G.political_will}`)
     text.push(print_icon(counters.pw))
     var summary = []
-    var baseline = 8
+    var baseline = 0
     if (G.sid === SOUTH_PACIFIC_SCENARIO) {
         baseline = 4
+        summary.push(`+${baseline} Scenario initial value`)
     } else if (G.sid === BURMA_SCENARIO) {
         baseline = 6
+        summary.push(`+${baseline} Scenario initial value`)
+    }else {
+        baseline = 8
+        summary.push(`+${baseline} Operation Z`)
     }
     var total = baseline
-    summary.push(`+${baseline} Baseline`)
+
     if (G.sid === YEAR_1944_SCENARIO) {
         summary.push(`-1 Scenario 1944`)
     }
@@ -12564,7 +12569,7 @@ function print_political_will(text) {
         summary.push(`-1 ${events.HAWAII_OCCUPATION.cause}`)
     }
     if (G.events[events.FAILED_POW.id]) {
-        summary.push(`-${G.events[events.FAILED_POW.id].length} Failed pow`)
+        summary.push(`-${G.events[events.FAILED_POW.id].length} Failed PoW`)
     }
     if (G.events[events.LACK_US_CV.id] || G.events[events.LACK_US_BB.id]) {
         var summ = ((G.events[events.LACK_US_CV.id]) ? G.events[events.LACK_US_CV.id].length : 0)
