@@ -17692,7 +17692,7 @@ cards[find_card(AP, 39)].event = function () {
 }
 
 cards[find_card(AP, 39)].before_replacement = function () {
-    L.replacable_units = L.replacable_units.filter(u => unit_on_board(u) && !set_has(G.oos, u))
+    L.replacable_units = L.replacable_units.filter(u => (unit_on_board(u) || G.location[u] === CHINA_BOX) && !set_has(G.oos, u))
 }
 
 cards[find_card(AP, 44)].before_unit_activation = cards[find_card(AP, 35)].before_unit_activation
@@ -17756,8 +17756,9 @@ P.place_14_air = {
             L.allowed_hexes = get_unit_reinforcement_hexes(AP_AIR_14)
         }
         set_delete(G.reduced, AP_AIR_14)
-        if (unit_on_board(ap_air("avg"))) {
-            eliminate_permanently(ap_air("avg"))
+        var avg = ap_air("avg")
+        if (unit_on_board(avg) || G.location[avg] === CHINA_BOX) {
+            eliminate_permanently(avg)
         }
     },
     inactive: "place unit",
@@ -18631,7 +18632,7 @@ function displace_to_turn(unit, turns, not_delayed) {
     if (pieces[unit].b29) {
         turns = 1
     }
-    if (pieces[unit].notreplaceable && unit_on_board(unit)) {
+    if (pieces[unit].notreplaceable) {
         log(`>${unit_get_log_str(unit)} not replaceable, could not be displaced to turn box.`)
         eliminate(unit)
         return
