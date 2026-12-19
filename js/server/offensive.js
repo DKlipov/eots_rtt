@@ -970,8 +970,8 @@ P.move_offensive_units = {
 
         if (curr_path[0] & AMPH_MOVE && G.offensive.stage === REACTION_STAGE) {
             L.move_type = AMPH_MOVE
-            G.asp[R][1] += 1
-            G.offensive.r_asp = 1
+            G.asp[R][1] += L.move_data.asp_points
+            G.offensive.r_asp += L.move_data.asp_points
         } else if (curr_path[0] & AMPH_MOVE && G.offensive.stage !== POST_BATTLE_STAGE &&
             (!get_map_data(hex).port || !is_space_controlled(hex, R) || is_faction_units(hex, 1 - R) || (L.move_type === AMPH_MOVE))
             && L.move_data.asp_points) {
