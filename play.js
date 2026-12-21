@@ -4478,7 +4478,7 @@ const cards = [
         "type": POLITICAL,
         "oc": 5,
         "remove": true,
-        "name": "Mahatma Gandhi",
+        "name": "Independence Campaign",
     },
     {
         "num": 16,
@@ -4537,7 +4537,7 @@ const cards = [
         "oc": 5,
         "remove": true,
         "draw": true,
-        "name": "Mahatma Gandhi",
+        "name": "Worker Strikes in India",
     },
     {
         "num": 22,
