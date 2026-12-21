@@ -1563,7 +1563,7 @@ function remove_battle_hex_without_def(loc) {
 
 function get_disengagement_hexes(hex, just_entered, dis_units) {
     var result = []
-    if(dis_units.find(u=>pieces[u].garrison)){
+    if (dis_units.find(u => pieces[u].garrison)) {
         return result
     }
     var nh_array = get_near_hexes(hex)
@@ -1791,6 +1791,11 @@ P.disengagement_confirm = {
 }
 
 P.commit_offensive_confirm = {
+    _begin() {
+        if (G.async && (G.undo.length === 0 || G.undo.some(s => s.active !== G.active))) {
+            this.confirm()
+        }
+    },
     inactive() {
         if (G.offensive.stage === ATTACK_STAGE) {
             return "confirm offensive"
