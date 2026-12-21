@@ -99,6 +99,7 @@ function data_mining_run(select_games_of_title, select_players_of_game, descript
     D.games = 0 // Total games scanned
     D.card_stats = []
     for (var i = 0; i < cards.length; i++) {
+        //0 -card played, japan won, 1 - card played allies won, 2 card not played japan won, 3 card not played allies won
         D.card_stats[i] = [0, 0, 0, 0]
     }
     D.surrender = []
@@ -316,41 +317,42 @@ function data_mine_cards() {
     report_break()
     report_header("CARDS BIAS")
 
-
-    for (var i = 0; i < D.card_stats.length; i++) {
-        for (var j = 0; j < D.card_stats.length; j++) {
-            if (i !== j && cards[i].name === cards[j].name && cards[i].faction === cards[j].faction) {
-                D.card_stats[i][0] += D.card_stats[j][0]
-                D.card_stats[i][1] += D.card_stats[j][1]
-                D.card_stats[i][2] += D.card_stats[j][2]
-                D.card_stats[i][3] += D.card_stats[j][3]
-                D.card_stats[j] = [0, 0, 0, 0]
-            }
-        }
-    }
     var bias = []
     for (var i = 0; i < cards.length; i++) {
+        var faction = cards[i].faction
         bias.push({
-            rate: Math.max(Math.abs(D.card_stats[i][0] - D.card_stats[i][1]), Math.abs(D.card_stats[i][2] - D.card_stats[i][3])),
-            id: i
+            impact: (i === 0) ? 0 : ((D.card_stats[i][faction] / (D.card_stats[i][0] + D.card_stats[i][1])) - (D.wins[faction] / D.games)),
+            id: i,
+            name: cards[i].name
         })
     }
+    bias = bias.filter(a => a.impact > 0).sort((a, b) => a.impact > b.impact ? -1 : 1)
 
-    bias.sort((a, b) => a.rate > b.rate ? -1 : 1)
-    bias.forEach(b => {
-        if (b.rate / D.games < 0.15) {
+    bias.forEach((b, index) => {
+        if (index > 10 || b.impact < 0.06) {
             return
         }
-        var rate1 = Math.abs(b[0] - b[1])
-        var rate2 = Math.abs(b[2] - b[3])
-        var favor = ((rate1 > rate2 && b[0] > b[1]) || (rate2 > rate1 && b[2] < b[3])) ? JP : AP
-        report(indent(1) + ` Card ${cards[b.id].name}(${cards[b.id].faction ? "AP" : "JP"}) favor ${favor ? "Allies" : "Japan"} at ${percent(b.rate / D.games)}.`)
+        report(indent(1) + ` Card ${cards[b.id].name}(${cards[b.id].faction ? "AP" : "JP"}) impact ${percent(b.impact)}.`)
     })
 }
 
 
 function percent(v) {
     return Math.round(v * 100) + "%"
+}
+
+const DUBLICATE_CARDS = []
+
+for (var i = 0; i < cards.length; i++) {
+    DUBLICATE_CARDS[i] = i
+}
+
+for (var i = 0; i < cards.length; i++) {
+    for (var j = 0; j < cards.length; j++) {
+        if (i < j && cards[i].name === cards[j].name && cards[i].faction === cards[j].faction) {
+            DUBLICATE_CARDS[j] = i
+        }
+    }
 }
 
 
@@ -360,7 +362,7 @@ function data_mine(G, log) {
     if (G.turn <= SCENARIO_DATA[G.sid].first_turn + 1 && G.L.message.toLowerCase().includes("resigned")) {
         return
     }
-    var cards = []
+    var cards_data = []
     D.games++
     D.wins[winner]++
     D.turn_wins[G.turn][winner]++
@@ -412,11 +414,11 @@ function data_mine(G, log) {
             D.surrender[id][turn]++
         } else if (oc_or_ec || played_event || discarded || discarded_2) {
             var card = (oc_or_ec ?? played_event ?? discarded ?? discarded_2)[1]
-            set_add(cards, Number(card))
+            set_add(cards_data, DUBLICATE_CARDS[Number(card)])
         }
     }
     for (var i = 0; i < cards.length; i++) {
-        var index = set_has(cards, i) ? 0 : 2
+        var index = set_has(cards_data, i) ? 0 : 2
         index += winner
         D.card_stats[i][index]++
     }
@@ -639,7 +641,7 @@ window.addEventListener("resize", drawChart${chart_id});
 
 // THESE ARE THE RUNS THAT WILL GET DONE
 function do_data_mining(select_games_of_title, select_players_of_game) {
-    var elo = 1550
+    var elo = 1350
     data_mining_run(select_games_of_title, select_players_of_game, "Campaign Scenarios", elo, 9999, [FULL_CAMPAIGN_SCENARIO, SHORT_CAMPAIGN_SCENARIO])
     fs.writeFileSync("public/empire-of-the-sun/info/stats/campaign.html", D.report_lines.join("\n"))
     data_mining_run(select_games_of_title, select_players_of_game, "South Pacific", elo, 9999, [SOUTH_PACIFIC_SCENARIO])
