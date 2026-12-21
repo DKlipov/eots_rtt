@@ -130,8 +130,9 @@ Battle/SR Hex marker:
 : A green square highlighted marker with a
 letter that can be on a hex or in the upper right of a unit. It
 designates the battle hex itself or which battle hex the unit is
-assigned to. For a potential battle hex that is waiting for Special
-Reaction resolution, it will initially present with a magenta
+assigned to. For Amphibious Assault to opponent controlled hex 
+that is possible Special Reaction roll or offensive player units 
+assigned to cover, it will initially present with a magenta 
 highlighted background. For air units that have parenthetical extended
 range they will show a gray background during post battle movement to
 indicate they cannot use extended range
