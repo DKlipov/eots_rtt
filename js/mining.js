@@ -321,19 +321,30 @@ function data_mine_cards() {
     for (var i = 0; i < cards.length; i++) {
         var faction = cards[i].faction
         bias.push({
-            impact: (i === 0) ? 0 : ((D.card_stats[i][faction] / (D.card_stats[i][0] + D.card_stats[i][1])) - (D.wins[faction] / D.games)),
+            impact: (i === 0) ? 0 : ((D.card_stats[i][faction] / (D.card_stats[i][0] + D.card_stats[i][1])) - (D.wins[faction] / D.games)
+            ),
+            count: D.card_stats[i][0] + D.card_stats[i][1],
             id: i,
             name: cards[i].name
         })
     }
-    bias = bias.filter(a => a.impact > 0).sort((a, b) => a.impact > b.impact ? -1 : 1)
-
+    bias = bias.filter(a => a.impact > 0 || a.impact < 0).sort((a, b) => a.impact > b.impact ? -1 : 1)
+    report(`
+        <table>
+            <tr>
+                <th>Card name</th>
+                <th>Impact</th>
+                <th>Played times</th>
+            </tr>
+    `)
     bias.forEach((b, index) => {
-        if (index > 10 || b.impact < 0.06) {
+        if (b.impact < 0.06 && b.impact > -0.06) {
             return
         }
-        report(indent(1) + ` Card ${cards[b.id].name}(${cards[b.id].faction ? "AP" : "JP"}) impact ${percent(b.impact)}.`)
+
+        report(`<tr> <td>${cards[b.id].name}(${cards[b.id].faction ? "AP" : "JP"})</td> <td>${percent(b.impact)}</td> <td>${b.count}</td></tr>`)
     })
+    report(`</table>`)
 }
 
 
@@ -349,7 +360,7 @@ for (var i = 0; i < cards.length; i++) {
 
 for (var i = 0; i < cards.length; i++) {
     for (var j = 0; j < cards.length; j++) {
-        if (i < j && cards[i].name === cards[j].name && cards[i].faction === cards[j].faction) {
+        if (i < j && cards[i].name === cards[j].name && cards[i].faction === cards[j].faction && DUBLICATE_CARDS[j] === j) {
             DUBLICATE_CARDS[j] = i
         }
     }
@@ -643,7 +654,7 @@ window.addEventListener("resize", drawChart${chart_id});
 
 // THESE ARE THE RUNS THAT WILL GET DONE
 function do_data_mining(select_games_of_title, select_players_of_game) {
-    var elo = 1350
+    var elo = 1400
     data_mining_run(select_games_of_title, select_players_of_game, "Campaign Scenarios", elo, 9999, [FULL_CAMPAIGN_SCENARIO, SHORT_CAMPAIGN_SCENARIO])
     fs.writeFileSync("public/empire-of-the-sun/info/stats/campaign.html", D.report_lines.join("\n"))
     data_mining_run(select_games_of_title, select_players_of_game, "South Pacific", elo, 9999, [SOUTH_PACIFIC_SCENARIO])
