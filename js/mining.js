@@ -400,8 +400,8 @@ function data_mine(G, log) {
         var surrender = l.match(/^([A-Za-z]+)\s+surrender\./)
         var oc_or_ec = l.match(/^#[AJ]C(\d+)/)
         var played_event = l.match(/^Played C(\d+) for event\./)
-        var discarded = l.match(/discarded C(\d+)/)
-        var discarded_2 = l.match(/C(\d+) discarded/)
+        // var discarded = l.match(/discarded C(\d+)/)
+        // var discarded_2 = l.match(/C(\d+) discarded/)
         if (l.startsWith("@Turn")) {
             const match = l.match(/@Turn\s+(\d+)/);
             const newTurn = match ? parseInt(match[1], 10) : turn
@@ -412,9 +412,11 @@ function data_mine(G, log) {
             const name = surrender[1]
             var id = nations[Object.keys(nations).find(k => nations[k].name === name)].id
             D.surrender[id][turn]++
-        } else if (oc_or_ec || played_event || discarded || discarded_2) {
-            var card = (oc_or_ec ?? played_event ?? discarded ?? discarded_2)[1]
-            set_add(cards_data, DUBLICATE_CARDS[Number(card)])
+        } else if (oc_or_ec) {
+            if (log.length > idx + 2 && (log[idx + 1].match(/Played for \d EC/) || log[idx + 2].match(/Played for \d EC/)))
+                set_add(cards_data, DUBLICATE_CARDS[Number((oc_or_ec)[1])])
+        } else if (played_event) {
+            set_add(cards_data, DUBLICATE_CARDS[Number((played_event)[1])])
         }
     }
     for (var i = 0; i < cards.length; i++) {
