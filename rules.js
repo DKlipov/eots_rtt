@@ -13594,9 +13594,40 @@ P.apply_hits = {
         R = faction
         var hits = G.offensive.battle.hits[R]
         var battle = G.offensive.battle
+
+        function prepare_hit_data(faction) {
+            var total_hits = 0
+            var unit_list = []
+            var full_sized = false
+            map_for_each(battle.hit_able_units[faction], (u, hits) => {
+                total_hits += hits
+                set_add(unit_list, u)
+                if (!set_has(G.reduced, u)) {
+                    full_sized = true
+                }
+            })
+            var could_flip_all = hits >= total_hits && (!battle.critical[faction] || !full_sized) &&
+                array_count(unit_list, u => G.location[u] !== G.offensive.battle.battle_hex && pieces[u].br) <= battle.distant_hits[faction]
+            return {total_hits, unit_list, could_flip_all, full_sized}
+        }
+
+        var hit_data = prepare_hit_data(R)
         var could_eliminate_all = hits >= G.offensive.battle.total_lf[R] &&
             array_count(G.offensive.battle.air_naval[1 - R], u => G.location[u] !== G.offensive.battle.battle_hex && pieces[u].br) <= battle.distant_hits[R]
-        while (battle.hit_able_units[R].length && (could_eliminate_all || battle.hit_able_units[R].length === 2)) {
+        while (battle.hit_able_units[R].length && (could_eliminate_all)) {
+            this.unit(battle.hit_able_units[R][0])
+        }
+        while (battle.hit_able_units[R].length && hit_data.could_flip_all && (!hit_data.full_sized || !set_has(G.reduced, battle.hit_able_units[R][0]))
+        && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
+            this.unit(battle.hit_able_units[R][0])
+        }
+        if (hit_data.could_flip_all && hit_data.full_sized) {
+            hit_data = prepare_hit_data(R)
+        }
+        while (battle.hit_able_units[R].length && hit_data.could_flip_all && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
+            this.unit(battle.hit_able_units[R][0])
+        }
+        while (battle.hit_able_units[R].length && battle.hit_able_units[R].length === 2) {
             this.unit(battle.hit_able_units[R][0])
         }
         if (!battle.hit_able_units[R].length) {
