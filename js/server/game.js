@@ -237,7 +237,7 @@ function action_box(p) {
 
 function reset_offensive() {
     G.offensive = {
-        type: EC,
+        type: OC,
         attacker: JP,
         active_cards: [],
         amp_mod: [],

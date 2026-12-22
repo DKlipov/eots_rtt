@@ -561,3 +561,7 @@ button.green { background-color: #90ee90; border-color: #bbffbb #58b55a #58b55a 
 .unit.ltyellow { background-color: #fff79a; border-color: #ffffa6 #c0b85c #c0b85c #ffffa6; box-shadow: 0 0 0 1px #1e1300; }
 .unit.turquoise { background-color: #91bea6; border-color: #c1f0d7 #638f78 #638f78 #c1f0d7; box-shadow: 0 0 0 1px #001204; }
 .unit.ltblue { background-color: #9fd2f1; border-color: #d3ffff #6b9dba #6b9dba #d3ffff; box-shadow: 0 0 0 1px #001128; }
+
+.marker.action {
+    box-shadow: 0 0 0 1px black, 0 0 0 4px yellow, 0 0 0 5px black;
+}

@@ -487,7 +487,7 @@ function on_update() {
     action_button("displace", "Displace")
     action_button("divisions_button", "Reduce divisions track")//Looks to long for button. "Reduce div"?
 
-    action_button("inter_service", "Remove ISR")
+    // action_button("inter_service", "Remove ISR")
     action_button("future_offensive", "FO")
 
     /*
@@ -499,7 +499,7 @@ function on_update() {
     action_button("ledo", "Ledo road")
     action_button("discard", "Discard")
     */
-
+    action_button("force_discard", "Discard")
     action_button("all", "Choose all")
     action_button("pass", "Pass")
     action_button("skip", "Skip")

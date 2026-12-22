@@ -104,7 +104,6 @@ P.return_hq = {
 }
 
 function build_road(card, event) {
-    push_undo()
     activate_card(card)
     check_event(event)
     log(`Played to build CBI.`)
@@ -181,6 +180,9 @@ P.offensive_segment_card_action = {
             goto("play_default_event", {c: G.offensive.offensive_card})
         }
     },
+    force_discard(){
+        this.discard()
+    },
     discard() {
         push_undo()
         log_offensive_card()
@@ -197,14 +199,17 @@ P.offensive_segment_card_action = {
         goto("end_action")
     },
     jarhat() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.JARHAT_ROAD)
     },
     imphal() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.IMPHAL_ROAD)
     },
     ledo() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.LEDO_ROAD)
     },
@@ -384,6 +389,7 @@ function get_allowed_actions(num) {
         result.push("event")
     }
     if (num === SANDCRAB && result.includes("event")) {
+        result.push("force_discard")
         return result
     }
     result.push("ops")

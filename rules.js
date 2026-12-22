@@ -13623,9 +13623,9 @@ P.apply_hits = {
         }
         if (hit_data.could_flip_all && hit_data.full_sized) {
             hit_data = prepare_hit_data(R)
-        }
-        while (battle.hit_able_units[R].length && hit_data.could_flip_all && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
-            this.unit(battle.hit_able_units[R][0])
+            while (battle.hit_able_units[R].length && hit_data.could_flip_all && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
+                this.unit(battle.hit_able_units[R][0])
+            }
         }
         while (battle.hit_able_units[R].length && battle.hit_able_units[R].length === 2) {
             this.unit(battle.hit_able_units[R][0])
@@ -15199,7 +15199,6 @@ P.return_hq = {
 }
 
 function build_road(card, event) {
-    push_undo()
     activate_card(card)
     check_event(event)
     log(`Played to build CBI.`)
@@ -15276,6 +15275,9 @@ P.offensive_segment_card_action = {
             goto("play_default_event", {c: G.offensive.offensive_card})
         }
     },
+    force_discard(){
+        this.discard()
+    },
     discard() {
         push_undo()
         log_offensive_card()
@@ -15292,14 +15294,17 @@ P.offensive_segment_card_action = {
         goto("end_action")
     },
     jarhat() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.JARHAT_ROAD)
     },
     imphal() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.IMPHAL_ROAD)
     },
     ledo() {
+        push_undo()
         log_offensive_card()
         build_road(L.c, events.LEDO_ROAD)
     },
@@ -15479,6 +15484,7 @@ function get_allowed_actions(num) {
         result.push("event")
     }
     if (num === SANDCRAB && result.includes("event")) {
+        result.push("force_discard")
         return result
     }
     result.push("ops")
@@ -18377,7 +18383,7 @@ function action_box(p) {
 
 function reset_offensive() {
     G.offensive = {
-        type: EC,
+        type: OC,
         attacker: JP,
         active_cards: [],
         amp_mod: [],

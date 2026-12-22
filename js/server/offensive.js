@@ -2593,9 +2593,9 @@ P.apply_hits = {
         }
         if (hit_data.could_flip_all && hit_data.full_sized) {
             hit_data = prepare_hit_data(R)
-        }
-        while (battle.hit_able_units[R].length && hit_data.could_flip_all && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
-            this.unit(battle.hit_able_units[R][0])
+            while (battle.hit_able_units[R].length && hit_data.could_flip_all && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
+                this.unit(battle.hit_able_units[R][0])
+            }
         }
         while (battle.hit_able_units[R].length && battle.hit_able_units[R].length === 2) {
             this.unit(battle.hit_able_units[R][0])
