@@ -9063,7 +9063,8 @@ function data_mine(G, log) {
             var id = nations[Object.keys(nations).find(k => nations[k].name === name)].id
             D.surrender[id][turn]++
         } else if (oc_or_ec) {
-            if (log.length > idx + 2 && (log[idx + 1].match(/Played for \d EC/) || log[idx + 2].match(/Played for \d EC/)))
+            if (log.length > idx + 2 && (log[idx + 1].match(/Played for \d EC/) || log[idx + 2].match(/Played for \d EC/)
+                || log[idx + 1].includes("Played for event") || log[idx + 2].includes("Played for event")))
                 set_add(cards_data, DUBLICATE_CARDS[Number((oc_or_ec)[1])])
         } else if (played_event) {
             set_add(cards_data, DUBLICATE_CARDS[Number((played_event)[1])])
