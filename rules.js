@@ -13163,7 +13163,7 @@ P.attack_reaction_cards = {
                 react++
             }
         })
-        if (!react || get_hand(G.active).length === 0) {
+        if (get_hand(G.active).length === 0 || !react || G.offensive.intelligence !== SURPRISE && !get_hand(G.active).find(c => cards[c].type === REACTION && cards[c].can_play())) {
             end()
             return
         }
@@ -13171,12 +13171,14 @@ P.attack_reaction_cards = {
     inactive: "react",
     prompt() {
         var played_cards = array_count(G.offensive.active_cards, (c => cards[c].faction === G.active))
-        offensive_prompt(`You may play reaction cards (${played_cards}/3 per offensive).`)
+        var playable_cards = get_hand(G.active).filter(c => cards[c].type === REACTION && cards[c].can_play())
+        if (playable_cards.length) {
+            offensive_prompt(`You may play reaction cards (${played_cards}/3 per offensive).`)
+        } else {
+            offensive_prompt(`You have not playable reaction cards.`)
+        }
         if (played_cards < 3) {
-            get_hand(G.active).forEach(c => {
-                if (cards[c].type === REACTION && cards[c].can_play())
-                    action_card(c)
-            })
+            playable_cards.forEach(action_card)
         }
         button("done")
     },
