@@ -131,42 +131,8 @@ function could_unit_stop(u) {
     return is_space_controlled(loc, piece.faction) && get_map_data(loc).port
 }
 
-var ACTION_MAPPING = []
-
-function show_hidden_actions() {
-    if (!G.actions) {
-        return
-    }
-    ACTION_MAPPING = {}
-    if (G.actions.inter_service) {
-        G.actions["marker-isr"] = [G.active]
-        ACTION_MAPPING["marker-isr"] = "inter_service"
-    }
-    if (G.actions.china_offensive) {
-        G.actions["marker-china"] = [0]
-        ACTION_MAPPING["marker-china"] = "china_offensive"
-    }
-    if ((G.actions.jarhat || G.actions.ledo || G.actions.imphal)) {
-        G.actions["event-marker"] = []
-        ACTION_MAPPING["event-marker"] = []
-    }
-    if (G.actions.jarhat) {
-        G.actions["event-marker"].push(events.JARHAT_ROAD.id)
-        ACTION_MAPPING["event-marker"].push(events.JARHAT_ROAD.id, "jarhat")
-    }
-    if (G.actions.imphal) {
-        G.actions["event-marker"].push(events.IMPHAL_ROAD.id)
-        ACTION_MAPPING["event-marker"].push(events.IMPHAL_ROAD.id, "imphal")
-    }
-    if (G.actions.ledo) {
-        G.actions["event-marker"].push(events.LEDO_ROAD.id)
-        ACTION_MAPPING["event-marker"].push(events.LEDO_ROAD.id, "ledo")
-    }
-}
-
 function on_update_local_actions() {
     document.getElementById("measure").replaceChildren()
-    show_hidden_actions()
 
     if (G.actions && R >= 0 && !init_overstack_check(true, R)) {
         L.hexes = []
@@ -549,14 +515,6 @@ function try_to_avoid_zoi(hex) {
 }
 
 function proxy_send_action(a, b) {
-    if (ACTION_MAPPING[a]) {
-        var replace = ACTION_MAPPING[a]
-        if (Array.isArray(replace)) {
-            replace = map_get(replace,b)
-        }
-        a = replace
-        b = null
-    }
     if (a === "unit" && pieces[b].class === "hq" && pieces[b].faction === JP && G.offensive.active_cards[0] === GENERAL_ADACHI) {
         G.offensive.active_hq[JP] = b
     }
