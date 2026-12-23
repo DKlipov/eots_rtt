@@ -377,12 +377,8 @@ P.attrition_phase = script(`
     }
     log ("@Turn "+G.turn+" -- Attrition Phase")
     eval {
-        if(G.oos.length){
-            basic_check_supply()
-            G.attrition = G.oos.slice()
-        } else {
-            G.attrition = []
-        }
+        basic_check_supply()
+        G.attrition = G.oos.slice()
     }
     set G.active JP
     call attrition
