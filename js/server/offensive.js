@@ -2145,7 +2145,7 @@ P.attack_reaction_cards = {
         if (playable_cards.length) {
             offensive_prompt(`You may play reaction cards (${played_cards}/3 per offensive).`)
         } else {
-            offensive_prompt(`You have not playable reaction cards.`)
+            offensive_prompt(`You have no playable reaction cards.`)
         }
         if (played_cards < 3) {
             playable_cards.forEach(action_card)
