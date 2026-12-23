@@ -15953,7 +15953,7 @@ P.worker_strikes_unit = {
     inactive: "apply card effect",
     prompt() {
         if (L.allowed_units.length > 0) {
-            prompt(`Worker Strikes in India: Reduce one full strength Indian corps.`)
+            prompt(`Worker Strikes in India: Reduce ${units_str(L.allowed_units)}.`)
         } else {
             prompt(`Worker Strikes in India: No full strength Indian corps to reduce.`)
             button("skip")
