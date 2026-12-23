@@ -2127,7 +2127,13 @@ P.define_intelligence_condition = {
 P.attack_reaction_cards = {
     _begin() {
         L.logged = 0
-        if (!get_hand(G.active).find(c => cards[c].type === REACTION && cards[c].can_play())) {
+        var react = 0
+        for_each_card((c, card) => {
+            if (card.type === REACTION && card.could_play()) {
+                react++
+            }
+        })
+        if (!react || get_hand(G.active).length === 0) {
             end()
             return
         }
