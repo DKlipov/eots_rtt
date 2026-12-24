@@ -128,7 +128,7 @@ const MAIN_BOARD_INFO = {
     }
 
 ;(function () {
-    var hex_up = [1412, 1820, 2626, 2826, 5826].map(hex_to_int)
+    var hex_up = [1412, 2626, 2826, 5826].map(hex_to_int)
     MAIN_BOARD_INFO.hex_keyword = (i) => {
         if (i === 32) {
             return "hex_down_20"

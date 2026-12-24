@@ -747,7 +747,9 @@ function check_faction_supply_not_changed(faction, both_sides_zoi, oos_units) {
     indian_zoi_hack((i, p) => both_sides_zoi || p.faction === faction ? set_zoi(i, p, oos_units) : null)
     mark_supply_eligable_ports(faction)
     var prev = oos_units[faction].filter(u => pieces[u].zoi_generator)
-    oos_units[faction] = []
+    if (faction === JP) {
+        oos_units[faction] = []
+    }
     var hqs = HQ_LIST.filter(hq => {
         var piece = pieces[hq]
         if (G.location[hq] >= LAST_BOARD_HEX) {
@@ -785,9 +787,10 @@ function check_faction_supply_not_changed(faction, both_sides_zoi, oos_units) {
     if (faction === AP && G.burma_road < 2) {
         check_burma_road()
     }
-    var result = array_equals(oos_units[faction].filter(u => pieces[u].zoi_generator), prev) && burma === G.burma_road
+    var result = burma === G.burma_road && array_equals(oos_units[faction].filter(u => pieces[u].zoi_generator), prev.filter(u => pieces[u].faction === faction && pieces[u].zoi_generator))
     if (!result && faction === AP) {
         oos_units[JP] = []
+        result = false
     }
     return result
 }
