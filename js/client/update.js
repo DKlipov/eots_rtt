@@ -463,6 +463,7 @@ function on_update() {
         "jarhat",
         "imphal",
         "ledo",
+        "inter_service",
         "discard"
     ])
 
