@@ -8281,9 +8281,13 @@ function check_faction_supply_not_changed(faction, both_sides_zoi, oos_units) {
     if (faction === AP && G.burma_road < 2) {
         check_burma_road()
     }
-    var result = array_equals(oos_units[faction].filter(u => pieces[u].zoi_generator), prev) && burma === G.burma_road
+    var result = burma === G.burma_road && array_equals(oos_units[faction].filter(u => pieces[u].zoi_generator), prev.filter(u => pieces[u].faction === faction && pieces[u].zoi_generator))
     if (!result && faction === AP) {
-        oos_units[JP] = []
+        // console.log("reset")
+        // console.log(oos_units[faction])
+        // console.log(prev)
+        // oos_units[JP] = []
+        // result = false
     }
     return result
 }
@@ -13604,6 +13608,7 @@ P.apply_hits = {
         var battle = G.offensive.battle
 
         function prepare_hit_data(faction) {
+            var battle = G.offensive.battle
             var total_hits = 0
             var unit_list = []
             var full_sized = false
@@ -13614,7 +13619,7 @@ P.apply_hits = {
                     full_sized = true
                 }
             })
-            var could_flip_all = hits >= total_hits && (!battle.critical[faction] || !full_sized) &&
+            var could_flip_all = battle.hits[R] >= total_hits && (!battle.critical[faction] || !full_sized) &&
                 array_count(unit_list, u => G.location[u] !== G.offensive.battle.battle_hex && pieces[u].br) <= battle.distant_hits[faction]
             return {total_hits, unit_list, could_flip_all, full_sized}
         }
@@ -13627,7 +13632,9 @@ P.apply_hits = {
         }
         while (battle.hit_able_units[R].length && hit_data.could_flip_all && (!hit_data.full_sized || !set_has(G.reduced, battle.hit_able_units[R][0]))
         && set_has(hit_data.unit_list, battle.hit_able_units[R][0])) {
-            this.unit(battle.hit_able_units[R][0])
+            var u = battle.hit_able_units[R][0]
+            this.unit(u)
+            set_delete(hit_data.unit_list, u)
         }
         if (hit_data.could_flip_all && hit_data.full_sized) {
             hit_data = prepare_hit_data(R)
