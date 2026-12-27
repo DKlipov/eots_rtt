@@ -9120,6 +9120,7 @@ p,h1,h2,h3{margin:0;padding:0;white-space:pre;font-size:1em;line-height:1.5em}
 
     .chart-container {
         max-width: 1100px;
+        min-width: 500px;
         margin: 30px auto;
         padding: 20px;
         background: white;

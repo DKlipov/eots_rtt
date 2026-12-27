@@ -2814,6 +2814,7 @@ P.assign_crit = {
     },
     unit(unit) {
         push_undo()
+        log(`${side_get_log_str(G.active)} assigned critical hit:`)
         damage_unit(unit)
         G.offensive.battle.hit_able_units[G.offensive.attacker] = []
     },

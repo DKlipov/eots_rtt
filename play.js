@@ -13319,15 +13319,6 @@ function on_update() {
 
     // BUTTONS
 
-    /* sometimes hidden in the card menu */
-    action_button("discard", "Discard")
-    action_button("china_offensive", "China Offensive")
-    action_button("displace_hq", "Withdraw HQ")
-    action_button("return_hq", "Return HQ")
-    action_button("jarhat", "Jarhat road")
-    action_button("imphal", "Imphal road")
-    action_button("ledo", "Ledo road")
-
     action_button("play_card", "Choose card")
     action_button("to_unit", "Rebuild unit")
     action_button("roll", "Roll")
@@ -13350,7 +13341,15 @@ function on_update() {
     // action_button("inter_service", "Remove ISR")
     action_button("future_offensive", "FO")
 
-
+    /*
+    action_button("china_offensive", "China Offensive")
+    action_button("displace_hq", "Withdraw HQ")
+    action_button("return_hq", "Early HQ Return")
+    action_button("jarhat", "Jarhat road")
+    action_button("imphal", "Imphal road")
+    action_button("ledo", "Ledo road")
+    action_button("discard", "Discard")
+    */
     action_button("force_discard", "Discard")
     action_button("all", "Choose all")
     action_button("pass", "Pass")

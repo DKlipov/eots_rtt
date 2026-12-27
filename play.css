@@ -588,3 +588,16 @@ button.green { background-color: #90ee90; border-color: #bbffbb #58b55a #58b55a 
 .marker.action {
     box-shadow: 0 0 0 1px black, 0 0 0 4px yellow, 0 0 0 5px black;
 }
+@keyframes bling {
+    from { background-position: -44px -44px; }
+    to { background-position: 44px 44px; }
+}
+
+#card_menu_jp, #card_menu_ap {
+    animation-duration: 1s;
+    animation-name: bling;
+    animation-iteration-count: 1;
+    background-image: linear-gradient(135deg, transparent 40%, white, transparent 60%);
+    background-position: 44px 44px;
+    background-repeat: no-repeat;
+}
