@@ -8742,8 +8742,10 @@ function data_mining_run(select_games_of_title, select_players_of_game, descript
         D.card_stats[i] = [0, 0, 0, 0]
     }
     D.surrender = []
+    D.surrender_bias = []
     for (var i = 0; i < Object.keys(nations).length; i++) {
         D.surrender[i] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        D.surrender_bias[i] = [0, 0, 0, 0]
     }
     D.turn_wins = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
     D.turn_wins_by_type = [[], []]
@@ -8762,6 +8764,7 @@ function data_mining_run(select_games_of_title, select_players_of_game, descript
     report("Description: " + description)
     if (min_elo >= 0) report("Minimum Elo: " + min_elo)
     if (max_elo < 9999) report("Maximum Elo: " + max_elo)
+    report("Elo used just for internal calculations, it could NOT be accessed publicity")
     report("Base Dataset: " + total_dataset + " Ranked Games (filtered by above)")
 
     let player_checkoff = []
@@ -8908,48 +8911,42 @@ function data_mine_surrender() {
         report_break()
         report_header("NATIONS SURRENDER")
     }
-    if (true) {
-        D.surrender.forEach((turns, n) => {
-            var count = turns.reduce((a, b) => a + b, 0)
-            if (count) {
-                report(indent(1) + ` ${nations[Object.keys(nations)[n]].name} surrender: ${percent(count / D.games)}`)
-            }
 
-        })
-        return
-    }
-    for (var i = first_turn; i <= last_turn; i++) {
-        turns.push(`Turn ${i}`)
-    }
-    const colors = [
-        "#E53935",
-        "#1E88E5",
-        "#43A047",
-        "#FB8C00",
-        "#8E24AA",
-        "#00A6A6",
-        "#FDD835",
-        "#D81B60",
-        "#795548",
-        "#546E7A"
-    ];
-    var data_sets = []
-    var max = 20
+    // var bias = []
+    // for (var i = 0; i < cards.length; i++) {
+    //     var faction = cards[i].faction
+    //     bias.push({
+    //         impact: (i === 0) ? 0 :
+    //         ),
+    //         count: D.card_stats[i][0] + D.card_stats[i][1],
+    //         id: i,
+    //         name: cards[i].name
+    //     })
+    // }
+    // bias = bias.filter(a => a.impact > 0 || a.impact < 0).sort((a, b) => a.impact > b.impact ? -1 : 1)
+    report(`
+        <table>
+            <tr>
+                <th>Nation</th>
+                <th>% surrender</th>
+                <th>Surrender times</th>
+                <th>Surrender favor JP</th>
+                <th>Hold favor AP</th>
+            </tr>
+    `)
+
+
     D.surrender.forEach((turns, n) => {
         var count = turns.reduce((a, b) => a + b, 0)
-        var l_max = Math.min(...turns)
-        if (l_max > max) {
-            max = l_max
-        }
         if (count) {
-            data_sets.push({
-                name: nations[Object.keys(nations)[n]].name,
-                color: colors[n],
-                values: turns.slice(first_turn, last_turn + 1),
-            })
+            var b1 = ((D.surrender_bias[n][JP] / (D.surrender_bias[n][0] + D.surrender_bias[n][1])) - (D.wins[JP] / D.games))
+            var b2 = ((D.surrender_bias[n][AP + 2] / (D.surrender_bias[n][2] + D.surrender_bias[n][3])) - (D.wins[AP] / D.games))
+            report(`<tr> <td>${nations[Object.keys(nations)[n]].name}</td> <td>${percent(count / D.games)}</td> <td>${count}</td><td>${percent(b1)}</td><td>${percent(b2)}</td></tr>`)
         }
+
     })
-    prepare_chart("nations_by_turn", turns, data_sets, max)
+    report(`</table>`)
+
 }
 
 function data_mine_cards() {
@@ -9044,30 +9041,45 @@ function data_mine(G, log) {
         D.wins_by_type[winner][SCORING_WON]++
     }
     var turn = SCENARIO_DATA[G.sid].first_turn
-
+    var surr_set = []
     for (let idx = 0; idx < log.length; idx++) {
         let l = log[idx]
-        var surrender = l.match(/^([A-Za-z]+)\s+surrender\./)
+        if (!l || l.length <= 0) {
+            continue
+        }
+        var surrender = l.match(/^([A-Za-z ]+)\s+surrender./)
         var oc_or_ec = l.match(/^#[AJ]C(\d+)/)
         var played_event = l.match(/^Played C(\d+) for event\./)
         // var discarded = l.match(/discarded C(\d+)/)
         // var discarded_2 = l.match(/C(\d+) discarded/)
+        if (l.includes("China surrenders")) {
+            surrender = ["", "China"]
+        } else if (l.toLowerCase().includes("india status changed to revolts")) {
+            surrender = ["", "India"]
+        }
         if (l.startsWith("@Turn")) {
             const match = l.match(/@Turn\s+(\d+)/);
             const newTurn = match ? parseInt(match[1], 10) : turn
             if (newTurn > turn) {
                 turn = newTurn
             }
-        } else if (surrender) {
+        } else if (surrender && !surrender[1].includes("Japan")) {
             const name = surrender[1]
             var id = nations[Object.keys(nations).find(k => nations[k].name === name)].id
             D.surrender[id][turn]++
+            D.surrender_bias[id][winner]++
+            set_add(surr_set, id)
         } else if (oc_or_ec) {
             if (log.length > idx + 2 && (log[idx + 1].match(/Played for \d EC/) || log[idx + 2].match(/Played for \d EC/)
                 || log[idx + 1].includes("Played for event") || log[idx + 2].includes("Played for event")))
                 set_add(cards_data, DUBLICATE_CARDS[Number((oc_or_ec)[1])])
         } else if (played_event) {
             set_add(cards_data, DUBLICATE_CARDS[Number((played_event)[1])])
+        }
+    }
+    for (var i = 0; i < Object.keys(nations).length; i++) {
+        if (!set_has(surr_set, i)) {
+            D.surrender_bias[i][winner + 2]++
         }
     }
     for (var i = 0; i < cards.length; i++) {

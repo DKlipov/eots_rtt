@@ -179,6 +179,7 @@ function degrade_india(could_revolt = false) {
         log(`India status changed to ${nations.INDIA.statuses[G.events[events.INDIA_STATUS.id]]}.`)
     }
     if (!G.surrender[nations.INDIA.id] && G.events[events.INDIA_STATUS.id] === 4 && could_revolt) {
+        log(`India surrender.`)
         L.pw -= nations.INDIA.pw
     }
 }
