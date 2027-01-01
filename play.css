@@ -51,15 +51,8 @@ body.hide-pieces .marker:not(.control) { display: none }
 
 #card_menu_jp { display: none }
 #card_menu_ap { display: none }
-
-@media (max-width: 1280px) {
-    #discard_button,
-    #china_offensive_button,
-    #displace_hq_button, #return_hq_button,
-    #jarhat_button, #imphal_button, #ledo_button { display: none }
-    body.Japan #card_menu_jp { display: block }
-    body.Allies #card_menu_ap { display: block }
-}
+body.Japan #card_menu_jp { display: block }
+body.Allies #card_menu_ap { display: block }
 
 /* SPECIAL BUTTONS */
 
@@ -154,9 +147,9 @@ button#hqr_isolation_button:disabled
 .utip, .htip { white-space: pre; }
 
 body[data-monochrome=true] {
-    & #log .htip,
-    & #log .utip_jp,
-    & #log .utip_ap { color: black; }
+& #log .htip,
+& #log .utip_jp,
+& #log .utip_ap { color: black; }
 }
 
 /* ICONS */
@@ -188,17 +181,17 @@ body[data-monochrome=true] {
 /* INFO DIALOGS */
 
 .window {
-	background-color: #f9eedc;
+    background-color: #f9eedc;
 }
 
 .window-head {
-	background-color: tan;
+    background-color: tan;
 }
 
 .window-body {
-	font-size: 14px;
-	line-height: 20px;
-	padding: 4px 8px;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 4px 8px;
 }
 
 .window-body dl { margin: 0 0 10px 0; }
@@ -272,19 +265,19 @@ body.shift .unit-tip-list {
 }
 
 body.full_map {
-    & #mapwrap, & #map, & #canvas { width: 2550px; height: 1650px; }
-    & #panels { max-width: 2156px; }
-    @media (max-width: 800px) {
-        & #panels { min-width: 2156px; }
-    }
+& #mapwrap, & #map, & #canvas { width: 2550px; height: 1650px; }
+& #panels { max-width: 2156px; }
+@media (max-width: 800px) {
+& #panels { min-width: 2156px; }
+}
 }
 
 body.southpac_map, body.burma_map {
-    & #mapwrap, & #map, & #canvas { width: 1275px; height: 825px; }
-    & #panels { max-width: 1352px; }
-    @media (max-width: 800px) {
-        & #panels { min-width: 1352px; }
-    }
+& #mapwrap, & #map, & #canvas { width: 1275px; height: 825px; }
+& #panels { max-width: 1352px; }
+@media (max-width: 800px) {
+& #panels { min-width: 1352px; }
+}
 }
 
 #canvas { pointer-events: none; }
@@ -456,9 +449,9 @@ body.Allies #jp_hand { grid-row: 3; }
 }
 
 body[data-flat=true] {
-    & .unit, & .marker {
-        border: none;
-    }
+& .unit, & .marker {
+               border: none;
+           }
 }
 
 .unit.big, .marker.big {
@@ -587,17 +580,4 @@ button.green { background-color: #90ee90; border-color: #bbffbb #58b55a #58b55a 
 
 .marker.action {
     box-shadow: 0 0 0 1px black, 0 0 0 4px yellow, 0 0 0 5px black;
-}
-@keyframes bling {
-    from { background-position: -44px -44px; }
-    to { background-position: 44px 44px; }
-}
-
-#card_menu_jp, #card_menu_ap {
-    animation-duration: 1s;
-    animation-name: bling;
-    animation-iteration-count: 1;
-    background-image: linear-gradient(135deg, transparent 40%, white, transparent 60%);
-    background-position: 44px 44px;
-    background-repeat: no-repeat;
 }
